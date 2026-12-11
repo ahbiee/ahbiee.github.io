@@ -1,0 +1,3832 @@
+{
+  "CSES/1158": {
+    "title": "CSES 1158 - Book Shop",
+    "url": "https://cses.fi/problemset/task/1158/",
+    "group": "Dynamic Programming",
+    "tag": "背包DP",
+    "time": "nB",
+    "space": "n+B",
+    "idea": "以預算 B 為上限，逐本書更新能讀到的最多頁數。預算從大往小掃，取用的仍是加入這本書之前的狀態。",
+    "sources": [
+      "CSES/Dynamic Programming/Book Shop.cpp"
+    ],
+    "date": "2026-10-03 00:27:05"
+  },
+  "CSES/1636": {
+    "title": "CSES 1636 - Coin Combinations II",
+    "url": "https://cses.fi/problemset/task/1636/",
+    "group": "Dynamic Programming",
+    "tag": "DP",
+    "time": "nx",
+    "space": "n+x",
+    "idea": "先枚舉幣值，再從小到大更新金額 x。相同幣值可以重用，固定加入順序則讓每種組合只算一次。",
+    "sources": [
+      "CSES/Dynamic Programming/Coin Combinations II.cpp"
+    ],
+    "date": "2026-10-08 00:59:19"
+  },
+  "CSES/1633": {
+    "title": "CSES 1633 - Dice Combinations",
+    "url": "https://cses.fi/problemset/task/1633/",
+    "group": "Dynamic Programming",
+    "tag": "DP",
+    "time": "M",
+    "space": "M",
+    "idea": "把空序列算成一種。依最後一擲的點數，累加前六個可達狀態並取模，預算到上限 M 後即可常數時間查表。",
+    "sources": [
+      "CSES/Dynamic Programming/Dice Combinations.cpp"
+    ],
+    "date": "2026-09-28 23:57:37"
+  },
+  "CSES/1638": {
+    "title": "CSES 1638 - Grid Paths I",
+    "url": "https://cses.fi/problemset/task/1638/",
+    "group": "Dynamic Programming",
+    "tag": "DP",
+    "time": "n²",
+    "space": "n²",
+    "idea": "第一列和第一行遇到障礙後便無法直達。其餘空格只可能從上方或左方進入，兩者路徑數相加後取模。",
+    "sources": [
+      "CSES/Dynamic Programming/Grid Paths I.cpp"
+    ],
+    "date": "2026-10-13 00:25:29"
+  },
+  "CSES/1634": {
+    "title": "CSES 1634 - Minimizing Coins",
+    "url": "https://cses.fi/problemset/task/1634/",
+    "group": "Dynamic Programming",
+    "tag": "DP",
+    "time": "nx",
+    "space": "n+x",
+    "idea": "從金額零開始，對每個金額枚舉最後一枚硬幣。用前一個可達金額的最少枚數加一更新，無法到達的金額保留無限大。",
+    "sources": [
+      "CSES/Dynamic Programming/Minimizing Coins.cpp"
+    ],
+    "date": "2026-09-28 23:57:37"
+  },
+  "CSES/1637": {
+    "title": "CSES 1637 - Removing Digits",
+    "url": "https://cses.fi/problemset/task/1637/",
+    "group": "Dynamic Programming",
+    "tag": "DP",
+    "time": "M·logM",
+    "space": "M",
+    "idea": "由小到大預算到上限 M。嘗試減去當前十進位表示中出現的非零數字，取剩餘步數的最小值再加一。",
+    "sources": [
+      "CSES/Dynamic Programming/Removing Digits.cpp"
+    ],
+    "date": "2026-10-13 00:25:29"
+  },
+  "CSES/1623": {
+    "title": "CSES 1623 - Apple Division",
+    "url": "https://cses.fi/problemset/task/1623/",
+    "group": "Introductory Problems",
+    "tag": "DFS",
+    "time": "2ⁿ",
+    "space": "n",
+    "idea": "每個蘋果各有左右兩種去向，葉節點比較重量差。交換左右不影響答案，因此固定第一顆放左邊。",
+    "sources": [
+      "CSES/Introductory Problems/Apple Division.cpp"
+    ],
+    "date": "2026-10-11 16:20:41"
+  },
+  "CSES/1754": {
+    "title": "CSES 1754 - Coin Piles",
+    "url": "https://cses.fi/problemset/task/1754/",
+    "group": "Introductory Problems",
+    "tag": "數論",
+    "time": "1",
+    "space": "1",
+    "idea": "每步共取三枚，總數必須是三的倍數。較大的一堆也不能超過較小堆的兩倍，兩個條件一起保證兩種操作的次數都是非負整數。",
+    "sources": [
+      "CSES/Introductory Problems/Coin Piles.cpp"
+    ],
+    "date": "2026-09-30 00:39:52"
+  },
+  "CSES/1622": {
+    "title": "CSES 1622 - Creating Strings",
+    "url": "https://cses.fi/problemset/task/1622/",
+    "group": "Introductory Problems",
+    "tag": "回溯",
+    "time": "n·P",
+    "space": "n·P",
+    "idea": "按字母順序從頻率表選下一個字元，回溯時補回次數。相同字母只開一條分支，共保存 P 個相異排列。",
+    "sources": [
+      "CSES/Introductory Problems/Creating Strings.cpp"
+    ],
+    "date": "2026-10-11 16:20:41"
+  },
+  "CSES/2205": {
+    "title": "CSES 2205 - Gray Code",
+    "url": "https://cses.fi/problemset/task/2205/",
+    "group": "Introductory Problems",
+    "tag": "遞迴",
+    "time": "n·2ⁿ",
+    "space": "n·2ⁿ",
+    "idea": "舊序列正向加上前綴 0，再倒著加上前綴 1。兩段交界處的後綴相同，因此也只變動一個位元。",
+    "sources": [
+      "CSES/Introductory Problems/Gray Code.cpp"
+    ],
+    "date": "2026-10-11 16:20:41"
+  },
+  "CSES/3311": {
+    "title": "CSES 3311 - Grid Coloring I",
+    "url": "https://cses.fi/problemset/task/3311/",
+    "group": "Introductory Problems",
+    "tag": "Greedy",
+    "time": "nm",
+    "space": "nm",
+    "idea": "逐列填色，排除原色、上方與左方的顏色。四種顏色最多排除三種，後面的格子再負責避開目前的選擇。",
+    "sources": [
+      "CSES/Introductory Problems/Grid Coloring I.cpp"
+    ],
+    "date": "2026-10-13 00:25:29"
+  },
+  "CSES/1094": {
+    "title": "CSES 1094 - Increasing Array",
+    "url": "https://cses.fi/problemset/task/1094/",
+    "group": "Introductory Problems",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "n",
+    "idea": "遇到比前一項小的數，就把它補到與前一項相同並累加差額。多加只會提高後面必須達到的下限。",
+    "sources": [
+      "CSES/Introductory Problems/Increasing Array.cpp"
+    ],
+    "date": "2026-09-22 12:01:23"
+  },
+  "CSES/1083": {
+    "title": "CSES 1083 - Missing Number",
+    "url": "https://cses.fi/problemset/task/1083/",
+    "group": "Introductory Problems",
+    "tag": "數學",
+    "time": "n",
+    "space": "1",
+    "idea": "完整序列總和是 n(n+1)/2。扣掉讀入的 n−1 個值後只會留下缺失的數，乘法使用長整數。",
+    "sources": [
+      "CSES/Introductory Problems/Missing Number.cpp"
+    ],
+    "date": "2026-09-21 23:56:44"
+  },
+  "CSES/1071": {
+    "title": "CSES 1071 - Number Spiral",
+    "url": "https://cses.fi/problemset/task/1071/",
+    "group": "Introductory Problems",
+    "tag": "數學",
+    "time": "1",
+    "space": "1",
+    "idea": "較大的座標決定所在方框的邊長。用邊長奇偶判斷方向，再從該圈兩端的平方數加減偏移。",
+    "sources": [
+      "CSES/Introductory Problems/Number Spiral.cpp"
+    ],
+    "date": "2026-09-23 01:23:20"
+  },
+  "CSES/1755": {
+    "title": "CSES 1755 - Palindrome Reorder",
+    "url": "https://cses.fi/problemset/task/1755/",
+    "group": "Introductory Problems",
+    "tag": "字串",
+    "time": "n",
+    "space": "n",
+    "idea": "統計各字母次數，超過一種奇數頻率就無解。排列一半的字母，補上唯一的中心字元，再接上左半的反轉。",
+    "sources": [
+      "CSES/Introductory Problems/Palindrome Reorder.cpp"
+    ],
+    "date": "2026-10-11 16:20:41"
+  },
+  "CSES/1070": {
+    "title": "CSES 1070 - Permutations",
+    "url": "https://cses.fi/problemset/task/1070/",
+    "group": "Introductory Problems",
+    "tag": "構造",
+    "time": "n",
+    "space": "1",
+    "idea": "分開輸出奇數與偶數，組內間隔固定為二。依 n 的奇偶調整方向，讓兩組交界也不相鄰，小規模另外判斷。",
+    "sources": [
+      "CSES/Introductory Problems/Permutations.cpp"
+    ],
+    "date": "2026-09-22 12:01:23"
+  },
+  "CSES/1069": {
+    "title": "CSES 1069 - Repetitions",
+    "url": "https://cses.fi/problemset/task/1069/",
+    "group": "Introductory Problems",
+    "tag": "字串",
+    "time": "n",
+    "space": "n",
+    "idea": "相鄰字元相同便延長目前連續段，否則從一重新計算。每一步都更新最長紀錄，因此末段也會計入。",
+    "sources": [
+      "CSES/Introductory Problems/Repetitions.cpp"
+    ],
+    "date": "2026-09-21 23:56:44"
+  },
+  "CSES/1618": {
+    "title": "CSES 1618 - Trailing Zeros",
+    "url": "https://cses.fi/problemset/task/1618/",
+    "group": "Introductory Problems",
+    "tag": "數論",
+    "time": "log₅n",
+    "space": "1",
+    "idea": "階乘中的因數二比五多。反覆除以五並累加商，讓二十五的倍數多貢獻一個五，更高次方依此類推。",
+    "sources": [
+      "CSES/Introductory Problems/Trailing Zeros.cpp"
+    ],
+    "date": "2026-09-29 23:58:27"
+  },
+  "CSES/1092": {
+    "title": "CSES 1092 - Two Sets",
+    "url": "https://cses.fi/problemset/task/1092/",
+    "group": "Introductory Problems",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "n",
+    "idea": "總和為奇數就無解。從大到小把不超過剩餘目標的數放入第一組，其餘歸入第二組，最後依標記輸出。",
+    "sources": [
+      "CSES/Introductory Problems/Two Sets.cpp"
+    ],
+    "date": "2026-09-23 01:23:20"
+  },
+  "CSES/1068": {
+    "title": "CSES 1068 - Weird Algorithm",
+    "url": "https://cses.fi/problemset/task/1068/",
+    "group": "Introductory Problems",
+    "tag": "模擬",
+    "time": "t",
+    "space": "1",
+    "idea": "奇數套用三倍加一，偶數除以二。每次轉移前印出當前值，最後補上 1，t 表示序列長度。",
+    "sources": [
+      "CSES/Introductory Problems/Weird Algorithm.cpp"
+    ],
+    "date": "2026-09-21 23:56:44"
+  },
+  "CSES/3220": {
+    "title": "CSES 3220 - Sliding Window Sum",
+    "url": "https://cses.fi/problemset/task/3220/",
+    "group": "Sliding Window Problems",
+    "tag": "SlidingWindow",
+    "time": "n",
+    "space": "n",
+    "idea": "先依題目的遞推式產生 n 個值。初始視窗求和後，每步減去離開的值、加入新值，再把這一窗的和 XOR 到答案。",
+    "sources": [
+      "CSES/Sliding Window Problems/Sliding Window Sum.cpp"
+    ],
+    "date": "2026-09-28 23:57:37"
+  },
+  "CSES/1084": {
+    "title": "CSES 1084 - Apartments",
+    "url": "https://cses.fi/problemset/task/1084/",
+    "group": "Sorting and Searching",
+    "tag": "雙指標",
+    "time": "n·logn+m·logm",
+    "space": "n+m",
+    "idea": "將 n 位申請者和 m 間公寓分別排序。太小的房子直接跳過，太大的房子留給下一位，符合容許範圍就一起前進。",
+    "sources": [
+      "CSES/Sorting and Searching/Apartments.cpp"
+    ],
+    "date": "2026-09-28 23:57:37"
+  },
+  "CSES/2216": {
+    "title": "CSES 2216 - Collecting Numbers",
+    "url": "https://cses.fi/problemset/task/2216/",
+    "group": "Sorting and Searching",
+    "tag": "排列",
+    "time": "n",
+    "space": "n",
+    "idea": "記下每個數在排列的位置。若下一個數的位置在左邊，就必須重新從頭掃一次，因此答案是位置下降次數加一。",
+    "sources": [
+      "CSES/Sorting and Searching/Collecting Numbers.cpp"
+    ],
+    "date": "2026-10-13 00:25:29"
+  },
+  "CSES/1091": {
+    "title": "CSES 1091 - Concert Tickets",
+    "url": "https://cses.fi/problemset/task/1091/",
+    "group": "Sorting and Searching",
+    "tag": "Multiset",
+    "time": "(n+m)·log(n+1)",
+    "space": "n",
+    "idea": "用 multiset 保存可售票價。對每位顧客找第一張超出預算的票，前一張就是最佳選擇，只刪除那一份。",
+    "sources": [
+      "CSES/Sorting and Searching/Concert Tickets.cpp"
+    ],
+    "date": "2026-10-03 00:27:05"
+  },
+  "CSES/1621": {
+    "title": "CSES 1621 - Distinct Numbers",
+    "url": "https://cses.fi/problemset/task/1621/",
+    "group": "Sorting and Searching",
+    "tag": "Sorting",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "排序讓相等的值連在一起。從第一種開始計數，每遇到相鄰值不同就多一種。",
+    "sources": [
+      "CSES/Sorting and Searching/Distinct Numbers.cpp"
+    ],
+    "date": "2026-09-28 23:57:37"
+  },
+  "CSES/1620": {
+    "title": "CSES 1620 - Factory Machines",
+    "url": "https://cses.fi/problemset/task/1620/",
+    "group": "Sorting and Searching",
+    "tag": "BinarySearch",
+    "time": "n·logT",
+    "space": "n",
+    "idea": "給定時間時，各機器產量是時間除以單件工時的整數商。總產量單調不減，在時間上界 T 內二分第一個達標時刻。",
+    "sources": [
+      "CSES/Sorting and Searching/Factory Machines.cpp"
+    ],
+    "date": "2026-11-23 01:02:21"
+  },
+  "CSES/1090": {
+    "title": "CSES 1090 - Ferris Wheel",
+    "url": "https://cses.fi/problemset/task/1090/",
+    "group": "Sorting and Searching",
+    "tag": "雙指標",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "排序後先安置最重的人。若連最輕的人也無法同行，就只能獨乘，否則配成一組並縮小兩端。",
+    "sources": [
+      "CSES/Sorting and Searching/Ferris Wheel.cpp"
+    ],
+    "date": "2026-09-28 23:57:37"
+  },
+  "CSES/1643": {
+    "title": "CSES 1643 - Maximum Subarray Sum",
+    "url": "https://cses.fi/problemset/task/1643/",
+    "group": "Sorting and Searching",
+    "tag": "DP",
+    "time": "n",
+    "space": "n",
+    "idea": "以目前位置為結尾的最佳區間，只可能從這裡重開或接續上一段。用負無限大初始化全域答案，保留全負陣列的最大元素。",
+    "sources": [
+      "CSES/Sorting and Searching/Maximum Subarray Sum.cpp"
+    ],
+    "date": "2026-10-11 16:20:41"
+  },
+  "CSES/2183": {
+    "title": "CSES 2183 - Missing Coin Sum",
+    "url": "https://cses.fi/problemset/task/2183/",
+    "group": "Sorting and Searching",
+    "tag": "Greedy",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "假設目前能湊出零到 S。下一枚若大於 S+1，後面的硬幣也填不了這個缺口，否則可達範圍能延長到 S 加上幣值。",
+    "sources": [
+      "CSES/Sorting and Searching/Missing Coin Sum.cpp"
+    ],
+    "date": "2026-10-11 16:20:41"
+  },
+  "CSES/1629": {
+    "title": "CSES 1629 - Movie Festival",
+    "url": "https://cses.fi/problemset/task/1629/",
+    "group": "Sorting and Searching",
+    "tag": "Greedy",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "依結束時間排序，每次選擇開始時間不早於上場結束的第一部電影。越早空出時間，後面能保留的選擇越多。",
+    "sources": [
+      "CSES/Sorting and Searching/Movie Festival.cpp"
+    ],
+    "date": "2026-10-08 00:59:19"
+  },
+  "CSES/1141": {
+    "title": "CSES 1141 - Playlist",
+    "url": "https://cses.fi/problemset/task/1141/",
+    "group": "Sorting and Searching",
+    "tag": "SlidingWindow",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "用有序 map 記錄歌曲最後一次出現的位置。重複歌曲仍在視窗中時，把左端移到舊位置之後，再更新最長長度。",
+    "sources": [
+      "CSES/Sorting and Searching/Playlist.cpp"
+    ],
+    "date": "2026-10-16 16:24:35"
+  },
+  "CSES/1074": {
+    "title": "CSES 1074 - Stick Lengths",
+    "url": "https://cses.fi/problemset/task/1074/",
+    "group": "Sorting and Searching",
+    "tag": "Sorting",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "每根木棍的調整成本是絕對差。排序後取中位數作為共同長度，左右兩側的變動可以互相抵消。",
+    "sources": [
+      "CSES/Sorting and Searching/Stick Lengths.cpp"
+    ],
+    "date": "2026-10-11 16:20:41"
+  },
+  "CSES/1640": {
+    "title": "CSES 1640 - Sum of Two Values",
+    "url": "https://cses.fi/problemset/task/1640/",
+    "group": "Sorting and Searching",
+    "tag": "Map",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "讀入目前數值時，先在 map 查詢目標減去它的差值，再存入目前位置，避免同一個元素用兩次。",
+    "sources": [
+      "CSES/Sorting and Searching/Sum of Two Values.cpp"
+    ],
+    "date": "2026-10-11 16:20:41"
+  },
+  "CSES/1073": {
+    "title": "CSES 1073 - Towers",
+    "url": "https://cses.fi/problemset/task/1073/",
+    "group": "Sorting and Searching",
+    "tag": "BinarySearch",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "用排序好的塔頂陣列找第一個嚴格大於新方塊的值並替換。若不存在才開新塔，相等的方塊不能疊在一起。",
+    "sources": [
+      "CSES/Sorting and Searching/Towers.cpp"
+    ],
+    "date": "2026-10-16 16:24:35"
+  },
+  "AtCoder/ABC412A": {
+    "title": "AtCoder ABC412A - Task Failed Successfully",
+    "url": "https://atcoder.jp/contests/abc412/tasks/abc412_a",
+    "group": "AtCoder Beginner Contest 412",
+    "tag": "模擬",
+    "time": "n",
+    "space": "1",
+    "idea": "每天比較原定數量和完成數量，只有完成數量嚴格較大時才累加，無須保存歷史資料。",
+    "sources": [
+      "Contests/AtCoder Beginner Contest/412/A.cpp"
+    ],
+    "date": "2026-07-03 03:23:32"
+  },
+  "AtCoder/ABC480A": {
+    "title": "AtCoder ABC480A - ADjacent",
+    "url": "https://atcoder.jp/contests/abc480/tasks/abc480_a",
+    "group": "AtCoder Beginner Contest 480",
+    "tag": "枚舉",
+    "time": "1",
+    "space": "1",
+    "idea": "讀出 A 與 D 在四個位置中的索引。排除兩組對角位置後，剩下的組合都共用一條邊。",
+    "sources": [
+      "Contests/AtCoder Beginner Contest/480/A.cpp"
+    ],
+    "date": "2026-10-24 02:37:12"
+  },
+  "AtCoder/ABC480B": {
+    "title": "AtCoder ABC480B - Invalid Vote",
+    "url": "https://atcoder.jp/contests/abc480/tasks/abc480_b",
+    "group": "AtCoder Beginner Contest 480",
+    "tag": "字串",
+    "time": "nmL",
+    "space": "nL",
+    "idea": "先計入完全吻合的選票。否則只比較等長姓名，恰有一位候選人相差一個字元才給票。n、m、L 分別為候選人數、票數和最長姓名長度。",
+    "sources": [
+      "Contests/AtCoder Beginner Contest/480/B.cpp"
+    ],
+    "date": "2026-10-24 02:37:12"
+  },
+  "AtCoder/ABC480C": {
+    "title": "AtCoder ABC480C - Self-Stopping Shower",
+    "url": "https://atcoder.jp/contests/abc480/tasks/abc480_c",
+    "group": "AtCoder Beginner Contest 480",
+    "tag": "Sorting",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "將結束時刻也加入事件並排序。長度 d 的空檔只計算嚴格落在終點前的重啟次數，即 (d−1) 整除 k，另外處理時間零。",
+    "sources": [
+      "Contests/AtCoder Beginner Contest/480/C.cpp"
+    ],
+    "date": "2026-10-24 02:37:12"
+  },
+  "Codeforces/2242A": {
+    "title": "Codeforces 2242A - Bigrams",
+    "url": "https://codeforces.com/contest/2242/problem/A",
+    "group": "Educational Round 192 (Rated for Div. 2)",
+    "tag": "計數",
+    "time": "k",
+    "space": "1",
+    "idea": "相同的二元片段可以由三個相同字元重疊形成，也能由兩種各至少出現兩次的字元組成。掃描頻率時分別記下這兩種情況。",
+    "sources": [
+      "Contests/Codeforces/Educational Round 192 (Rated for Div. 2)/A.cpp"
+    ],
+    "date": "2026-07-11 18:01:39",
+    "difficulty": "800"
+  },
+  "Codeforces/2260A": {
+    "title": "Codeforces 2260A - Monocarp's Contest",
+    "url": "https://codeforces.com/contest/2260/problem/A",
+    "group": "Educational Round 194 (Rated for Div. 2)",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "1",
+    "idea": "先確認有至少兩個零，再檢查左右端點已經有幾個零。兩端尚未就位的數量就是需要調整的次數。",
+    "sources": [
+      "Contests/Codeforces/Educational Round 194 (Rated for Div. 2)/A.cpp"
+    ],
+    "date": "2026-09-10 01:24:30",
+    "difficulty": "800"
+  },
+  "Codeforces/2260B": {
+    "title": "Codeforces 2260B - Monocarp and Projects",
+    "url": "https://codeforces.com/contest/2260/problem/B",
+    "group": "Educational Round 194 (Rated for Div. 2)",
+    "tag": "數論",
+    "time": "min(k,y+1)",
+    "space": "1",
+    "idea": "每輪同時增加除數和被除數。當商固定為一，餘數就是兩者之差，後續各輪可以直接乘上剩餘次數。",
+    "sources": [
+      "Contests/Codeforces/Educational Round 194 (Rated for Div. 2)/B.cpp"
+    ],
+    "date": "2026-09-10 01:24:30",
+    "difficulty": "900"
+  },
+  "Codeforces/2218A": {
+    "title": "Codeforces 2218A - The 67th Integer Problem",
+    "url": "https://codeforces.com/contest/2218/problem/A",
+    "group": "Round 1090 (Div. 4)",
+    "tag": "數學",
+    "time": "1",
+    "space": "1",
+    "idea": "每組測資只需讀取指定的整數，答案與該值相同，直接輸出即可。",
+    "sources": [
+      "Contests/Codeforces/Round 1090 (Div. 4)/A.cpp"
+    ],
+    "date": "2026-07-09 13:32:02",
+    "difficulty": "800"
+  },
+  "Codeforces/2218B": {
+    "title": "Codeforces 2218B - The 67th 6-7 Integer Problem",
+    "url": "https://codeforces.com/contest/2218/problem/B",
+    "group": "Round 1090 (Div. 4)",
+    "tag": "Sorting",
+    "time": "1",
+    "space": "1",
+    "idea": "將固定七個數排序，取最大值作為正項，再依序扣除其餘六項。排序的規模不隨測資改變。",
+    "sources": [
+      "Contests/Codeforces/Round 1090 (Div. 4)/B.cpp"
+    ],
+    "date": "2026-07-09 13:32:02",
+    "difficulty": "800"
+  },
+  "Codeforces/2218C": {
+    "title": "Codeforces 2218C - The 67th Permutation Problem",
+    "url": "https://codeforces.com/contest/2218/problem/C",
+    "group": "Round 1090 (Div. 4)",
+    "tag": "構造",
+    "time": "n",
+    "space": "n",
+    "idea": "由一端取最小值，另一端取最大的兩個連續值組成一組。左右界分別移動一格和兩格，直到用完 3n 個數。",
+    "sources": [
+      "Contests/Codeforces/Round 1090 (Div. 4)/C.cpp"
+    ],
+    "date": "2026-07-09 13:32:02",
+    "difficulty": "800"
+  },
+  "Codeforces/2218D": {
+    "title": "Codeforces 2218D - The 67th OEIS Problem",
+    "url": "https://codeforces.com/contest/2218/problem/D",
+    "group": "Round 1090 (Div. 4)",
+    "tag": "線性篩",
+    "time": "M+n",
+    "space": "M",
+    "idea": "先用線性篩列出上限 M 以內的質數，再依序輸出相鄰質數的乘積。連續兩項共享中間那個質因數。",
+    "sources": [
+      "Contests/Codeforces/Round 1090 (Div. 4)/D.cpp"
+    ],
+    "date": "2026-11-08 04:46:13",
+    "difficulty": "1100"
+  },
+  "Codeforces/2227A": {
+    "title": "Codeforces 2227A - Koshary",
+    "url": "https://codeforces.com/contest/2227/problem/A",
+    "group": "Round 1096 (Div. 3)",
+    "tag": "數論",
+    "time": "1",
+    "space": "1",
+    "idea": "只需判斷兩個數的奇偶性。兩者同為奇數時輸出否定答案，其餘組合都通過。",
+    "sources": [
+      "Contests/Codeforces/Round 1096 (Div. 3)/A.cpp"
+    ],
+    "date": "2026-07-11 18:01:39",
+    "difficulty": "800"
+  },
+  "Codeforces/2227B": {
+    "title": "Codeforces 2227B - Party Monster",
+    "url": "https://codeforces.com/contest/2227/problem/B",
+    "group": "Round 1096 (Div. 3)",
+    "tag": "計數",
+    "time": "n",
+    "space": "n",
+    "idea": "分別計算左右括號的總數。這裡只需要比較兩種符號的數量，無須維護巢狀結構。",
+    "sources": [
+      "Contests/Codeforces/Round 1096 (Div. 3)/B.cpp"
+    ],
+    "date": "2026-07-11 18:01:39",
+    "difficulty": "800"
+  },
+  "Codeforces/2227C": {
+    "title": "Codeforces 2227C - Snowfall",
+    "url": "https://codeforces.com/contest/2227/problem/C",
+    "group": "Round 1096 (Div. 3)",
+    "tag": "構造",
+    "time": "n",
+    "space": "n",
+    "idea": "依二和三的整除性分成四組，依序輸出六的倍數、僅二的倍數、兩者皆非、僅三的倍數。每組沿用讀入順序。",
+    "sources": [
+      "Contests/Codeforces/Round 1096 (Div. 3)/C.cpp"
+    ],
+    "date": "2026-07-11 18:01:39",
+    "difficulty": "800"
+  },
+  "Codeforces/2231A": {
+    "title": "Codeforces 2231A - Construct an Array",
+    "url": "https://codeforces.com/contest/2231/problem/A",
+    "group": "Round 1099 (Div. 2)",
+    "tag": "構造",
+    "time": "n",
+    "space": "1",
+    "idea": "第 i 個位置直接放入從一開始的第 i 個奇數。相鄰兩項固定相差二，整個序列不必額外儲存。",
+    "sources": [
+      "Contests/Codeforces/Round 1099 (Div. 2)/A.cpp"
+    ],
+    "date": "2026-07-03 03:23:32",
+    "difficulty": "800"
+  },
+  "Codeforces/2231B": {
+    "title": "Codeforces 2231B - Another Sorting Problem",
+    "url": "https://codeforces.com/contest/2231/problem/B",
+    "group": "Round 1099 (Div. 2)",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "n",
+    "idea": "先求相鄰元素的最大下降量。由左往右優先保留原值，不夠大才加上這個差值，兩種選擇都無法接續時就無解。",
+    "sources": [
+      "Contests/Codeforces/Round 1099 (Div. 2)/B.cpp"
+    ],
+    "date": "2026-07-03 03:23:32",
+    "difficulty": "1100"
+  },
+  "Codeforces/2232A": {
+    "title": "Codeforces 2232A - Convergence",
+    "url": "https://codeforces.com/contest/2232/problem/A",
+    "group": "Round 1101 (Div. 2)",
+    "tag": "Sorting",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "排序後取中間位置的值，分別統計嚴格小於和大於它的元素。等於中心的元素無須移動，答案取兩側較大者。",
+    "sources": [
+      "Contests/Codeforces/Round 1101 (Div. 2)/A.cpp"
+    ],
+    "date": "2026-07-03 03:23:32",
+    "difficulty": "800"
+  },
+  "Codeforces/2232B": {
+    "title": "Codeforces 2232B - Cake Leveling",
+    "url": "https://codeforces.com/contest/2232/problem/B",
+    "group": "Round 1101 (Div. 2)",
+    "tag": "PrefixSum",
+    "time": "n",
+    "space": "n",
+    "idea": "維護各前綴的總量，除以長度得到整數平均。每增加一層就把目前上限與新平均取最小值。",
+    "sources": [
+      "Contests/Codeforces/Round 1101 (Div. 2)/B.cpp"
+    ],
+    "date": "2026-07-03 03:23:32",
+    "difficulty": "900"
+  },
+  "Codeforces/2234A": {
+    "title": "Codeforces 2234A - Euclid, Sequence and Two Numbers",
+    "url": "https://codeforces.com/contest/2234/problem/A",
+    "group": "Round 1102 (Div. 2)",
+    "tag": "Sorting",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "將數列降序排列後，逐一檢查前兩項取餘數是否得到第三項。全部相符就能從最大的兩項重建整條輾轉相除序列。",
+    "sources": [
+      "Contests/Codeforces/Round 1102 (Div. 2)/A.cpp"
+    ],
+    "date": "2026-06-30 03:10:25",
+    "difficulty": "800"
+  },
+  "Codeforces/2236A": {
+    "title": "Codeforces 2236A - Games on the Train",
+    "url": "https://codeforces.com/contest/2236/problem/A",
+    "group": "Round 1103 (Div. 3)",
+    "tag": "數學",
+    "time": "n",
+    "space": "1",
+    "idea": "只保留最小與最大位置。兩端都要計入，因此閉區間內的整數數量是最大值減最小值再加一。",
+    "sources": [
+      "Contests/Codeforces/Round 1103 (Div. 3)/A.cpp"
+    ],
+    "date": "2026-06-30 03:10:25",
+    "difficulty": "800"
+  },
+  "Codeforces/2236B": {
+    "title": "Codeforces 2236B - Tatar TV Show",
+    "url": "https://codeforces.com/contest/2236/problem/B",
+    "group": "Round 1103 (Div. 3)",
+    "tag": "計數",
+    "time": "n+k",
+    "space": "n",
+    "idea": "以位置除以 k 的餘數分組。每一組沿著步長 k 掃描一次，若任何一組的字元 1 出現奇數次就無法配對消去。",
+    "sources": [
+      "Contests/Codeforces/Round 1103 (Div. 3)/B.cpp"
+    ],
+    "date": "2026-06-30 03:10:25",
+    "difficulty": "800"
+  },
+  "Codeforces/2236C": {
+    "title": "Codeforces 2236C - Omsk Programmers",
+    "url": "https://codeforces.com/contest/2236/problem/C",
+    "group": "Round 1103 (Div. 3)",
+    "tag": "遞迴",
+    "time": "log(max(a,b)+1)",
+    "space": "log(max(a,b)+1)",
+    "idea": "先讓 a 為較大值。比較直接補齊差距和先將較大值整除 x 再遞迴的成本，兩數相同便停止。",
+    "sources": [
+      "Contests/Codeforces/Round 1103 (Div. 3)/C.cpp"
+    ],
+    "date": "2026-06-30 03:10:25",
+    "difficulty": "1000"
+  },
+  "Codeforces/2238A": {
+    "title": "Codeforces 2238A - Another Puzzle from Papyrus",
+    "url": "https://codeforces.com/contest/2238/problem/A",
+    "group": "Round 1106 (Div.2)",
+    "tag": "Greedy",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "先檢查原順序能否逐項減到目標，再比較付費重排後的成本。排序後若仍有目標超出對應上限，就無法完成。",
+    "sources": [
+      "Contests/Codeforces/Round 1106 (Div.2)/A.cpp"
+    ],
+    "date": "2026-06-30 03:10:25",
+    "difficulty": "800"
+  },
+  "Codeforces/2238B": {
+    "title": "Codeforces 2238B - Crimson Triples",
+    "url": "https://codeforces.com/contest/2238/problem/B",
+    "group": "Round 1106 (Div.2)",
+    "tag": "數論",
+    "time": "n",
+    "space": "1",
+    "idea": "固定中間的 b，兩側各有 n 整除 b 個可選倍數。兩側選擇互相獨立，因此累加商的平方。",
+    "sources": [
+      "Contests/Codeforces/Round 1106 (Div.2)/B.cpp"
+    ],
+    "date": "2026-06-30 03:10:25",
+    "difficulty": "900"
+  },
+  "Codeforces/2241A": {
+    "title": "Codeforces 2241A - Divide and Conquer",
+    "url": "https://codeforces.com/contest/2241/problem/A",
+    "group": "Round 1107 (Div. 3)",
+    "tag": "數論",
+    "time": "1",
+    "space": "1",
+    "idea": "檢查 a 除以 b 的餘數，餘數為零正好表示能分成完整的等份。",
+    "sources": [
+      "Contests/Codeforces/Round 1107 (Div. 3)/A.cpp"
+    ],
+    "date": "2026-07-03 03:23:32",
+    "difficulty": "800"
+  },
+  "Codeforces/2241B": {
+    "title": "Codeforces 2241B - Good times Good times",
+    "url": "https://codeforces.com/contest/2241/problem/B",
+    "group": "Round 1107 (Div. 3)",
+    "tag": "構造",
+    "time": "log₁₀x",
+    "space": "1",
+    "idea": "反覆整除十來計算位數，同時將 y 乘十。最後輸出 y+1，使兩個一之間保留所需的位數。",
+    "sources": [
+      "Contests/Codeforces/Round 1107 (Div. 3)/B.cpp"
+    ],
+    "date": "2026-07-09 13:32:02",
+    "difficulty": "1100"
+  },
+  "Codeforces/2246A": {
+    "title": "Codeforces 2246A - farmpiggie and Subset Sum",
+    "url": "https://codeforces.com/contest/2246/problem/A",
+    "group": "Round 1108 (Div. 2)",
+    "tag": "構造",
+    "time": "n",
+    "space": "1",
+    "idea": "將連續整數兩兩分組，每組以偶數在前、奇數在後的方向輸出。每個整數恰好使用一次。",
+    "sources": [
+      "Contests/Codeforces/Round 1108 (Div. 2)/A.cpp"
+    ],
+    "date": "2026-07-12 23:05:15",
+    "difficulty": "800"
+  },
+  "Codeforces/2244C": {
+    "title": "Codeforces 2244C - Stepan and Permutation",
+    "url": "https://codeforces.com/contest/2244/problem/C",
+    "group": "Round 1109 (Div. 3)",
+    "tag": "並查集",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "將距離為 x 或 y 的位置合併。元素只能在連通分量內交換，因此逐一檢查目前位置與目標位置是否同根。此版使用路徑壓縮。",
+    "sources": [
+      "Contests/Codeforces/Round 1109 (Div. 3)/C.cpp"
+    ],
+    "date": "2026-09-05 02:49:43",
+    "difficulty": "1100"
+  },
+  "Codeforces/2247A": {
+    "title": "Codeforces 2247A - Zero Sum",
+    "url": "https://codeforces.com/contest/2247/problem/A",
+    "group": "Round 1111 (Div. 2)",
+    "tag": "數論",
+    "time": "n",
+    "space": "1",
+    "idea": "累加所有項目後檢查總和絕對值除以四的餘數。逐項輸入即可，不必保留陣列。",
+    "sources": [
+      "Contests/Codeforces/Round 1111 (Div. 2)/A.cpp"
+    ],
+    "date": "2026-07-23 00:19:14",
+    "difficulty": "800"
+  },
+  "Codeforces/2254A": {
+    "title": "Codeforces 2254A - Riptide",
+    "url": "https://codeforces.com/contest/2254/problem/A",
+    "group": "Round 1114 (Div. 3)",
+    "tag": "Sorting",
+    "time": "1",
+    "space": "1",
+    "idea": "將三個數排序後，最近的一對一定相鄰。比較左右兩段差值即可排除最遠的兩端。",
+    "sources": [
+      "Contests/Codeforces/Round 1114 (Div. 3)/A.cpp"
+    ],
+    "date": "2026-09-05 02:49:43",
+    "difficulty": "800"
+  },
+  "Codeforces/2254B": {
+    "title": "Codeforces 2254B - Evanescent",
+    "url": "https://codeforces.com/contest/2254/problem/B",
+    "group": "Round 1114 (Div. 3)",
+    "tag": "字串",
+    "time": "n",
+    "space": "n",
+    "idea": "先以相鄰字元的變化次數計算段數。移除一個內部字元只會影響兩條舊邊和一條新邊，枚舉位置取最大改善量。",
+    "sources": [
+      "Contests/Codeforces/Round 1114 (Div. 3)/B.cpp"
+    ],
+    "date": "2026-09-05 02:49:43",
+    "difficulty": "900"
+  },
+  "Codeforces/2252A": {
+    "title": "Codeforces 2252A - Boss Fight",
+    "url": "https://codeforces.com/contest/2252/problem/A",
+    "group": "Round 1115 (Div. 2)",
+    "tag": "計數",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "用 map 追蹤出現最多次的數值。其餘數能穿插的次數有限，從總和扣掉眾數乘上超額次數 max(0,2f−n−2)，f 是最高頻率。",
+    "sources": [
+      "Contests/Codeforces/Round 1115 (Div. 2)/A.cpp"
+    ],
+    "date": "2026-09-05 02:49:43",
+    "difficulty": "800"
+  },
+  "Codeforces/2259A": {
+    "title": "Codeforces 2259A - Moo Language School",
+    "url": "https://codeforces.com/contest/2259/problem/A",
+    "group": "Round 1119 (Div.3)",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "n",
+    "idea": "以 k 為步長分段掃描，段內找到零即可提前停止。只有整段都是一時才增加一次成本。",
+    "sources": [
+      "Contests/Codeforces/Round 1119 (Div.3)/A.cpp"
+    ],
+    "date": "2026-09-06 23:03:07",
+    "difficulty": "800"
+  },
+  "Codeforces/2259B": {
+    "title": "Codeforces 2259B - Minus Two",
+    "url": "https://codeforces.com/contest/2259/problem/B",
+    "group": "Round 1119 (Div.3)",
+    "tag": "數論",
+    "time": "n",
+    "space": "1",
+    "idea": "分別計算奇數、只含一個因數二、以及四的倍數的數量。每個數只屬於一組，取最大組的大小。",
+    "sources": [
+      "Contests/Codeforces/Round 1119 (Div.3)/B.cpp"
+    ],
+    "date": "2026-09-06 23:03:07",
+    "difficulty": "800"
+  },
+  "Codeforces/2259C": {
+    "title": "Codeforces 2259C - 101",
+    "url": "https://codeforces.com/contest/2259/problem/C",
+    "group": "Round 1119 (Div.3)",
+    "tag": "構造",
+    "time": "n",
+    "space": "n",
+    "idea": "記下已知一與未知位置的左右界。若最外側未知位置可以延伸一的範圍，就填一，其餘未知位置補零。",
+    "sources": [
+      "Contests/Codeforces/Round 1119 (Div.3)/C.cpp"
+    ],
+    "date": "2026-09-06 23:03:07",
+    "difficulty": "1000"
+  },
+  "Codeforces/2266A": {
+    "title": "Codeforces 2266A - Good Contest",
+    "url": "https://codeforces.com/contest/2266/problem/A",
+    "group": "Round 1122 (Div. 3)",
+    "tag": "數學",
+    "time": "1",
+    "space": "1",
+    "idea": "三個限制中最小的值先成為瓶頸，將總數 n 扣掉這個最小值即可。",
+    "sources": [
+      "Contests/Codeforces/Round 1122 (Div. 3)/A.cpp"
+    ],
+    "date": "2026-09-21 23:56:44",
+    "difficulty": "800"
+  },
+  "Codeforces/2266B": {
+    "title": "Codeforces 2266B - Three Piles",
+    "url": "https://codeforces.com/contest/2266/problem/B",
+    "group": "Round 1122 (Div. 3)",
+    "tag": "數學",
+    "time": "1",
+    "space": "1",
+    "idea": "先比較前兩堆的差，再看第三堆能否跨過兩倍差距。分段計算後就能直接輸出結果，無須模擬每次移動。",
+    "sources": [
+      "Contests/Codeforces/Round 1122 (Div. 3)/B.cpp"
+    ],
+    "date": "2026-09-21 23:56:44",
+    "difficulty": "800"
+  },
+  "Codeforces/2277A": {
+    "title": "Codeforces 2277A - Subset Selecting",
+    "url": "https://codeforces.com/contest/2277/problem/A",
+    "group": "Round 1129 (Div. 2)",
+    "tag": "計數",
+    "time": "n+U",
+    "space": "U",
+    "idea": "先以頻率表存下每個值，U 為值域大小。從零起逐層扣除 k 個名額，加入下一層的數量，遇到缺值或不足時停止。",
+    "sources": [
+      "Contests/Codeforces/Round 1129 (Div. 2)/A.cpp"
+    ],
+    "date": "2026-10-24 20:16:56",
+    "difficulty": "800"
+  },
+  "Codeforces/2277B": {
+    "title": "Codeforces 2277B - Sequence Decreasing",
+    "url": "https://codeforces.com/contest/2277/problem/B",
+    "group": "Round 1129 (Div. 2)",
+    "tag": "數學",
+    "time": "n",
+    "space": "n",
+    "idea": "一次掃描記錄是否出現零或小於長度 n 的值。存在可消去的起點時輸出 n，否則輸出零。",
+    "sources": [
+      "Contests/Codeforces/Round 1129 (Div. 2)/b.cpp"
+    ],
+    "date": "2026-10-24 20:16:56",
+    "difficulty": "900"
+  },
+  "Codeforces/2272A": {
+    "title": "Codeforces 2272A - Maximize One MEX",
+    "url": "https://codeforces.com/contest/2272/problem/A",
+    "group": "Round 1130 (Div. 2)",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "n",
+    "idea": "前綴 MEX 單調不減，第 k 大就是長度 n−k+1 的前綴。把前綴最大值和後綴最小值交換，讓前綴補入最小的缺值。若後綴沒有更小的值就不交換。",
+    "sources": [
+      "Contests/Codeforces/Round 1130 (Div. 2)/A.cpp"
+    ],
+    "date": "2026-10-26 23:56:26",
+    "difficulty": "800"
+  },
+  "Codeforces/2294A": {
+    "title": "Codeforces 2294A - Domino String",
+    "url": "https://codeforces.com/contest/2294/problem/A",
+    "group": "Round 1139 (Div. 2)",
+    "tag": "字串",
+    "time": "n",
+    "space": "n",
+    "idea": "從字串開頭向右掃描，遇到第一個不同字元就停止。此時累加的長度正是第一段連續相同字元的長度。",
+    "sources": [
+      "Contests/Codeforces/Round 1139 (Div. 2)/A.cpp"
+    ],
+    "date": "2026-12-11 01:21:50",
+    "difficulty": ""
+  },
+  "Codeforces/2294B": {
+    "title": "Codeforces 2294B - Koshary II",
+    "url": "https://codeforces.com/contest/2294/problem/B",
+    "group": "Round 1139 (Div. 2)",
+    "tag": "數學",
+    "time": "1",
+    "space": "1",
+    "idea": "把 k 個位置分成奇數位與偶數位。偶數位固定貢獻二，奇數位分別取一與三便得到上下界，再檢查 n 是否落在區間內。",
+    "sources": [
+      "Contests/Codeforces/Round 1139 (Div. 2)/B.cpp"
+    ],
+    "date": "2026-12-11 01:21:50",
+    "difficulty": ""
+  },
+  "Codeforces/489B": {
+    "title": "Codeforces 489B - BerSU Ball",
+    "url": "https://codeforces.com/contest/489/problem/B",
+    "group": "Round 277.5 (Div. 2)",
+    "tag": "雙指標",
+    "time": "n·logn+m·logm",
+    "space": "n+m",
+    "idea": "兩組能力值排序後，差距至多一就立即配對。否則略過較小的一方，因為它也無法匹配後面更大的值。",
+    "sources": [
+      "Contests/Codeforces/Round 277.5 (Div. 2)/B.cpp"
+    ],
+    "date": "2026-09-23 01:23:20",
+    "difficulty": "1200"
+  },
+  "UVa/UVa882": {
+    "title": "UVa 882 - The Mailbox Manufacturers Problem",
+    "url": "https://onlinejudge.org/external/8/882.pdf",
+    "group": "",
+    "tag": "區間DP",
+    "time": "kn³",
+    "space": "kn²",
+    "idea": "以剩餘信箱數 k 和待測樓層區間記憶化。枚舉試爆位置，加上破壞與未破壞兩支中較昂貴的成本，再選最小值。",
+    "sources": [
+      "Course/115-1/P1 UVA882.cpp"
+    ],
+    "date": "2026-10-30 16:16:18",
+    "notice": "網頁版略去本機測試用的 freopen，改由標準輸入輸出。"
+  },
+  "UVa/UVa1366": {
+    "title": "UVa 1366 - Martian Mining",
+    "url": "https://onlinejudge.org/external/13/1366.pdf",
+    "group": "",
+    "tag": "DP",
+    "time": "nm",
+    "space": "nm",
+    "idea": "各自預算橫向與縱向礦量前綴，再比較從上方和左方延伸時能追加的收益。每個格子只保留較大的累積量。",
+    "sources": [
+      "Course/115-1/P11 UVA1366.cpp"
+    ],
+    "date": "2026-10-30 16:16:18",
+    "notice": "網頁版略去本機測試用的 freopen，改由標準輸入輸出。"
+  },
+  "UVa/UVa10020": {
+    "title": "UVa 10020 - Minimal coverage",
+    "url": "https://onlinejudge.org/external/100/10020.pdf",
+    "group": "",
+    "tag": "Greedy",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "將區間按左端排序。每次考慮所有能銜接目前覆蓋範圍的區間，選最向右延伸的一段，無法前進就代表有缺口。",
+    "sources": [
+      "Course/115-1/P12 UVA10020.cpp"
+    ],
+    "date": "2026-10-29 01:03:31"
+  },
+  "UVa/UVa11490": {
+    "title": "UVa 11490 - Just Another Problem",
+    "url": "https://onlinejudge.org/external/114/11490.pdf",
+    "group": "",
+    "tag": "數論",
+    "time": "√n",
+    "space": "1",
+    "idea": "枚舉受平方項限制的邊長，從面積扣掉固定區域後檢查剩餘部分是否整除。只輸出能還原整數尺寸的解。",
+    "sources": [
+      "Course/115-1/P13 UVA11490.cpp",
+      "UVA/11490 Just Another Problem.cpp"
+    ],
+    "date": "2026-02-25 23:18:19"
+  },
+  "UVa/UVa11516": {
+    "title": "UVa 11516 - WiFi",
+    "url": "https://onlinejudge.org/external/115/11516.pdf",
+    "group": "",
+    "tag": "BinarySearch",
+    "time": "m·logm+mI",
+    "space": "m",
+    "idea": "將房屋排序。給定半徑時，讓每台基地台從第一間未覆蓋的房子向右覆蓋一個直徑，再依所需台數做 I 輪二分。",
+    "sources": [
+      "Course/115-1/P16 UVA11516.cpp"
+    ],
+    "date": "2026-12-11 01:21:50"
+  },
+  "UVa/UVa825": {
+    "title": "UVa 825 - Walking on the Safe Side",
+    "url": "https://onlinejudge.org/external/8/825.pdf",
+    "group": "",
+    "tag": "DP",
+    "time": "nm",
+    "space": "nm",
+    "idea": "將危險格標成不可走。每格只累加可通行的上方與左方路徑數，起點單獨初始化，避免跨過障礙。",
+    "sources": [
+      "Course/115-1/P17 UVA825.cpp",
+      "UVA/825 Walking on the Safe Side.cpp"
+    ],
+    "date": "2026-05-13 01:01:53"
+  },
+  "UVa/UVa911": {
+    "title": "UVa 911 - Multinomial Coefficients",
+    "url": "https://onlinejudge.org/external/9/911.pdf",
+    "group": "",
+    "tag": "組合數",
+    "time": "n+m",
+    "space": "n+m",
+    "idea": "有重複元素的排列可由 n 的階乘除以每組重數的階乘得到。共 m 組，複雜度按整數運算估計，實際成本隨位數增加。",
+    "sources": [
+      "Course/115-1/P18 UVA911.py"
+    ],
+    "date": "2026-12-03 11:57:35"
+  },
+  "UVa/UVa1160": {
+    "title": "UVa 1160 - X-Plosives",
+    "url": "https://onlinejudge.org/external/11/1160.pdf",
+    "group": "",
+    "tag": "並查集",
+    "time": "U+m·logU",
+    "space": "U",
+    "idea": "用並查集維護已連通的元素。若一對元素已經同根，加入它會產生環，因此拒絕並計數。U 是編號上限，m 為輸入對數。",
+    "sources": [
+      "Course/115-1/P2 LA3644.cpp"
+    ],
+    "date": "2026-10-30 02:23:46"
+  },
+  "UVa/UVa1292": {
+    "title": "UVa 1292 - Strategic game",
+    "url": "https://onlinejudge.org/external/12/1292.pdf",
+    "group": "",
+    "tag": "樹形DP",
+    "time": "n",
+    "space": "n",
+    "idea": "每個節點分選入和不選兩種狀態。不選父節點時所有孩子都要選，選了父節點則孩子可以取兩種狀態中較小者。",
+    "sources": [
+      "Course/115-1/P21 UVA1292.cpp"
+    ],
+    "date": "2026-12-03 11:57:35"
+  },
+  "UVa/UVa12810": {
+    "title": "UVa 12810 - Sumthing",
+    "url": "https://onlinejudge.org/external/128/12810.pdf",
+    "group": "",
+    "tag": "快速冪",
+    "time": "n+logM",
+    "space": "1",
+    "idea": "每個值對乘積貢獻一加上該值的兩倍。乘完扣除空選擇，再乘二的模反元素。模數 M 為質數，因此可用快速冪取得反元素。",
+    "sources": [
+      "Course/115-1/P3 UVA12810.cpp"
+    ],
+    "date": "2026-10-30 16:16:18",
+    "notice": "網頁版略去本機測試用的 freopen，改由標準輸入輸出。"
+  },
+  "UVa/UVa10120": {
+    "title": "UVa 10120 - Gift",
+    "url": "https://onlinejudge.org/external/101/10120.pdf",
+    "group": "",
+    "tag": "DFS",
+    "time": "2ⁿ",
+    "space": "n",
+    "idea": "從位置一開始，照遞增奇數步長向左、右嘗試，出界就回溯。小規模直接搜尋，程式對 n 至少為 49 的情形直接判定可達。",
+    "sources": [
+      "Course/115-1/P4 UVA10120.cpp"
+    ],
+    "date": "2026-10-30 16:16:18"
+  },
+  "LeetCode/102": {
+    "title": "LeetCode 102 - Binary Tree Level Order Traversal",
+    "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/description/",
+    "group": "",
+    "tag": "BFS",
+    "time": "n",
+    "space": "n",
+    "idea": "記下每輪開始時佇列中的節點數，只取出這麼多個節點。新加入的子節點一律留到下一輪，兩個版本分別用容器與陣列保存佇列。",
+    "sources": [
+      "LeetCode/102 Binary Tree Level Order Traversal.cpp"
+    ],
+    "date": "2026-01-14 23:10:02",
+    "difficulty": "Medium"
+  },
+  "LeetCode/103": {
+    "title": "LeetCode 103 - Binary Tree Zigzag Level Order Traversal",
+    "url": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/description/",
+    "group": "",
+    "tag": "BFS",
+    "time": "n",
+    "space": "n",
+    "idea": "逐層收集節點值，依層數交替輸出方向，讓偶數層和奇數層的順序相反。",
+    "sources": [
+      "LeetCode/103 Binary Tree Zigzag Level Order Traversal.cpp"
+    ],
+    "date": "2026-01-14 23:10:04",
+    "difficulty": "Medium"
+  },
+  "LeetCode/104": {
+    "title": "LeetCode 104 - Maximum Depth of Binary Tree",
+    "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/description/",
+    "group": "",
+    "tag": "DFS",
+    "time": "n",
+    "space": "h",
+    "idea": "空樹深度是零。左右子樹中取較大的深度再加上根節點，遞迴堆疊最多保留樹高 h 層。",
+    "sources": [
+      "LeetCode/104 Maximum Depth of Binary Tree.cpp"
+    ],
+    "date": "2026-01-15 00:30:38",
+    "difficulty": "Easy"
+  },
+  "LeetCode/105": {
+    "title": "LeetCode 105 - Construct Binary Tree from Preorder and Inorder Traversal",
+    "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+    "group": "",
+    "tag": "遞迴",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "前序首項是根，在中序的位置決定左右子樹大小。先用有序 map 建立索引，再按範圍遞迴切分。",
+    "sources": [
+      "LeetCode/105 Construct Binary Tree from Preorder and Inorder Traversal.cpp"
+    ],
+    "date": "2026-01-17 22:07:26",
+    "difficulty": "Medium"
+  },
+  "LeetCode/1109": {
+    "title": "LeetCode 1109 - Corporate Flight Bookings",
+    "url": "https://leetcode.com/problems/corporate-flight-bookings/",
+    "group": "",
+    "tag": "差分",
+    "time": "n+m",
+    "space": "n",
+    "idea": "對每筆訂位在左端加上人數、右端之後扣回。累加差分便能一次還原 n 班航班收到的 m 筆訂位。",
+    "sources": [
+      "LeetCode/1109 Corporate Flight Bookings.cpp"
+    ],
+    "date": "2026-01-19 14:50:17",
+    "difficulty": "Medium"
+  },
+  "LeetCode/111": {
+    "title": "LeetCode 111 - Minimum Depth of Binary Tree",
+    "url": "https://leetcode.com/problems/minimum-depth-of-binary-tree/description/",
+    "group": "",
+    "tag": "DFS",
+    "time": "n",
+    "space": "h",
+    "idea": "只有沒有子節點的節點才算葉子。缺少一邊時不能把空子樹當最短路徑，必須沿存在的分支繼續。",
+    "sources": [
+      "LeetCode/111 Minimum Depth of Binary Tree.cpp"
+    ],
+    "date": "2026-01-15 00:30:40",
+    "difficulty": "Easy"
+  },
+  "LeetCode/1124": {
+    "title": "LeetCode 1124 - Longest Well-Performing Interval",
+    "url": "https://leetcode.com/problems/longest-well-performing-interval/",
+    "group": "",
+    "tag": "PrefixSum",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "累的日子記正一，其餘記負一。前綴為正就取整段，否則在 map 尋找比目前少一的最早前綴位置。",
+    "sources": [
+      "LeetCode/1124 Longest Well-Performing Interval.cpp"
+    ],
+    "date": "2026-01-13 18:34:24",
+    "difficulty": "Medium"
+  },
+  "LeetCode/1143": {
+    "title": "LeetCode 1143 - Longest Common Subsequence",
+    "url": "https://leetcode.com/problems/longest-common-subsequence/",
+    "group": "",
+    "tag": "DP",
+    "time": "nm",
+    "space": "nm",
+    "idea": "用兩個前綴的長度作狀態。末字元相同就沿對角線加一，否則比較各捨棄一個末字元的答案。",
+    "sources": [
+      "LeetCode/1143 Longest Common Subsequence.cpp"
+    ],
+    "date": "2026-04-25 01:39:54",
+    "difficulty": "Medium"
+  },
+  "LeetCode/121": {
+    "title": "LeetCode 121 - Best Time to Buy and Sell Stock",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/?envType=study-plan-v2&envId=top-interview-150",
+    "group": "",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "1",
+    "idea": "掃描到今天時，以之前最低的買入價格計算賣出利潤。同步更新最低價和最佳利潤，確保買入在賣出之前。",
+    "sources": [
+      "LeetCode/121 Best Time to Buy and Sell Stock.cpp"
+    ],
+    "date": "2026-05-05 23:41:44",
+    "difficulty": "Easy"
+  },
+  "LeetCode/122": {
+    "title": "LeetCode 122 - Best Time to Buy and Sell Stock II",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/?envType=study-plan-v2&envId=top-interview-150",
+    "group": "",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "1",
+    "idea": "把一段上漲拆成相鄰兩天的價差，總收益相同。累加所有正價差即可避開下跌區間。",
+    "sources": [
+      "LeetCode/122 Best Time to Buy and Sell Stock II.cpp"
+    ],
+    "date": "2026-05-05 23:41:46",
+    "difficulty": "Medium"
+  },
+  "LeetCode/125": {
+    "title": "LeetCode 125 - Valid Palindrome",
+    "url": "https://leetcode.com/problems/valid-palindrome/?envType=study-plan-v2&envId=top-interview-150",
+    "group": "",
+    "tag": "雙指標",
+    "time": "n",
+    "space": "1",
+    "idea": "從兩端略過非英數字元，忽略大小寫後比較。兩端不相等就能提早判定失敗。",
+    "sources": [
+      "LeetCode/125 Valid Palindrome.cpp"
+    ],
+    "date": "2026-04-21 22:36:08",
+    "difficulty": "Easy"
+  },
+  "LeetCode/1306": {
+    "title": "LeetCode 1306 - Jump Game III",
+    "url": "https://leetcode.com/problems/jump-game-iii/",
+    "group": "",
+    "tag": "DFS",
+    "time": "n",
+    "space": "n",
+    "idea": "把索引視為節點，向左右各跳當前格的數值。標記已拜訪的位置以避免循環，抵達零就找到解。",
+    "sources": [
+      "LeetCode/1306 Jump Game.cpp"
+    ],
+    "date": "2026-04-18 16:23:43",
+    "difficulty": "Medium"
+  },
+  "LeetCode/134": {
+    "title": "LeetCode 134 - Gas Station",
+    "url": "https://leetcode.com/problems/gas-station/",
+    "group": "",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "1",
+    "idea": "從候選站往前累加每站淨油量。若在某站耗盡，這段內的起點都無法做得更好，直接從下一站重試。",
+    "sources": [
+      "LeetCode/134 Gas Station.cpp"
+    ],
+    "date": "2026-02-03 23:27:01",
+    "difficulty": "Medium"
+  },
+  "LeetCode/1371": {
+    "title": "LeetCode 1371 - Find the Longest Substring Containing Vowels in Even Counts",
+    "url": "https://leetcode.com/problems/find-the-longest-substring-containing-vowels-in-even-counts/description/",
+    "group": "",
+    "tag": "位元運算",
+    "time": "n",
+    "space": "1",
+    "idea": "五個位元分別記錄母音次數的奇偶性。兩個前綴狀態相同，夾在中間的每種母音就都出現偶數次。",
+    "sources": [
+      "LeetCode/1371 Find the Longest Substring Containing Vowels in Even Counts.cpp"
+    ],
+    "date": "2026-01-13 21:26:48",
+    "difficulty": "Medium"
+  },
+  "LeetCode/155": {
+    "title": "LeetCode 155 - Min Stack",
+    "url": "https://leetcode.com/problems/min-stack/description/?envType=study-plan-v2&envId=top-interview-150",
+    "group": "",
+    "tag": "Stack",
+    "time": "1",
+    "space": "n",
+    "idea": "每個元素連同入棧當下的最小值一起保存。彈出後，前一層的最小值自然恢復，表中時間為單次操作。",
+    "sources": [
+      "LeetCode/155 Min Stack.cpp"
+    ],
+    "date": "2026-04-23 14:57:26",
+    "difficulty": "Medium"
+  },
+  "LeetCode/1590": {
+    "title": "LeetCode 1590 - Make Sum Divisible by P",
+    "url": "https://leetcode.com/problems/make-sum-divisible-by-p/description/",
+    "group": "",
+    "tag": "PrefixSum",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "刪掉的區間和必須與總和模 p 同餘。在 map 保存每種餘數最新的位置，讓符合條件的區間盡量短。",
+    "sources": [
+      "LeetCode/1590 Make Sum Divisible by P.cpp"
+    ],
+    "date": "2026-01-13 18:34:32",
+    "difficulty": "Medium"
+  },
+  "LeetCode/160": {
+    "title": "LeetCode 160 - Intersection of Two Linked Lists",
+    "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+    "group": "",
+    "tag": "LinkedList",
+    "time": "n+m",
+    "space": "1",
+    "idea": "先消除兩條鏈結串列到尾端的長度差，再同步前進，以節點位址判斷交點，避免把相同數值誤認為同一節點。",
+    "sources": [
+      "LeetCode/160 Intersection of Two Linked Lists.cpp"
+    ],
+    "date": "2026-01-18 23:07:09",
+    "difficulty": "Easy"
+  },
+  "LeetCode/162": {
+    "title": "LeetCode 162 - Find Peak Element",
+    "url": "https://leetcode.com/problems/find-peak-element/",
+    "group": "",
+    "tag": "BinarySearch",
+    "time": "logn",
+    "space": "1",
+    "idea": "比較中點與鄰近元素形成的坡度。沿著上升的一側縮小範圍，該側必然能找到峰值。",
+    "sources": [
+      "LeetCode/162 Find Peak Element.cpp"
+    ],
+    "date": "2025-12-05 22:27:01",
+    "difficulty": "Medium"
+  },
+  "LeetCode/167": {
+    "title": "LeetCode 167 - Two Sum II - Input Array Is Sorted",
+    "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/?envType=study-plan-v2&envId=top-interview-150",
+    "group": "",
+    "tag": "雙指標",
+    "time": "n",
+    "space": "1",
+    "idea": "兩端的和過小就移動左端，過大就移動右端。陣列已排序，因此每一步都能排除一個不可能的端點。",
+    "sources": [
+      "LeetCode/167 Two Sum II - Input Array Is Sorted.cpp"
+    ],
+    "date": "2026-05-08 00:35:17",
+    "difficulty": "Medium"
+  },
+  "LeetCode/209": {
+    "title": "LeetCode 209 - Minimum Size Subarray Sum",
+    "url": "https://leetcode.com/problems/minimum-size-subarray-sum/",
+    "group": "",
+    "tag": "SlidingWindow",
+    "time": "n",
+    "space": "1",
+    "idea": "正數讓區間和隨右端擴張而增加。只要移除最左項後仍達標，就持續縮短並更新最小長度。",
+    "sources": [
+      "LeetCode/209 Minimum Size Subarray Sum.cpp"
+    ],
+    "date": "2026-01-26 15:39:37",
+    "difficulty": "Medium"
+  },
+  "LeetCode/212": {
+    "title": "LeetCode 212 - Word Search II",
+    "url": "https://leetcode.com/problems/word-search-ii/",
+    "group": "",
+    "tag": "Trie",
+    "time": "S+mn·4ᴸ",
+    "space": "S+L",
+    "idea": "先將總長 S 的單字建成字典樹。在 m×n 棋盤上回溯，只沿存在的前綴移動，深度受最長單字 L 限制。",
+    "sources": [
+      "LeetCode/212 Word Search II.cpp"
+    ],
+    "date": "2026-01-12 22:54:17",
+    "difficulty": "Hard"
+  },
+  "LeetCode/215": {
+    "title": "LeetCode 215 - Kth Largest Element in an Array",
+    "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+    "group": "",
+    "tag": "Quickselect",
+    "time": "平均n，最壞n²",
+    "space": "1",
+    "idea": "第 k 大等於升序索引 n−k。隨機選基準分區後，只保留包含該索引的一側，落在等值區就停止。",
+    "sources": [
+      "LeetCode/215 kth largest element in an array.cpp"
+    ],
+    "date": "2025-12-05 22:24:28",
+    "difficulty": "Medium"
+  },
+  "LeetCode/2208": {
+    "title": "LeetCode 2208 - Minimum Operations to Halve Array Sum",
+    "url": "https://leetcode.com/problems/minimum-operations-to-halve-array-sum/",
+    "group": "",
+    "tag": "Heap",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "每次取最大值減半，這一步能取得最大的減量。把剩下的一半放回堆，直到累積減量達原總和的一半。",
+    "sources": [
+      "LeetCode/2208 Minimum Operations to Halve Array Sum.cpp"
+    ],
+    "date": "2026-01-08 20:18:16",
+    "difficulty": "Medium"
+  },
+  "LeetCode/2218": {
+    "title": "LeetCode 2218 - Maximum Value of K Coins From Piles",
+    "url": "https://leetcode.com/problems/maximum-value-of-k-coins-from-piles/",
+    "group": "",
+    "tag": "背包DP",
+    "time": "kS",
+    "space": "nk+S",
+    "idea": "每堆只能拿前幾枚，先存前綴價值。依序加入每堆，枚舉從這堆拿幾枚，和上一層剩餘額度的最佳值合併。S 是硬幣總數。",
+    "sources": [
+      "LeetCode/2218 Maximum Value of K Coins From Piles.cpp"
+    ],
+    "date": "2026-10-17 21:27:04",
+    "difficulty": "Hard"
+  },
+  "LeetCode/222": {
+    "title": "LeetCode 222 - Count Complete Tree Nodes",
+    "url": "https://leetcode.com/problems/count-complete-tree-nodes/",
+    "group": "",
+    "tag": "BinaryTree",
+    "time": "log²n",
+    "space": "logn",
+    "idea": "比較最左與最右路徑高度。高度相同就用滿二元樹公式直接計數，否則遞迴處理左右子樹。",
+    "sources": [
+      "LeetCode/222 Count Complete Tree Nodes.cpp"
+    ],
+    "date": "2026-01-17 22:07:27",
+    "difficulty": "Medium"
+  },
+  "LeetCode/228": {
+    "title": "LeetCode 228 - Summary Ranges",
+    "url": "https://leetcode.com/problems/summary-ranges/?envType=study-plan-v2&envId=top-interview-150",
+    "group": "",
+    "tag": "雙指標",
+    "time": "n",
+    "space": "1",
+    "idea": "記下每段起點，持續前進到下一個數不再連續。單一數字直接輸出，多個數字才連接首尾，空間不含回傳結果。",
+    "sources": [
+      "LeetCode/228 Summary Ranges.cpp"
+    ],
+    "date": "2026-04-23 14:57:32",
+    "difficulty": "Easy"
+  },
+  "LeetCode/23": {
+    "title": "LeetCode 23 - Merge k Sorted Lists",
+    "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+    "group": "",
+    "tag": "Heap",
+    "time": "N·log(k+1)",
+    "space": "k",
+    "idea": "把每條串列的第一個節點放進最小堆。每次接上最小節點，再補入它的下一個節點，總共處理 N 個節點。",
+    "sources": [
+      "LeetCode/23 Merge k sorted list.cpp"
+    ],
+    "date": "2025-12-05 22:24:23",
+    "difficulty": "Hard"
+  },
+  "LeetCode/230": {
+    "title": "LeetCode 230 - Kth Smallest Element in a BST",
+    "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/?envType=study-plan-v2&envId=top-interview-150",
+    "group": "",
+    "tag": "DFS",
+    "time": "n",
+    "space": "h",
+    "idea": "中序遍歷二元搜尋樹時，節點依數值遞增出現。走到第 k 個節點就記錄答案，遞迴深度取決於樹高 h。",
+    "sources": [
+      "LeetCode/230 Kth Smallest Element in a BST.cpp"
+    ],
+    "date": "2026-04-17 23:07:56",
+    "difficulty": "Medium"
+  },
+  "LeetCode/25": {
+    "title": "LeetCode 25 - Reverse Nodes in k-Group",
+    "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/description/",
+    "group": "",
+    "tag": "LinkedList",
+    "time": "n",
+    "space": "1",
+    "idea": "每次先確認還有完整的 k 個節點，再反轉該段並接回前後兩端。最後不足一組的部分維持原順序。",
+    "sources": [
+      "LeetCode/25 Reverse Nodes in k-Group.cpp"
+    ],
+    "date": "2026-01-18 23:07:04",
+    "difficulty": "Hard"
+  },
+  "LeetCode/28": {
+    "title": "LeetCode 28 - Find the Index of the First Occurrence in a String",
+    "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/?envType=study-plan-v2&envId=top-interview-150",
+    "group": "",
+    "tag": "字串",
+    "time": "nm",
+    "space": "m",
+    "idea": "枚舉文字中容得下長度 m 模式的起點。取出等長子字串逐一比對，第一個相符的位置就是最早解。",
+    "sources": [
+      "LeetCode/28 Find the Index of the First Occurrence in a String.cpp"
+    ],
+    "date": "2026-04-26 22:49:18",
+    "difficulty": "Easy"
+  },
+  "LeetCode/297": {
+    "title": "LeetCode 297 - Serialize and Deserialize Binary Tree",
+    "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+    "group": "",
+    "tag": "BinaryTree",
+    "time": "n",
+    "space": "n",
+    "idea": "序列化時記下空節點，讓樹形可以還原。先序版依遞迴順序讀回，層序版則用佇列替父節點依序補上左右孩子。",
+    "sources": [
+      "LeetCode/297 Serialize and Deserialize Binary Tree.cpp"
+    ],
+    "date": "2026-01-17 22:07:31",
+    "notice": "下方兩個 Codec 是獨立版本，提交時擇一即可。",
+    "difficulty": "Hard"
+  },
+  "LeetCode/3": {
+    "title": "LeetCode 3 - Longest Substring Without Repeating Characters",
+    "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+    "group": "",
+    "tag": "SlidingWindow",
+    "time": "n",
+    "space": "1",
+    "idea": "記住每個字元上次出現的位置。右端遇到重複字元時，左端只往右移到舊位置之後，固定字元集可直接查表。",
+    "sources": [
+      "LeetCode/3 Longest Substring Without Repeating Characters.cpp"
+    ],
+    "date": "2026-01-26 15:39:31",
+    "difficulty": "Medium"
+  },
+  "LeetCode/303": {
+    "title": "LeetCode 303 - Range Sum Query - Immutable",
+    "url": "https://leetcode.com/problems/range-sum-query-immutable/description/",
+    "group": "",
+    "tag": "PrefixSum",
+    "time": "建表n，查詢1",
+    "space": "n",
+    "idea": "多留一個值為零的前綴，閉區間和便是右端之後的前綴減掉左端之前的前綴。",
+    "sources": [
+      "LeetCode/303 Range Sum Query - Immutable.cpp"
+    ],
+    "date": "2026-01-12 23:47:18",
+    "difficulty": "Easy"
+  },
+  "LeetCode/307": {
+    "title": "LeetCode 307 - Range Sum Query - Mutable",
+    "url": "https://leetcode.com/problems/range-sum-query-mutable/",
+    "group": "",
+    "tag": "FenwickTree",
+    "time": "建表n·logn，操作logn",
+    "space": "n",
+    "idea": "樹狀陣列保存不同長度的區間和。單點修改沿索引向上補差值，查詢則用兩個前綴和相減。",
+    "sources": [
+      "LeetCode/307 Range Sum Query - Mutable.cpp"
+    ],
+    "date": "2026-03-29 01:43:50",
+    "difficulty": "Medium"
+  },
+  "LeetCode/315": {
+    "title": "LeetCode 315 - Count of Smaller Numbers After Self",
+    "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+    "group": "",
+    "tag": "MergeSort",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "歸併時保留原索引。對左半部元素統計右半部中嚴格較小的元素數，將貢獻加回原位置。",
+    "sources": [
+      "LeetCode/315 Count of Smaller Numbers After Self.cpp"
+    ],
+    "date": "2025-12-05 22:24:32",
+    "difficulty": "Hard"
+  },
+  "LeetCode/3364": {
+    "title": "LeetCode 3364 - Minimum Positive Sum Subarray",
+    "url": "https://leetcode.com/problems/minimum-positive-sum-subarray/description/",
+    "group": "",
+    "tag": "PrefixSum",
+    "time": "n(r−l+1)",
+    "space": "n",
+    "idea": "先建前綴和，再從各起點枚舉長度 l 到 r 的合法區間。每次用兩個前綴相減，只保留嚴格大於零的最小值。",
+    "sources": [
+      "LeetCode/3364 Minimum Positive Sum Subarray.cpp"
+    ],
+    "date": "2026-01-13 18:34:28",
+    "difficulty": "Medium"
+  },
+  "LeetCode/421": {
+    "title": "LeetCode 421 - Maximum XOR of Two Numbers in an Array",
+    "url": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",
+    "group": "",
+    "tag": "Trie",
+    "time": "nW",
+    "space": "nW",
+    "idea": "依高位到低位建立二進位字典樹。查詢時優先走相反位元，因為高位的貢獻超過所有低位總和，W 為位元數。",
+    "sources": [
+      "LeetCode/421 Maximum XOR of Two Numbers in an Array.cpp"
+    ],
+    "date": "2026-01-12 03:30:04",
+    "difficulty": "Medium"
+  },
+  "LeetCode/45": {
+    "title": "LeetCode 45 - Jump Game II",
+    "url": "https://leetcode.com/problems/jump-game-ii/",
+    "group": "",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "1",
+    "idea": "貪心版將一次跳躍能到達的最遠位置作為分層邊界，掃完這層才增加跳數。逐格更新的 DP 版最壞需平方時間與線性空間，表格列貪心版。",
+    "sources": [
+      "LeetCode/45 Jump Game II.cpp"
+    ],
+    "date": "2026-04-18 16:23:40",
+    "difficulty": "Medium"
+  },
+  "LeetCode/493": {
+    "title": "LeetCode 493 - Reverse Pairs",
+    "url": "https://leetcode.com/problems/reverse-pairs/",
+    "group": "",
+    "tag": "MergeSort",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "左右兩半排好後，用單調移動的指標統計左值大於右值兩倍的跨區配對，再合併兩半。比較時要注意乘二的範圍。",
+    "sources": [
+      "LeetCode/493 Reverse Pairs.cpp"
+    ],
+    "date": "2025-12-05 22:24:35",
+    "difficulty": "Hard"
+  },
+  "LeetCode/494": {
+    "title": "LeetCode 494 - Target Sum",
+    "url": "https://leetcode.com/problems/target-sum/",
+    "group": "",
+    "tag": "背包DP",
+    "time": "n(t+1)",
+    "space": "t+1",
+    "idea": "將正號那組的和記為 t，則兩倍 t 等於總和加目標。排除奇偶不合與無法達成的情形後，倒序更新各子集和的方案數。表中為實際呼叫的背包版本。",
+    "sources": [
+      "LeetCode/494 Target Sum.cpp"
+    ],
+    "date": "2026-10-16 16:24:35",
+    "difficulty": "Medium"
+  },
+  "LeetCode/530": {
+    "title": "LeetCode 530 - Minimum Absolute Difference in BST",
+    "url": "https://leetcode.com/problems/minimum-absolute-difference-in-bst/?envType=study-plan-v2&envId=top-interview-150",
+    "group": "",
+    "tag": "DFS",
+    "time": "n",
+    "space": "h",
+    "idea": "中序遍歷時只需比較前後相鄰的值。若先收集再排序，則需要線性空間與 n log n 時間，表中列中序版。",
+    "sources": [
+      "LeetCode/530 Minimum Absolute Difference in BST.cpp"
+    ],
+    "date": "2026-04-28 22:35:49",
+    "difficulty": "Easy"
+  },
+  "LeetCode/55": {
+    "title": "LeetCode 55 - Jump Game",
+    "url": "https://leetcode.com/problems/jump-game/",
+    "group": "",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "1",
+    "idea": "維護目前還能往前走幾格。每前進一格先消耗一步，再和新位置的跳躍能力取最大值，檢查能否走到最後。",
+    "sources": [
+      "LeetCode/55 Jump Game.cpp"
+    ],
+    "date": "2026-04-18 16:23:41",
+    "difficulty": "Medium"
+  },
+  "LeetCode/560": {
+    "title": "LeetCode 560 - Subarray Sum Equals K",
+    "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+    "group": "",
+    "tag": "PrefixSum",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "目前前綴和減去 k 就是要找的舊前綴。累加它在有序 map 的出現次數後才加入目前前綴，避免算到空區間。",
+    "sources": [
+      "LeetCode/560 Subarray Sum Equals K.cpp"
+    ],
+    "date": "2026-01-12 23:47:20",
+    "difficulty": "Medium"
+  },
+  "LeetCode/662": {
+    "title": "LeetCode 662 - Maximum Width of Binary Tree",
+    "url": "https://leetcode.com/problems/maximum-width-of-binary-tree/",
+    "group": "",
+    "tag": "BFS",
+    "time": "n",
+    "space": "n",
+    "idea": "層序遍歷時替節點保留完全二元樹的相對編號，最右和最左編號相減再加一，能把中間的空位算進寬度。",
+    "sources": [
+      "LeetCode/662 Maximum Width of Binary Tree.cpp"
+    ],
+    "date": "2026-01-14 23:40:11",
+    "difficulty": "Medium"
+  },
+  "LeetCode/67": {
+    "title": "LeetCode 67 - Add Binary",
+    "url": "https://leetcode.com/problems/add-binary/",
+    "group": "",
+    "tag": "模擬",
+    "time": "n+m",
+    "space": "n+m",
+    "idea": "從兩個字串末端往前加，保留進位。當其中一串已用完，繼續處理另一串及最後一個進位。",
+    "sources": [
+      "LeetCode/67 Add Binary.cpp"
+    ],
+    "date": "2026-01-08 20:59:10",
+    "difficulty": "Easy"
+  },
+  "LeetCode/70": {
+    "title": "LeetCode 70 - Climbing Stairs",
+    "url": "https://leetcode.com/problems/climbing-stairs/?envType=study-plan-v2&envId=top-interview-150",
+    "group": "",
+    "tag": "DP",
+    "time": "n",
+    "space": "n",
+    "idea": "到達第 n 階只有走一階或兩階兩種轉移。記住每個位置的剩餘走法，避免遞迴重複計算。",
+    "sources": [
+      "LeetCode/70 Climbing Stairs.cpp"
+    ],
+    "date": "2026-04-19 20:55:38",
+    "difficulty": "Easy"
+  },
+  "LeetCode/76": {
+    "title": "LeetCode 76 - Minimum Window Substring",
+    "url": "https://leetcode.com/problems/minimum-window-substring/",
+    "group": "",
+    "tag": "SlidingWindow",
+    "time": "n+m",
+    "space": "1",
+    "idea": "先記錄目標字元各缺幾個。右端補齊需求後，從左端移除多餘字元並更新最短視窗，字元集大小固定。",
+    "sources": [
+      "LeetCode/76 Minimum Window Substring.cpp"
+    ],
+    "date": "2026-02-03 23:26:55",
+    "difficulty": "Hard"
+  },
+  "LeetCode/912": {
+    "title": "LeetCode 912 - Sort an Array",
+    "url": "https://leetcode.com/problems/sort-an-array/",
+    "group": "",
+    "tag": "Sorting",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "歸併排序將兩個已排序的半段合併，表中列此版本。堆排序可原地完成，快速排序用分區縮小範圍，最壞時間為平方級。",
+    "sources": [
+      "LeetCode/912 Sort an array.cpp"
+    ],
+    "date": "2025-12-05 22:24:39",
+    "difficulty": "Medium"
+  },
+  "LeetCode/958": {
+    "title": "LeetCode 958 - Check Completeness of a Binary Tree",
+    "url": "https://leetcode.com/problems/check-completeness-of-a-binary-tree/",
+    "group": "",
+    "tag": "BFS",
+    "time": "n",
+    "space": "n",
+    "idea": "層序掃描時不能出現只有右子樹的節點。第一個子節點不齊的位置之後，所有節點都必須是葉子。",
+    "sources": [
+      "LeetCode/958 Check Completeness of a Binary Tree.cpp"
+    ],
+    "date": "2026-01-17 22:07:36",
+    "difficulty": "Medium"
+  },
+  "LuoGu/P1048": {
+    "title": "LuoGu P1048 - 採藥",
+    "url": "https://www.luogu.com.cn/problem/P1048",
+    "group": "",
+    "tag": "背包DP",
+    "time": "mt",
+    "space": "t+m",
+    "idea": "每種藥草只能採一次，從總時間 t 倒序更新各時間可取得的最大價值。倒序能避免在同一輪重複採取。",
+    "sources": [
+      "LuoGu/P1048.cpp"
+    ],
+    "date": "2026-10-16 16:24:35"
+  },
+  "LuoGu/P1064": {
+    "title": "LuoGu P1064 - 金明的預算方案",
+    "url": "https://www.luogu.com.cn/problem/P1064",
+    "group": "",
+    "tag": "背包DP",
+    "time": "nm",
+    "space": "n+m",
+    "idea": "每件主件連同附件形成一組。只比較主件、主件配一個附件、主件配兩個附件等合法組合，預算 n 從大到小更新，m 是物品數。",
+    "sources": [
+      "LuoGu/P1064.cpp"
+    ],
+    "date": "2026-10-17 21:27:04"
+  },
+  "LuoGu/P11596": {
+    "title": "LuoGu P11596 - [NOISG 2018 Finals] Lightning Rod",
+    "url": "https://www.luogu.com.cn/problem/P11596",
+    "group": "",
+    "tag": "單調棧",
+    "time": "n",
+    "space": "n",
+    "idea": "由左向右處理避雷針。新避雷針能覆蓋棧頂就彈出，若自己已受保護則跳過。每根最多進出棧一次。",
+    "sources": [
+      "LuoGu/P11596 [NOISG 2018 Finals] Lightning Rod.cpp"
+    ],
+    "date": "2026-09-15 18:55:38"
+  },
+  "LuoGu/P1177": {
+    "title": "LuoGu P1177 - 【模板】排序",
+    "url": "https://www.luogu.com.cn/problem/P1177",
+    "group": "",
+    "tag": "Heap",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "先將輸入組成最大堆，再反覆把堆頂換到未排序區末端，縮小堆並向下調整。表中空間包含存放輸入的陣列。",
+    "sources": [
+      "LuoGu/P1177.cpp"
+    ],
+    "date": "2025-12-05 22:35:19"
+  },
+  "LuoGu/P12690": {
+    "title": "LuoGu P12690 - [KOI 2022 Round 1] ABBC",
+    "url": "https://www.luogu.com.cn/problem/P12690",
+    "group": "",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "n",
+    "idea": "先以佇列將 C 配給最早可用的 B，讓後面的 B 有更多機會和 A 配對。第二輪只考慮尚未被使用的位置。",
+    "sources": [
+      "LuoGu/P12690 [KOI 2022 Round 1] ABBC.cpp"
+    ],
+    "date": "2026-09-17 00:01:25"
+  },
+  "LuoGu/P1616": {
+    "title": "LuoGu P1616 - 瘋狂的採藥",
+    "url": "https://www.luogu.com.cn/problem/P1616",
+    "group": "",
+    "tag": "背包DP",
+    "time": "mt",
+    "space": "m+t",
+    "idea": "每種藥草可以重複選。時間由小到大更新，讓同一輪剛得到的狀態也能再使用目前藥草。",
+    "sources": [
+      "LuoGu/P1616.cpp"
+    ],
+    "date": "2026-10-17 21:27:04"
+  },
+  "LuoGu/P1757": {
+    "title": "LuoGu P1757 - 通天之分組背包",
+    "url": "https://www.luogu.com.cn/problem/P1757",
+    "group": "",
+    "tag": "背包DP",
+    "time": "nm",
+    "space": "n+m",
+    "idea": "先按組別整理物品。每組倒序掃描容量，再比較該組所有可選物品，避免在同一組內取到兩件。",
+    "sources": [
+      "LuoGu/P1757.cpp"
+    ],
+    "date": "2026-10-17 21:27:04"
+  },
+  "LuoGu/P3366": {
+    "title": "LuoGu P3366 - 【模板】最小生成樹",
+    "url": "https://www.luogu.com.cn/problem/P3366",
+    "group": "",
+    "tag": "Kruskal",
+    "time": "m·logm+n",
+    "space": "n+m",
+    "idea": "依權重排序 m 條邊。兩端仍屬不同集合時才選邊並合併，最後確認選到 n−1 條，否則無法連通所有點。",
+    "sources": [
+      "LuoGu/P3366.cpp"
+    ],
+    "date": "2026-03-30 00:16:40"
+  },
+  "LuoGu/P3367": {
+    "title": "LuoGu P3367 - 【模板】並查集",
+    "url": "https://www.luogu.com.cn/problem/P3367",
+    "group": "",
+    "tag": "並查集",
+    "time": "(n+m)·logn",
+    "space": "n",
+    "idea": "用父指標追到集合代表，查找時順便壓縮路徑。合併時連接兩個根，查詢則比較代表是否相同。",
+    "sources": [
+      "LuoGu/P3367.cpp"
+    ],
+    "date": "2026-03-19 14:08:51"
+  },
+  "LuoGu/P3372": {
+    "title": "LuoGu P3372 - 【模板】线段树 1",
+    "url": "https://www.luogu.com.cn/problem/P3372",
+    "group": "",
+    "tag": "SegmentTree",
+    "time": "n+q·logn",
+    "space": "n",
+    "idea": "線段樹節點保存區間和。整段加值時先乘上區間長度並留下延遲標記，只有繼續往下查詢或更新時才下傳。",
+    "sources": [
+      "LuoGu/P3372.cpp"
+    ],
+    "date": "2026-05-24 23:50:29"
+  },
+  "LuoGu/P4231": {
+    "title": "LuoGu P4231 - 三步必殺",
+    "url": "https://www.luogu.com.cn/problem/P4231",
+    "group": "",
+    "tag": "差分",
+    "time": "n+m",
+    "space": "n",
+    "idea": "等差數列做一次差分後，中間變成固定公差。再做一次差分，只須修改區間兩端附近四個位置，最後做兩次前綴和。",
+    "sources": [
+      "LuoGu/P4231.cpp"
+    ],
+    "date": "2026-01-19 14:50:20"
+  },
+  "LuoGu/P5026": {
+    "title": "LuoGu P5026 - Lycanthropy",
+    "url": "https://www.luogu.com.cn/problem/P5026",
+    "group": "",
+    "tag": "差分",
+    "time": "n+m",
+    "space": "n+m",
+    "idea": "將一次落水的波形拆成數段等差數列，分別更新二階差分。使用座標偏移容納左界以外的影響，最後累加兩次還原水位。",
+    "sources": [
+      "LuoGu/P5026.cpp"
+    ],
+    "date": "2026-01-19 17:44:52"
+  },
+  "NowCoder/CountConsistentKeys": {
+    "title": "NowCoder - 接頭密鑰",
+    "url": "https://www.nowcoder.com/practice/c552d3b4dfda49ccb883a6371d9a6932",
+    "group": "",
+    "tag": "Trie",
+    "time": "S",
+    "space": "S",
+    "idea": "將相鄰數值的差編碼成字串，插入字典樹並累計沿途數量。查詢時走完差值前綴，該節點的計數就是符合的鍵數，S 為總編碼長度。",
+    "sources": [
+      "NowCoder/CountConsistentKeys.cpp"
+    ],
+    "date": "2026-01-12 03:29:53"
+  },
+  "NowCoder/ImplementDisjointSet": {
+    "title": "NowCoder - 並查集的實現",
+    "url": "https://www.nowcoder.com/practice/e7ed657974934a30b2010046536a5372",
+    "group": "",
+    "tag": "並查集",
+    "time": "(n+q)·logn",
+    "space": "n",
+    "idea": "每個元素起初自成一組。查詢時沿父節點找到代表並壓縮路徑，合併時只連接不同集合的代表。",
+    "sources": [
+      "NowCoder/ImplementDisjointSet.cpp"
+    ],
+    "date": "2026-03-18 14:13:40"
+  },
+  "NowCoder/LineSegmentCoincide": {
+    "title": "NowCoder - 線段重合",
+    "url": "https://www.nowcoder.com/practice/1ae8d0b6bb4e4bcdbf64ec491f63fc37",
+    "group": "",
+    "tag": "Heap",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "依線段左端排序，最小堆保存仍重疊的右端。先移除已結束或僅接觸端點的線段，再加入目前線段並更新最多重疊數。",
+    "sources": [
+      "NowCoder/LineSegmentCoincide.cpp"
+    ],
+    "date": "2026-01-08 20:22:09"
+  },
+  "NowCoder/LongestPositiveNegativeSubarray": {
+    "title": "NowCoder - 無序陣列中正負數個數相等的最長子陣列長度",
+    "url": "https://www.nowcoder.com/practice/545544c060804eceaed0bb84fcd992fb",
+    "group": "",
+    "tag": "PrefixSum",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "正數和負數分別映成一和負一，零不影響計數。相同前綴值之間正負數量相等，保留第一次出現的位置才能得到最長區間。",
+    "sources": [
+      "NowCoder/LongestPositiveNegativeSubarray.cpp"
+    ],
+    "date": "2026-01-13 18:34:17"
+  },
+  "NowCoder/PrefixSumOfSubarray": {
+    "title": "NowCoder - 未排序陣列中累加和為給定值的最長子數組長度",
+    "url": "https://www.nowcoder.com/practice/36fb0fd3c656480c92b569258a1223d5",
+    "group": "",
+    "tag": "PrefixSum",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "目標區間的左界之前，前綴和必須等於目前前綴減去目標值。用有序 map 保存最早出現的位置，逐一更新最大長度。",
+    "sources": [
+      "NowCoder/PrefixSumOfSubarray.cpp"
+    ],
+    "date": "2026-01-12 23:47:34"
+  },
+  "NowCoder/ShoppingCart": {
+    "title": "NowCoder HJ16 - 購物單",
+    "url": "https://www.nowcoder.com/practice/f9c6f980eeec43ef85be20755ddbeaf4",
+    "group": "",
+    "tag": "背包DP",
+    "time": "nm",
+    "space": "n+m",
+    "idea": "每件主件連同附件形成一組。只比較主件、主件配一個附件、主件配兩個附件等合法組合，預算 n 從大到小更新，m 是物品數。",
+    "sources": [
+      "NowCoder/ShoppingCart.cpp"
+    ],
+    "date": "2026-10-17 21:27:04"
+  },
+  "NowCoder/trieTemplate": {
+    "title": "NowCoder - 字典樹的實現(模板)",
+    "url": "https://www.nowcoder.com/practice/7f8a8553ddbf4eaab749ec988726702b",
+    "group": "",
+    "tag": "Trie",
+    "time": "S",
+    "space": "S",
+    "idea": "每個前綴節點保存通過次數與結尾次數。沿字元路徑更新或查詢，就能區分完整單字和相同前綴。S 為所有操作的字元總數。",
+    "sources": [
+      "NowCoder/TrieTemplate.cpp"
+    ],
+    "date": "2026-01-11 03:49:44"
+  },
+  "UVa/UVa101": {
+    "title": "UVa 101 - The Blocks Problem",
+    "url": "https://onlinejudge.org/external/1/101.pdf",
+    "group": "",
+    "tag": "Stack",
+    "time": "qn",
+    "space": "n",
+    "idea": "用堆疊表示每一堆積木，另存每塊的位置。先按指令歸位上方積木，再搬單塊或整疊，q 為指令數。",
+    "sources": [
+      "UVA/101 The Blocks Problem.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/5.1.2.cpp"
+    ],
+    "date": "2025-12-05 21:43:56"
+  },
+  "UVa/UVa10125": {
+    "title": "UVa 10125 - Sumsets",
+    "url": "https://onlinejudge.org/external/101/10125.pdf",
+    "group": "",
+    "tag": "Map",
+    "time": "n³",
+    "space": "n²",
+    "idea": "先依兩數和整理索引配對，再查詢差值相同且不重用元素的配對。由大的候選答案往回驗證，碰到相同和時仍需檢查索引。",
+    "sources": [
+      "UVA/10125 Sumsets.cpp"
+    ],
+    "date": "2026-03-08 22:32:41"
+  },
+  "UVa/UVa10130": {
+    "title": "UVa 10130 - SuperSale",
+    "url": "https://onlinejudge.org/external/101/10130.pdf",
+    "group": "",
+    "tag": "背包DP",
+    "time": "nW+g",
+    "space": "W",
+    "idea": "每件物品只可選一次，因此倒序更新容量。所有 g 位家人的容量都能查同一張最佳價值表，W 是容量上限。",
+    "sources": [
+      "UVA/10130 Supersale.cpp"
+    ],
+    "date": "2026-05-22 00:34:47"
+  },
+  "UVa/UVa10220": {
+    "title": "UVa 10220 - I Love Big Numbers!",
+    "url": "https://onlinejudge.org/external/102/10220.pdf",
+    "group": "",
+    "tag": "大數運算",
+    "time": "ND",
+    "space": "D",
+    "idea": "每次把新因子乘入十進位陣列並處理進位，最後將各位相加。每筆輸入 N 重新計算，D 是 N 階乘的位數。",
+    "sources": [
+      "UVA/10220 I Love Big Numbers!.cpp"
+    ],
+    "date": "2025-12-05 21:44:43"
+  },
+  "UVa/UVa10329": {
+    "title": "UVa 10329 - Combinatorial Expression",
+    "url": "https://onlinejudge.org/external/103/10329.pdf",
+    "group": "",
+    "tag": "組合數",
+    "time": "n+m",
+    "space": "B",
+    "idea": "用任意精度整數分別乘出分子與分母的組合數。先檢查整除，再依商的位數判斷輸出。時間列組合數呼叫次數，B 為中間結果位數。",
+    "sources": [
+      "UVA/10329 Combinatorial Expression.py"
+    ],
+    "date": "2026-05-27 22:33:12"
+  },
+  "UVa/UVa10341": {
+    "title": "UVa 10341 - Solve It",
+    "url": "https://onlinejudge.org/external/103/10341.pdf",
+    "group": "",
+    "tag": "BinarySearch",
+    "time": "I",
+    "space": "1",
+    "idea": "先用區間端點檢查零點是否存在，再依中點函數值的正負縮小範圍。此版固定迭代 I＝100 次以取得足夠精度。",
+    "sources": [
+      "UVA/10341 Solve It.cpp"
+    ],
+    "date": "2026-12-03 11:57:35"
+  },
+  "UVa/UVa10382": {
+    "title": "UVa 10382 - Watering Grass",
+    "url": "https://onlinejudge.org/external/103/10382.pdf",
+    "group": "",
+    "tag": "Greedy",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "將灑水半徑與草地半寬套入畢氏定理，得到能覆蓋整個寬度的水平區間。排序後每次選銜接範圍最遠的區間。",
+    "sources": [
+      "UVA/10382 Watering Grass.cpp"
+    ],
+    "date": "2026-05-23 01:41:16"
+  },
+  "UVa/UVa10405": {
+    "title": "UVa 10405 - Longest Common Subsequence",
+    "url": "https://onlinejudge.org/external/104/10405.pdf",
+    "group": "",
+    "tag": "DP",
+    "time": "nm",
+    "space": "nm",
+    "idea": "以兩字串各自的前綴長度建表。字元相同便接續對角線，否則取去掉其中一邊最後字元後的最大長度。",
+    "sources": [
+      "UVA/10405 Longest Common Subsequence.cpp"
+    ],
+    "date": "2026-04-27 22:16:54"
+  },
+  "UVa/UVa10440": {
+    "title": "UVa 10440 - Ferry Loading II",
+    "url": "https://onlinejudge.org/external/104/10440.pdf",
+    "group": "",
+    "tag": "Greedy",
+    "time": "m",
+    "space": "m",
+    "idea": "先決定第一趟應裝的餘數，讓其餘各趟都能滿載。每次出發需等待最後一輛車到達及船返回，最後一趟不算回程。",
+    "sources": [
+      "UVA/10440 Ferry Loading II.cpp"
+    ],
+    "date": "2026-03-04 22:14:09"
+  },
+  "UVa/UVa10515": {
+    "title": "UVa 10515 - Powers Et Al.",
+    "url": "https://onlinejudge.org/external/105/10515.pdf",
+    "group": "",
+    "tag": "快速冪",
+    "time": "log(m+1)",
+    "space": "log(nm+1)",
+    "idea": "只需要末位，直接用三參數 pow 在模十下做冪運算，避免建立完整的 n 的 m 次方。時間按模乘次數計。",
+    "sources": [
+      "UVA/10515 Powers Et Al.py"
+    ],
+    "date": "2026-04-13 21:49:44"
+  },
+  "UVa/UVa10664": {
+    "title": "UVa 10664 - Luggage",
+    "url": "https://onlinejudge.org/external/106/10664.pdf",
+    "group": "",
+    "tag": "背包DP",
+    "time": "nW",
+    "space": "W+n",
+    "idea": "總重為奇數時無法平分。其餘情況把一半重量 W 當容量，倒序更新可達重量，檢查能否剛好裝滿。",
+    "sources": [
+      "UVA/10664 Luggage.cpp"
+    ],
+    "date": "2026-05-22 00:34:55",
+    "notice": "舊版程式的外層迴圈在 i 等於 v.size() 時會越界，請勿直接提交。"
+  },
+  "UVa/UVa10730": {
+    "title": "UVa 10730 - Antiarithmetic",
+    "url": "https://onlinejudge.org/external/107/10730.pdf",
+    "group": "",
+    "tag": "枚舉",
+    "time": "n²",
+    "space": "n",
+    "idea": "先保存每個數在排列中的位置。枚舉前兩個位置後，第三個等差值已確定，查位置就知道它是否出現在右側。",
+    "sources": [
+      "UVA/10730 Antiarithmetic.cpp"
+    ],
+    "date": "2026-06-08 22:58:18"
+  },
+  "UVa/UVa10815": {
+    "title": "UVa 10815 - Andy's First Dictionary",
+    "url": "https://onlinejudge.org/external/108/10815.pdf",
+    "group": "",
+    "tag": "Set",
+    "time": "n·log(n+1)",
+    "space": "n",
+    "idea": "將連續英文字母轉成小寫單字，遇到分隔符就結束該詞。利用有序集合去重並依字典順序輸出，n 為文字總長。",
+    "sources": [
+      "UVA/10815 Andy's First Dictionary (set).cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/5.1.3.cpp"
+    ],
+    "date": "2025-12-05 21:44:54"
+  },
+  "UVa/UVa10862": {
+    "title": "UVa 10862 - Connect the Cable Wires",
+    "url": "https://onlinejudge.org/external/108/10862.pdf",
+    "group": "",
+    "tag": "DP",
+    "time": "M",
+    "space": "M",
+    "idea": "以一和三作為前兩項，此後每項等於前項三倍減去前前項。預算到 M，時間與空間分別按整數運算和儲存項數計。",
+    "sources": [
+      "UVA/10862 Connect the Cable Wires.py"
+    ],
+    "date": "2026-05-27 22:32:19"
+  },
+  "UVa/UVa10954": {
+    "title": "UVa 10954 - Add All",
+    "url": "https://onlinejudge.org/external/109/10954.pdf",
+    "group": "",
+    "tag": "Heap",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "每次從最小堆取出兩個最小值，累加合併成本並把和放回。讓小值先參與多次合併，可以降低總成本。",
+    "sources": [
+      "UVA/10954 Add All (priority_queue).cpp"
+    ],
+    "date": "2025-12-05 21:45:00"
+  },
+  "UVa/UVa10976": {
+    "title": "UVa 10976 - Fractions Again?!",
+    "url": "https://onlinejudge.org/external/109/10976.pdf",
+    "group": "",
+    "tag": "數學",
+    "time": "k",
+    "space": "k",
+    "idea": "把分數等式整理成已知一個分母就能求出另一個。較小分母從 k+1 枚舉到 2k，僅保留整除的組合。",
+    "sources": [
+      "UVA/10976 Fractions Again.cpp"
+    ],
+    "date": "2026-03-09 00:00:38"
+  },
+  "UVa/UVa1112": {
+    "title": "UVa 1112 - Mice and Maze",
+    "url": "https://onlinejudge.org/external/11/1112.pdf",
+    "group": "",
+    "tag": "Dijkstra",
+    "time": "(V+E)·log(V+1)",
+    "space": "V+E",
+    "idea": "把所有邊反向，從出口跑一次最短路。反向距離就是原圖各點到出口的最短時間，再統計時限內的節點。",
+    "sources": [
+      "UVA/1112 Mice and Maze.cpp"
+    ],
+    "date": "2026-04-27 21:48:48"
+  },
+  "UVa/UVa11286": {
+    "title": "UVa 11286 - Conformity",
+    "url": "https://onlinejudge.org/external/112/11286.pdf",
+    "group": "",
+    "tag": "Map",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "先排序每位學生的五門課，讓相同組合有相同的鍵。統計組合頻率後，加總所有並列最高頻的學生人數。",
+    "sources": [
+      "UVA/11286 Conformity.cpp"
+    ],
+    "date": "2026-02-12 23:30:04"
+  },
+  "UVa/UVa11396": {
+    "title": "UVa 11396 - Claw Decomposition",
+    "url": "https://onlinejudge.org/external/113/11396.pdf",
+    "group": "",
+    "tag": "二分圖",
+    "time": "V+E",
+    "space": "V+E",
+    "idea": "從起點進行 DFS，沿邊交替塗兩種顏色。若相鄰節點同色便產生矛盾，否則可按兩側分配爪形中心。",
+    "sources": [
+      "UVA/11396 Claw Decomposition.cpp"
+    ],
+    "date": "2026-06-08 22:58:18"
+  },
+  "UVa/UVa11413": {
+    "title": "UVa 11413 - Fill the Containers",
+    "url": "https://onlinejudge.org/external/114/11413.pdf",
+    "group": "",
+    "tag": "BinarySearch",
+    "time": "n·logS",
+    "space": "n",
+    "idea": "給定容量後依序裝入，放不下才換新容器。容量越大所需容器越少，二分找出可行的最小容量，S 為總量。",
+    "sources": [
+      "UVA/11413 Fill the Containers.cpp"
+    ],
+    "date": "2026-05-13 01:01:45"
+  },
+  "UVa/UVa11572": {
+    "title": "UVa 11572 - Unique Snowflakes",
+    "url": "https://onlinejudge.org/external/115/11572.pdf",
+    "group": "",
+    "tag": "SlidingWindow",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "用 map 保存雪花上次出現的位置。重複值仍在區間內時才右移左界，讓每個右端都對應最長的不重複片段。",
+    "sources": [
+      "UVA/11572 Unique Snowflakes.cpp"
+    ],
+    "date": "2026-03-25 14:02:34"
+  },
+  "UVa/UVa11995": {
+    "title": "UVa 11995 - I can guess the data structure!",
+    "url": "https://onlinejudge.org/external/119/11995.pdf",
+    "group": "",
+    "tag": "模擬",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "同時模擬堆疊、佇列與最大優先佇列。每次取出時排除空容器或值不符的候選，最後依剩餘數量分類。",
+    "sources": [
+      "UVA/11995 I can guess the data structure!.cpp"
+    ],
+    "date": "2026-02-12 23:30:04"
+  },
+  "UVa/UVa11997": {
+    "title": "UVa 11997 - K Smallest Sum",
+    "url": "https://onlinejudge.org/external/119/11997.pdf",
+    "group": "",
+    "tag": "Heap",
+    "time": "k²·logk",
+    "space": "k²",
+    "idea": "每輪合併兩組排序結果，先將各列第一個配對和加入最小堆。取出後只推進該列，保留前 k 小再和下一組合併。",
+    "sources": [
+      "UVA/11997 K Smallest Sum.cpp"
+    ],
+    "date": "2026-04-09 22:57:39"
+  },
+  "UVa/UVa1203": {
+    "title": "UVa 1203 - Argus",
+    "url": "https://onlinejudge.org/external/12/1203.pdf",
+    "group": "",
+    "tag": "Heap",
+    "time": "(n+k)·log(n+1)",
+    "space": "n+k",
+    "idea": "依下次觸發時間排序，同時到期就比較編號。每次取出最早的事件，將時間增加自身週期後放回，重複 k 次。",
+    "sources": [
+      "UVA/1203 Argus.cpp"
+    ],
+    "date": "2026-03-06 13:52:08"
+  },
+  "UVa/UVa12032": {
+    "title": "UVa 12032 - The Monkey and the Oiled Bamboo",
+    "url": "https://onlinejudge.org/external/120/12032.pdf",
+    "group": "",
+    "tag": "Greedy",
+    "time": "n",
+    "space": "n",
+    "idea": "從頂端往下推回每步需要的最低能力。高度差若恰等於後續需求，就必須多留一單位來抵銷跳完後的損耗。",
+    "sources": [
+      "UVA/12032 The Monkey and the Oiled Bamboo.cpp"
+    ],
+    "date": "2026-04-13 21:49:47"
+  },
+  "UVa/UVa12086": {
+    "title": "UVa 12086 - Potentiometers",
+    "url": "https://onlinejudge.org/external/120/12086.pdf",
+    "group": "",
+    "tag": "FenwickTree",
+    "time": "(n+q)·logn",
+    "space": "n",
+    "idea": "樹狀陣列保存部分和。設定新值時只補上新舊差額，區間查詢則用兩個前綴和相減。",
+    "sources": [
+      "UVA/12086 Potentiometers.cpp"
+    ],
+    "date": "2026-03-27 17:55:25"
+  },
+  "UVa/UVa12096": {
+    "title": "UVa 12096 - The SetStack Computer",
+    "url": "https://onlinejudge.org/external/120/12096.pdf",
+    "group": "",
+    "tag": "Set",
+    "time": "q²·log(q+1)",
+    "space": "q²",
+    "idea": "將每個不同集合映射到唯一整數，集合內只保存這些編號。棧頂兩項依指令做聯集、交集或加入元素，再取得結果編號。q 為操作數。",
+    "sources": [
+      "UVA/12096 The SetStack Computer.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/5.1.5.cpp"
+    ],
+    "date": "2026-03-02 00:23:06"
+  },
+  "UVa/UVa12190": {
+    "title": "UVa 12190 - Electric Bill",
+    "url": "https://onlinejudge.org/external/121/12190.pdf",
+    "group": "",
+    "tag": "BinarySearch",
+    "time": "logS",
+    "space": "1",
+    "idea": "先依階梯電價反推總用量 S。固定其中一戶用量後，另一戶便確定，兩戶帳單差單調改變，可用二分找到指定差額。",
+    "sources": [
+      "UVA/12190 Electric Bill.cpp"
+    ],
+    "date": "2026-05-08 00:35:11"
+  },
+  "UVa/UVa12321": {
+    "title": "UVa 12321 - Gas Stations",
+    "url": "https://onlinejudge.org/external/123/12321.pdf",
+    "group": "",
+    "tag": "Greedy",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "將加油站轉為覆蓋區間並排序，每次從可接上的區間選延伸最遠者。用總數扣掉必要站數，遇到空缺就無解。",
+    "sources": [
+      "UVA/12321 Gas Stations.cpp"
+    ],
+    "date": "2026-04-30 00:38:38"
+  },
+  "UVa/UVa12382": {
+    "title": "UVa 12382 - Grid of Lamps",
+    "url": "https://onlinejudge.org/external/123/12382.pdf",
+    "group": "",
+    "tag": "Greedy",
+    "time": "m·logm+mn·log(n+1)",
+    "space": "m+n",
+    "idea": "優先滿足需求最大的列，從剩餘需求最高的各欄扣一。每處理一列就重新排序，避免將多盞燈放入同一格。",
+    "sources": [
+      "UVA/12382 Grid of Lamps.cpp"
+    ],
+    "date": "2026-03-24 16:15:47"
+  },
+  "UVa/UVa12880": {
+    "title": "UVa 12880 - Book Club",
+    "url": "https://onlinejudge.org/external/128/12880.pdf",
+    "group": "",
+    "tag": "二分圖匹配",
+    "time": "V(E+V)",
+    "space": "V+E",
+    "idea": "把人和書建成二分圖。逐人搜尋能重新安排既有配對的增廣路，匹配數達到人數才表示每人都拿到一本書。",
+    "sources": [
+      "UVA/12880 Book Club.cpp"
+    ],
+    "date": "2026-06-08 22:58:18",
+    "notice": "網頁版略去本機測試用的 freopen，改由標準輸入輸出。"
+  },
+  "UVa/UVa13055": {
+    "title": "UVa 13055 - Inception",
+    "url": "https://onlinejudge.org/external/130/13055.pdf",
+    "group": "",
+    "tag": "Stack",
+    "time": "n",
+    "space": "n",
+    "idea": "睡著時將名字放到棧頂，醒來時移除最近的一層夢。查詢只需檢查棧是否為空以及目前的頂端。",
+    "sources": [
+      "UVA/13055 Inception (stack).cpp"
+    ],
+    "date": "2025-12-05 21:45:08"
+  },
+  "UVa/UVa133": {
+    "title": "UVa 133 - The Dole Queue",
+    "url": "https://onlinejudge.org/external/1/133.pdf",
+    "group": "",
+    "tag": "LinkedList",
+    "time": "n(k+m)",
+    "space": "n",
+    "idea": "由兩個方向分別走 k 和 m 步，兩人都選定後才刪除。若指到同一人，只輸出和移除一次。",
+    "sources": [
+      "UVA/133 The Dole Queue (約瑟夫變種).cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/4.1.3.cpp"
+    ],
+    "date": "2025-12-05 21:44:03"
+  },
+  "UVa/UVa1339": {
+    "title": "UVa 1339 - Ancient Cipher",
+    "url": "https://onlinejudge.org/external/13/1339.pdf",
+    "group": "",
+    "tag": "計數",
+    "time": "n",
+    "space": "n",
+    "idea": "字母可重新對應，因此只需比較兩邊的出現次數分布。將兩張固定長度的頻率表排序，比較是否完全相同。",
+    "sources": [
+      "UVA/1339 Ancient Cipher.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/4.1.1.cpp"
+    ],
+    "date": "2025-12-05 21:44:29"
+  },
+  "UVa/UVa156": {
+    "title": "UVa 156 - Ananagrams",
+    "url": "https://onlinejudge.org/external/1/156.pdf",
+    "group": "",
+    "tag": "Map",
+    "time": "nL(logL+logn)",
+    "space": "nL",
+    "idea": "將每個長度至多 L 的單字轉小寫後排序作為鍵。只保留鍵出現一次的原始拼法，再依字典順序輸出。",
+    "sources": [
+      "UVA/156 Ananagrams (map).cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/5.1.4.cpp"
+    ],
+    "date": "2025-12-05 21:44:05"
+  },
+  "UVa/UVa1583": {
+    "title": "UVa 1583 - Digit Generator",
+    "url": "https://onlinejudge.org/external/15/1583.pdf",
+    "group": "",
+    "tag": "預處理",
+    "time": "M·logM",
+    "space": "M",
+    "idea": "枚舉生成元，把本身加上十進位各位數字和。由小到大第一次寫入的來源就是最小生成元，M 是表格上限。",
+    "sources": [
+      "UVA/1583 Digit Generator.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/3.1.5.cpp"
+    ],
+    "date": "2025-12-05 21:44:32"
+  },
+  "UVa/UVa1584": {
+    "title": "UVa 1584 - Circular Sequence",
+    "url": "https://onlinejudge.org/external/15/1584.pdf",
+    "group": "",
+    "tag": "字串",
+    "time": "n²",
+    "space": "n",
+    "idea": "把字串頭尾接起來，從每個位置截取長度 n 的候選字串。逐一比較字典序，只保留最小的循環位移。",
+    "sources": [
+      "UVA/1584 Circular Sequence.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/3.1.6.cpp"
+    ],
+    "date": "2025-12-05 21:44:35"
+  },
+  "UVa/UVa1586": {
+    "title": "UVa 1586 - Molar Mass",
+    "url": "https://onlinejudge.org/external/15/1586.pdf",
+    "group": "",
+    "tag": "字串",
+    "time": "n",
+    "space": "n",
+    "idea": "讀到元素符號後解析後方完整的十進位次數，缺省時視為一。把次數乘以對應原子量後加總。",
+    "sources": [
+      "UVA/1586 Molar mass.cpp",
+      "UVA/CPE56/1586 Molar mass.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/3.2.2.cpp"
+    ],
+    "date": "2025-12-31 14:33:14"
+  },
+  "UVa/UVa1623": {
+    "title": "UVa 1623 - Enter The Dragon",
+    "url": "https://onlinejudge.org/external/16/1623.pdf",
+    "group": "",
+    "tag": "並查集",
+    "time": "(n+m)·log(m+1)",
+    "space": "n+m",
+    "idea": "記下每座湖上次降雨的日子。用路徑壓縮找之後最早可用的晴天，安排抽水後將該日指向下一個空位，超過本次降雨就無解。",
+    "sources": [
+      "UVA/1623 Enter The Dragon.cpp"
+    ],
+    "date": "2026-03-18 11:41:51"
+  },
+  "UVa/UVa340": {
+    "title": "UVa 340 - Master-Mind Hints",
+    "url": "https://onlinejudge.org/external/3/340.pdf",
+    "group": "",
+    "tag": "計數",
+    "time": "n",
+    "space": "n",
+    "idea": "先扣掉數值和位置都相同的強匹配，再依各數字的剩餘次數配對，避免同一個位置重複計算。時間按每次猜測計。",
+    "sources": [
+      "UVA/340 Master-Mind Hints.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/3.1.4.cpp"
+    ],
+    "date": "2025-12-05 21:44:09"
+  },
+  "UVa/UVa357": {
+    "title": "UVa 357 - Let Me Count The Ways",
+    "url": "https://onlinejudge.org/external/3/357.pdf",
+    "group": "",
+    "tag": "DP",
+    "time": "5M",
+    "space": "5M",
+    "idea": "狀態記錄使用前幾種硬幣湊到某金額的方案數。分成不用目前硬幣和至少使用一次兩類，預算至 M 後查表。",
+    "sources": [
+      "UVA/357 Let Me Count The Ways.cpp"
+    ],
+    "date": "2026-05-13 01:01:50"
+  },
+  "UVa/UVa378": {
+    "title": "UVa 378 - Intersecting Lines",
+    "url": "https://onlinejudge.org/external/3/378.pdf",
+    "group": "",
+    "tag": "幾何",
+    "time": "1",
+    "space": "1",
+    "idea": "用方向向量判斷平行，再確認是否共線。兩直線不平行時解聯立方程求唯一交點，依題意格式化小數。",
+    "sources": [
+      "UVA/378 Intersecting Lines.cpp"
+    ],
+    "date": "2026-05-08 00:35:05"
+  },
+  "UVa/UVa458": {
+    "title": "UVa 458 - Decoder",
+    "url": "https://onlinejudge.org/external/4/458.pdf",
+    "group": "",
+    "tag": "字串",
+    "time": "n",
+    "space": "n",
+    "idea": "從題目給定的對照字元求出固定偏移量，對每行的字元逐一平移，保留原有換行。",
+    "sources": [
+      "UVA/458 The Decoder.cpp"
+    ],
+    "date": "2026-03-05 00:29:14"
+  },
+  "UVa/UVa489": {
+    "title": "UVa 489 - Hangman Judge",
+    "url": "https://onlinejudge.org/external/4/489.pdf",
+    "group": "",
+    "tag": "Set",
+    "time": "n+m",
+    "space": "n+m",
+    "idea": "用集合保存還沒猜到的字母，另一個集合排除重複猜測。每次新猜錯才增加失誤，依剩餘字母與錯誤次數判斷結果。",
+    "sources": [
+      "UVA/489 Hangman Judge.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/4.1.2.cpp"
+    ],
+    "date": "2025-12-05 21:44:21"
+  },
+  "UVa/UVa514": {
+    "title": "UVa 514 - Rails",
+    "url": "https://onlinejudge.org/external/5/514.pdf",
+    "group": "",
+    "tag": "Stack",
+    "time": "n",
+    "space": "n",
+    "idea": "依序讓車廂進站，堆疊頂端符合下一個目標就出站。所有車廂都處理完後檢查是否完成目標排列。",
+    "sources": [
+      "UVA/514 Rails.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/6.1.2.cpp"
+    ],
+    "date": "2026-01-03 20:51:14"
+  },
+  "UVa/UVa532": {
+    "title": "UVa 532 - Dungeon Master",
+    "url": "https://onlinejudge.org/external/5/532.pdf",
+    "group": "",
+    "tag": "BFS",
+    "time": "LRC",
+    "space": "LRC",
+    "idea": "將樓層、列與欄視為三維座標。從起點向六個方向逐層擴張，第一次抵達出口的距離就是最短逃離時間。",
+    "sources": [
+      "UVA/532 Dungeon Master.cpp"
+    ],
+    "date": "2026-05-25 20:29:55"
+  },
+  "UVa/UVa536": {
+    "title": "UVa 536 - Tree Recovery",
+    "url": "https://onlinejudge.org/external/5/536.pdf",
+    "group": "",
+    "tag": "遞迴",
+    "time": "n²",
+    "space": "n²",
+    "idea": "由前序首字元定位根，再依中序位置切出左右子樹。兩邊處理完才輸出根，偏斜樹反覆複製子字串時成本最高。",
+    "sources": [
+      "UVA/536 Tree Recovery.cpp"
+    ],
+    "date": "2026-03-26 00:58:24"
+  },
+  "UVa/UVa540": {
+    "title": "UVa 540 - Team Queue",
+    "url": "https://onlinejudge.org/external/5/540.pdf",
+    "group": "",
+    "tag": "Queue",
+    "time": "n+q",
+    "space": "n",
+    "idea": "將隊伍順序與各隊內部順序分開。新成員加入已有隊伍時只需接到隊尾，該隊清空後才從外層移除。n 為成員數，q 為操作數。",
+    "sources": [
+      "UVA/540 Team Queue.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/5.1.6.cpp"
+    ],
+    "date": "2026-03-01 01:39:35"
+  },
+  "UVa/UVa568": {
+    "title": "UVa 568 - Just the Facts",
+    "url": "https://onlinejudge.org/external/5/568.pdf",
+    "group": "",
+    "tag": "大數運算",
+    "time": "ND",
+    "space": "D",
+    "idea": "逐位計算階乘，從最低位移除尾零後取第一個非零字元。N 是輸入，D 是階乘位數，反覆移除字串首字元也需要搬移後面的數字。",
+    "sources": [
+      "UVA/568 Just the Facts.cpp"
+    ],
+    "date": "2025-12-05 21:44:23"
+  },
+  "UVa/UVa572": {
+    "title": "UVa 572 - Oil Deposits",
+    "url": "https://onlinejudge.org/external/5/572.pdf",
+    "group": "",
+    "tag": "DFS",
+    "time": "nm",
+    "space": "nm",
+    "idea": "遇到未訪問的油田就展開一次八方向搜尋，把整個連通區標記完成。啟動搜尋的次數就是油田數。",
+    "sources": [
+      "UVA/572 Oil Deposits.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/6.1.12.cpp"
+    ],
+    "date": "2026-01-03 20:51:21"
+  },
+  "UVa/UVa623": {
+    "title": "UVa 623 - 500!",
+    "url": "https://onlinejudge.org/external/6/623.pdf",
+    "group": "",
+    "tag": "大數運算",
+    "time": "ND",
+    "space": "D",
+    "idea": "由低位到高位儲存階乘，逐位乘入因子並傳遞進位，最後反轉字串輸出。N 為輸入，D 為結果位數。",
+    "sources": [
+      "UVA/623 500!.cpp"
+    ],
+    "date": "2025-12-05 21:44:26"
+  },
+  "UVa/UVa668": {
+    "title": "UVa 668 - Parliament",
+    "url": "https://onlinejudge.org/external/6/668.pdf",
+    "group": "",
+    "tag": "Greedy",
+    "time": "√n",
+    "space": "√n",
+    "idea": "從二開始取連續遞增的整數，和超過目標時調整多出的部分。讓各項盡量接近，同時維持互異。",
+    "sources": [
+      "UVA/668 Parliament.cpp"
+    ],
+    "date": "2026-04-13 21:49:50"
+  },
+  "UVa/UVa673": {
+    "title": "UVa 673 - Parentheses Balance",
+    "url": "https://onlinejudge.org/external/6/673.pdf",
+    "group": "",
+    "tag": "Stack",
+    "time": "n",
+    "space": "n",
+    "idea": "左括號入棧，右括號必須配對當前最內層的左括號。讀完整行後棧也要清空，空字串同樣符合條件。",
+    "sources": [
+      "UVA/673 Parentheses Balance.cpp"
+    ],
+    "date": "2026-02-12 23:30:04"
+  },
+  "UVa/UVa679": {
+    "title": "UVa 679 - Dropping Balls",
+    "url": "https://onlinejudge.org/external/6/679.pdf",
+    "group": "",
+    "tag": "BinaryTree",
+    "time": "D",
+    "space": "1",
+    "idea": "奇數次抵達時往左，偶數次往右。每下降一層就把球的編號改成在該子樹的抵達次序，只走深度 D 的一條路徑。",
+    "sources": [
+      "UVA/679 Dropping Balls.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/6.2.6.cpp"
+    ],
+    "date": "2026-01-03 20:51:27"
+  },
+  "UVa/UVa725": {
+    "title": "UVa 725 - Division",
+    "url": "https://onlinejudge.org/external/7/725.pdf",
+    "group": "",
+    "tag": "枚舉",
+    "time": "U",
+    "space": "1",
+    "idea": "枚舉分母，將分子分母補成五位數後檢查十個字元是否互不重複。U 是需要檢查的分母數，每次只處理十位。",
+    "sources": [
+      "UVA/725 Division.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/7.1.1.cpp"
+    ],
+    "date": "2026-03-22 21:25:45"
+  },
+  "UVa/UVa11356": {
+    "title": "UVa 11356 - Dates",
+    "url": "https://onlinejudge.org/external/113/11356.pdf",
+    "group": "",
+    "tag": "模擬",
+    "time": "m+1",
+    "space": "1",
+    "idea": "增加天數後，逐月扣掉該月長度並處理跨年。二月依四年、百年、四百年規則判斷閏年，m 是跨過的月數。",
+    "sources": [
+      "UVA/CPE56/11356 Dates.cpp"
+    ],
+    "date": "2026-09-05 02:49:43"
+  },
+  "UVa/UVa12289": {
+    "title": "UVa 12289 - One-Two-Three",
+    "url": "https://onlinejudge.org/external/122/12289.pdf",
+    "group": "選考",
+    "tag": "字串",
+    "time": "1",
+    "space": "1",
+    "idea": "先以長度辨認 three，再比較三個位置有多少字母符合 one。最多只有一個錯字，因此兩個位置吻合就足以判定。",
+    "sources": [
+      "UVA/CPE56/12289 One-Two-Three.cpp",
+      "UVA/CPE一星題 (舊, 2026前)/12289 One-Two-Three.cpp"
+    ],
+    "date": "2026-03-05 00:28:39"
+  },
+  "UVa/UVa272": {
+    "title": "UVa 272 - TeX Quotes",
+    "url": "https://onlinejudge.org/external/2/272.pdf",
+    "group": "必考",
+    "tag": "字串",
+    "time": "n",
+    "space": "n",
+    "idea": "用跨行保留的布林狀態記錄下一個雙引號是左引號還是右引號。每次替換後切換狀態，其餘字元原樣保留。",
+    "sources": [
+      "UVA/CPE56/272 Tex Quotes.cpp",
+      "UVA/CPE一星題 (舊, 2026前)/272 Tex Quotes.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/3.1.1.cpp"
+    ],
+    "date": "2025-12-03 00:51:14"
+  },
+  "UVa/UVa392": {
+    "title": "UVa 392 - Polynomial Showdown",
+    "url": "https://onlinejudge.org/external/3/392.pdf",
+    "group": "",
+    "tag": "模擬",
+    "time": "1",
+    "space": "1",
+    "idea": "從高次項開始跳過零係數。第一項和後續項分開處理正負號，非恆定項省略絕對值一，常數和一次項另處理次方格式。",
+    "sources": [
+      "UVA/CPE56/392 Polynomial Showdown.cpp"
+    ],
+    "date": "2026-12-11 01:21:50"
+  },
+  "UVa/UVa530": {
+    "title": "UVa 530 - Binomial Showdown",
+    "url": "https://onlinejudge.org/external/5/530.pdf",
+    "group": "",
+    "tag": "組合數",
+    "time": "k",
+    "space": "B",
+    "idea": "直接以 Python 的 math.comb 求精確二項係數，不必先算三個大階乘。以 k＝min(m,n−m) 次乘除估計，B 是結果位數，實際成本依大整數實作而異。",
+    "sources": [
+      "UVA/CPE56/530 Binomial Showdown.py"
+    ],
+    "date": "2026-12-11 01:21:50"
+  },
+  "UVa/UVa100": {
+    "title": "UVa 100 - The 3n + 1 Problem",
+    "url": "https://onlinejudge.org/external/1/100.pdf",
+    "group": "必考",
+    "tag": "模擬",
+    "time": "nt",
+    "space": "1",
+    "idea": "逐一計算區間內 n 個起點到達一的週期長度，保留最大值。t 是最長週期，輸出時仍用原輸入順序。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/100 The 3n+1 Problem.cpp"
+    ],
+    "date": "2025-12-03 00:43:14"
+  },
+  "UVa/UVa10008": {
+    "title": "UVa 10008 - What's Cryptanalysis?",
+    "url": "https://onlinejudge.org/external/100/10008.pdf",
+    "group": "必考",
+    "tag": "計數",
+    "time": "n",
+    "space": "n",
+    "idea": "把英文字母統一轉成大寫後累計次數，由最高頻率往下掃。同次數依字母順序輸出，字母表大小固定。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10008 What is Cryptanalysis.cpp"
+    ],
+    "date": "2025-12-03 00:52:20"
+  },
+  "UVa/UVa10019": {
+    "title": "UVa 10019 - Funny Encryption Method",
+    "url": "https://onlinejudge.org/external/100/10019.pdf",
+    "group": "必考",
+    "tag": "位元運算",
+    "time": "d",
+    "space": "d",
+    "idea": "同一串數字分別按十進位與十六進位解析，再用 bitset 計算兩個整數中一的數量。d 為輸入位數。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10019 Funny Encryption Method.cpp"
+    ],
+    "date": "2025-12-03 00:52:24"
+  },
+  "UVa/UVa10035": {
+    "title": "UVa 10035 - Primary Arithmetic",
+    "url": "https://onlinejudge.org/external/100/10035.pdf",
+    "group": "必考",
+    "tag": "模擬",
+    "time": "d",
+    "space": "1",
+    "idea": "從個位開始相加，把前一位的進位一起計入。和達十就累加次數並把進位帶到下一位，d 是較長數字的位數。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10035 Primary Arithmetic.cpp"
+    ],
+    "date": "2025-12-03 00:52:28"
+  },
+  "UVa/UVa10038": {
+    "title": "UVa 10038 - Jolly Jumpers",
+    "url": "https://onlinejudge.org/external/100/10038.pdf",
+    "group": "必考",
+    "tag": "Heap",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "將相鄰元素的絕對差放進最小堆，依序取出並核對是否恰好為一到 n−1，缺值或重複都會造成不符。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10038 Jolly Jumpers.cpp"
+    ],
+    "date": "2025-12-03 00:52:33"
+  },
+  "UVa/UVa10041": {
+    "title": "UVa 10041 - Vito's Family",
+    "url": "https://onlinejudge.org/external/100/10041.pdf",
+    "group": "必考",
+    "tag": "Sorting",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "排序後選中位數當集合位置。將每個地址到它的絕對差相加，兩側成對的地址在中間移動時總距離不變。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10041 Vito Family.cpp"
+    ],
+    "date": "2025-12-03 00:52:36"
+  },
+  "UVa/UVa10050": {
+    "title": "UVa 10050 - Hartals",
+    "url": "https://onlinejudge.org/external/100/10050.pdf",
+    "group": "必考",
+    "tag": "模擬",
+    "time": "pd",
+    "space": "p+d",
+    "idea": "依 p 個政黨的週期標記 d 天內的罷工日，再扣掉固定週末。多個政黨在同一天罷工也只算一天。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10050 Hartals.cpp"
+    ],
+    "date": "2025-12-03 00:52:39"
+  },
+  "UVa/UVa10055": {
+    "title": "UVa 10055 - Hashmat the Brave Warrior",
+    "url": "https://onlinejudge.org/external/100/10055.pdf",
+    "group": "必考",
+    "tag": "數學",
+    "time": "1",
+    "space": "1",
+    "idea": "兩個數的先後順序不固定，取差的絕對值即可。輸入可能超過一般整數範圍，須保留足夠位寬。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10055 Hashmat the Brave Warrior.cpp"
+    ],
+    "date": "2025-12-03 00:52:42"
+  },
+  "UVa/UVa10056": {
+    "title": "UVa 10056 - What is the Probability?",
+    "url": "https://onlinejudge.org/external/100/10056.pdf",
+    "group": "必考",
+    "tag": "機率",
+    "time": "1",
+    "space": "1",
+    "idea": "首輪輪到指定玩家才成功的機率作為首項，整輪都失敗的機率作為公比。用無窮等比級數求和，成功率為零時另外處理。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10056 What is the probability.cpp"
+    ],
+    "date": "2025-12-03 00:52:45"
+  },
+  "UVa/UVa10057": {
+    "title": "UVa 10057 - A mid-summer night's dream",
+    "url": "https://onlinejudge.org/external/100/10057.pdf",
+    "group": "必考",
+    "tag": "Sorting",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "排序後找左右中位數。兩者之間的整數都能使絕對差總和最小，再分別統計落於區間的輸入數與區間長度。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10057 A mid-summer nights dream.cpp"
+    ],
+    "date": "2025-12-03 00:52:47"
+  },
+  "UVa/UVa10062": {
+    "title": "UVa 10062 - Tell me the frequencies!",
+    "url": "https://onlinejudge.org/external/100/10062.pdf",
+    "group": "必考",
+    "tag": "Sorting",
+    "time": "n",
+    "space": "n",
+    "idea": "先累計每個 ASCII 值的頻率，再依次數遞增、編碼遞減排序。可印字元種類固定，因此主要成本是讀取整行。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10062 Tell me the frequencies!.cpp"
+    ],
+    "date": "2025-12-03 00:52:50"
+  },
+  "UVa/UVa10071": {
+    "title": "UVa 10071 - Back to High School Physics",
+    "url": "https://onlinejudge.org/external/100/10071.pdf",
+    "group": "必考",
+    "tag": "物理",
+    "time": "1",
+    "space": "1",
+    "idea": "等加速度且從靜止開始時，兩倍時間內的平均速度等於中間時刻速度 v，因此位移為 2vt。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10071 Back to HighSchool Physics.cpp"
+    ],
+    "date": "2025-12-03 00:52:53"
+  },
+  "UVa/UVa10079": {
+    "title": "UVa 10079 - Pizza Cutting",
+    "url": "https://onlinejudge.org/external/100/10079.pdf",
+    "group": "選考",
+    "tag": "預處理",
+    "time": "M",
+    "space": "M",
+    "idea": "第 i 刀最多多出 i 塊，從零刀的一塊開始逐次累加。此版預存到上限 M，單次查詢為常數時間，表格較耗記憶體。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10079 Pizza Cutting.cpp"
+    ],
+    "date": "2026-03-05 00:28:48",
+    "notice": "原版的 long long 表格約佔 1.68 GB。若記憶體有限，可直接用 1 + n(n+1)/2 求值。"
+  },
+  "UVa/UVa10082": {
+    "title": "UVa 10082 - WERTYU",
+    "url": "https://onlinejudge.org/external/100/10082.pdf",
+    "group": "選考",
+    "tag": "字串",
+    "time": "n",
+    "space": "n",
+    "idea": "依鍵盤排列找到輸入字元左側的按鍵。空白與換行維持原樣，鍵盤大小固定。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10082 WERTYU.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/3.1.2.cpp"
+    ],
+    "date": "2025-12-05 21:44:40"
+  },
+  "UVa/UVa10101": {
+    "title": "UVa 10101 - Bangla Numbers",
+    "url": "https://onlinejudge.org/external/101/10101.pdf",
+    "group": "必考",
+    "tag": "遞迴",
+    "time": "logn",
+    "space": "logn",
+    "idea": "以 kuti 為界遞迴處理高位，再拆分 lakh、hajar 與 shata。跳過值為零的單位，但保留必要的分組名稱。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10101 Bangla Numbers.cpp"
+    ],
+    "date": "2025-12-03 00:52:57"
+  },
+  "UVa/UVa10170": {
+    "title": "UVa 10170 - The Hotel with Infinite Rooms",
+    "url": "https://onlinejudge.org/external/101/10170.pdf",
+    "group": "必考",
+    "tag": "模擬",
+    "time": "t",
+    "space": "1",
+    "idea": "從第一團大小開始扣掉它住的天數，每換一團人數就增加一。剩餘天數不超過目前人數時就找到答案，t 是經過的團數。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10170 The Hotel with Infinite Rooms.cpp"
+    ],
+    "date": "2025-12-03 00:53:00"
+  },
+  "UVa/UVa10189": {
+    "title": "UVa 10189 - Minesweeper",
+    "url": "https://onlinejudge.org/external/101/10189.pdf",
+    "group": "必考",
+    "tag": "矩陣",
+    "time": "nm",
+    "space": "nm",
+    "idea": "依八個相鄰方向統計每個空格周圍的地雷。檢查座標邊界以免跨列，地雷格維持星號。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10189 Minesweeper.cpp"
+    ],
+    "date": "2025-12-03 00:53:07"
+  },
+  "UVa/UVa10190": {
+    "title": "UVa 10190 - Divide, But Not Quite Conquer!",
+    "url": "https://onlinejudge.org/external/101/10190.pdf",
+    "group": "必考",
+    "tag": "模擬",
+    "time": "logn",
+    "space": "logn",
+    "idea": "持續確認目前數能整除指定除數並記錄商。唯有完整降到一才輸出序列，先排除不會下降的除數。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10190 Divide, but not quite conquer!.cpp"
+    ],
+    "date": "2025-12-03 00:53:10"
+  },
+  "UVa/UVa10193": {
+    "title": "UVa 10193 - All You Need Is Love",
+    "url": "https://onlinejudge.org/external/101/10193.pdf",
+    "group": "必考",
+    "tag": "數論",
+    "time": "n",
+    "space": "n",
+    "idea": "將兩個二進位字串逐位轉回整數，再求最大公因數。只要公因數大於一，就存在共同因子。n 為總位數，按固定寬度整數估算。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10193 All you need is Love.cpp"
+    ],
+    "date": "2025-12-03 00:53:13"
+  },
+  "UVa/UVa10221": {
+    "title": "UVa 10221 - Satellites",
+    "url": "https://onlinejudge.org/external/102/10221.pdf",
+    "group": "必考",
+    "tag": "幾何",
+    "time": "1",
+    "space": "1",
+    "idea": "將角分換成度並改取較小的圓心角，再轉為弧度。弧長用半徑乘角度，弦長用半角正弦乘直徑。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10221 Satellites.cpp"
+    ],
+    "date": "2025-12-03 00:53:16"
+  },
+  "UVa/UVa10222": {
+    "title": "UVa 10222 - Decode the Mad man",
+    "url": "https://onlinejudge.org/external/102/10222.pdf",
+    "group": "必考",
+    "tag": "字串",
+    "time": "n",
+    "space": "n",
+    "idea": "依鍵盤排列查找每個非空白字元，輸出往左兩格的按鍵。鍵盤範圍固定，逐字轉換即可。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10222 Decode the mad man.cpp"
+    ],
+    "date": "2025-12-03 00:53:19"
+  },
+  "UVa/UVa10226": {
+    "title": "UVa 10226 - Hardwood Species",
+    "url": "https://onlinejudge.org/external/102/10226.pdf",
+    "group": "必考",
+    "tag": "Map",
+    "time": "n·log(n+1)",
+    "space": "n",
+    "idea": "用有序 map 統計樹種並記錄總棵數。按鍵的字典順序輸出各自百分比，空行作為資料組之間的分隔。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10226 Hardwood species.cpp"
+    ],
+    "date": "2025-12-03 00:53:22"
+  },
+  "UVa/UVa10235": {
+    "title": "UVa 10235 - Simply Emirp",
+    "url": "https://onlinejudge.org/external/102/10235.pdf",
+    "group": "必考",
+    "tag": "數論",
+    "time": "√M",
+    "space": "logM",
+    "idea": "先判斷原數是否為質數，再檢查反轉後的數是否相異且也是質數。M 是兩者較大值，試除到平方根即可。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10235 Simply Emirp.cpp"
+    ],
+    "date": "2025-12-03 00:53:25"
+  },
+  "UVa/UVa10242": {
+    "title": "UVa 10242 - Fourth Point !!",
+    "url": "https://onlinejudge.org/external/102/10242.pdf",
+    "group": "必考",
+    "tag": "幾何",
+    "time": "1",
+    "space": "1",
+    "idea": "找到兩條邊共用的頂點。將另外兩點的座標相加，再減去共用點一次，就得到平行四邊形的第四點。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10242 Fourth Point.cpp"
+    ],
+    "date": "2025-12-03 00:53:28"
+  },
+  "UVa/UVa10252": {
+    "title": "UVa 10252 - Common Permutation",
+    "url": "https://onlinejudge.org/external/102/10252.pdf",
+    "group": "必考",
+    "tag": "字串",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "將第一行字元放入頻率表，掃描第二行時有庫存才取出並扣一。排序交集後輸出，n 是兩行總長。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10252 Common Permutation.cpp"
+    ],
+    "date": "2025-12-03 00:53:32"
+  },
+  "UVa/UVa10268": {
+    "title": "UVa 10268 - 498-bis",
+    "url": "https://onlinejudge.org/external/102/10268.pdf",
+    "group": "必考",
+    "tag": "數學",
+    "time": "n",
+    "space": "n",
+    "idea": "每個非常數項先乘上原本的次方，得到導數係數。從最高次開始用 Horner 法累乘 x 並加上下個係數。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10268 498-bis.cpp"
+    ],
+    "date": "2025-12-03 00:53:35"
+  },
+  "UVa/UVa10323": {
+    "title": "UVa 10323 - Factorial! You Must Be Kidding!!!",
+    "url": "https://onlinejudge.org/external/103/10323.pdf",
+    "group": "選考",
+    "tag": "大數運算",
+    "time": "n",
+    "space": "1",
+    "idea": "以陣列逐位相乘，當位數已超過判斷門檻就不再擴充。最後用位數判定上下溢位。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10323 Factorial! You Must be Kidding!!!.cpp"
+    ],
+    "date": "2025-12-05 21:44:48",
+    "notice": "原始版本未分開處理負奇數與負偶數，負數測資請另行檢查。"
+  },
+  "UVa/UVa10409": {
+    "title": "UVa 10409 - Die Game",
+    "url": "https://onlinejudge.org/external/104/10409.pdf",
+    "group": "必考",
+    "tag": "模擬",
+    "time": "n",
+    "space": "1",
+    "idea": "保存骰子各面的相對位置。每個方向只輪換受影響的四個面，依序執行後讀取頂面。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10409 Die Game.cpp"
+    ],
+    "date": "2025-12-03 00:53:38"
+  },
+  "UVa/UVa10415": {
+    "title": "UVa 10415 - Eb Alto Saxophone Player",
+    "url": "https://onlinejudge.org/external/104/10415.pdf",
+    "group": "必考",
+    "tag": "模擬",
+    "time": "n",
+    "space": "n",
+    "idea": "將每個音符映成十個按鍵的狀態。只有上一音未按、目前需要按下的鍵才增加次數，持續按住不用重算。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10415 Eb Alto Saxophone Player.cpp"
+    ],
+    "date": "2025-12-03 00:53:41"
+  },
+  "UVa/UVa10420": {
+    "title": "UVa 10420 - List of Conquests",
+    "url": "https://onlinejudge.org/external/104/10420.pdf",
+    "group": "必考",
+    "tag": "Map",
+    "time": "n·log(n+1)",
+    "space": "n",
+    "idea": "每行只取第一個欄位作國名。用有序 map 累加次數，最後遍歷時就已依字典順序排列。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10420 List of Conquests.cpp"
+    ],
+    "date": "2025-12-03 00:53:44"
+  },
+  "UVa/UVa10474": {
+    "title": "UVa 10474 - Where is the Marble",
+    "url": "https://onlinejudge.org/external/104/10474.pdf",
+    "group": "選考",
+    "tag": "BinarySearch",
+    "time": "(n+q)·log(n+1)",
+    "space": "n",
+    "idea": "排序後對每次查詢二分搜尋。找到相同值仍繼續往左縮，才能回傳重複值第一次出現的位置。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10474 Where is the Marble.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/5.1.1.cpp"
+    ],
+    "date": "2025-12-05 21:44:52"
+  },
+  "UVa/UVa105": {
+    "title": "UVa 105 - The Skyline Problem",
+    "url": "https://onlinejudge.org/external/1/105.pdf",
+    "group": "選考",
+    "tag": "模擬",
+    "time": "W+U",
+    "space": "U",
+    "idea": "逐棟更新半開區間內的最大高度，再掃描高度改變的座標。W 是所有建築寬度總和，U 是座標範圍。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/105 The Skyline Problem.cpp"
+    ],
+    "date": "2025-12-05 21:43:59"
+  },
+  "UVa/UVa10783": {
+    "title": "UVa 10783 - Odd Sum",
+    "url": "https://onlinejudge.org/external/107/10783.pdf",
+    "group": "必考",
+    "tag": "枚舉",
+    "time": "d",
+    "space": "d",
+    "idea": "先調整區間端點順序，再收集閉區間內的奇數並加總。d 是區間中的整數個數。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10783 Odd Sum.cpp"
+    ],
+    "date": "2025-12-03 00:53:47"
+  },
+  "UVa/UVa10812": {
+    "title": "UVa 10812 - Beat the Spread!",
+    "url": "https://onlinejudge.org/external/108/10812.pdf",
+    "group": "必考",
+    "tag": "數學",
+    "time": "1",
+    "space": "1",
+    "idea": "聯立總分與分差求兩隊得分。總分小於分差或奇偶不相容時，無法得到兩個非負整數。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10812 Beat the Spread.cpp"
+    ],
+    "date": "2025-12-03 00:53:50"
+  },
+  "UVa/UVa10922": {
+    "title": "UVa 10922 - 2 the 9s",
+    "url": "https://onlinejudge.org/external/109/10922.pdf",
+    "group": "必考",
+    "tag": "數論",
+    "time": "n",
+    "space": "n",
+    "idea": "先直接加總輸入字串的數字，避免整串轉成整數。反覆取數字和並記錄層數，最後為九才屬於九的倍數。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10922 2 the 9s.cpp"
+    ],
+    "date": "2025-12-03 00:53:53"
+  },
+  "UVa/UVa10929": {
+    "title": "UVa 10929 - You can say 11",
+    "url": "https://onlinejudge.org/external/109/10929.pdf",
+    "group": "必考",
+    "tag": "數論",
+    "time": "n",
+    "space": "n",
+    "idea": "由於十除以十一的餘數等同負一，奇偶位置的數字交錯加減後，只需檢查差值能否被十一整除。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10929 You Can Say 11.cpp"
+    ],
+    "date": "2025-12-03 00:53:56"
+  },
+  "UVa/UVa10931": {
+    "title": "UVa 10931 - Parity",
+    "url": "https://onlinejudge.org/external/109/10931.pdf",
+    "group": "必考",
+    "tag": "位元運算",
+    "time": "w",
+    "space": "w",
+    "idea": "將整數轉為二進位並省略前導零，統計設為一的位元數。w 為位元寬度。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10931 Parity.cpp"
+    ],
+    "date": "2025-12-03 00:53:59"
+  },
+  "UVa/UVa10935": {
+    "title": "UVa 10935 - Throwing cards away I",
+    "url": "https://onlinejudge.org/external/109/10935.pdf",
+    "group": "選考",
+    "tag": "Queue",
+    "time": "n",
+    "space": "n",
+    "idea": "用佇列保存牌堆，每輪丟掉第一張，再把下一張移到隊尾。剩一張時停止並輸出丟牌順序。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/10935 Throwing cards away I (queue).cpp"
+    ],
+    "date": "2025-12-05 21:44:57"
+  },
+  "UVa/UVa11005": {
+    "title": "UVa 11005 - Cheapest Base",
+    "url": "https://onlinejudge.org/external/110/11005.pdf",
+    "group": "必考",
+    "tag": "進位制",
+    "time": "q·logM",
+    "space": "1",
+    "idea": "對每個查詢嘗試二到三十六進位，反覆除以基底取得每位數字的成本。保留所有並列最便宜的基底，M 是最大查詢值。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/11005 Cheapest Base.cpp"
+    ],
+    "date": "2025-12-03 00:54:02"
+  },
+  "UVa/UVa11063": {
+    "title": "UVa 11063 - B2-Sequence",
+    "url": "https://onlinejudge.org/external/110/11063.pdf",
+    "group": "必考",
+    "tag": "Set",
+    "time": "n²·logn",
+    "space": "n²",
+    "idea": "先確認數列正且嚴格遞增，再枚舉包含自身的所有無序數對。若數對和已存在集合內，就不符合條件。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/11063 B2-Sequence.cpp"
+    ],
+    "date": "2025-12-03 00:54:05"
+  },
+  "UVa/UVa11150": {
+    "title": "UVa 11150 - Cola",
+    "url": "https://onlinejudge.org/external/111/11150.pdf",
+    "group": "必考",
+    "tag": "模擬",
+    "time": "logn",
+    "space": "1",
+    "idea": "每三個空瓶換一瓶，喝完的新瓶仍可回收。最後若剩兩個空瓶，可借一個完成最後一次兌換再歸還。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/11150 Cola.cpp"
+    ],
+    "date": "2025-12-03 00:54:08"
+  },
+  "UVa/UVa11172": {
+    "title": "UVa 11172 - Relational Operator",
+    "url": "https://onlinejudge.org/external/111/11172.pdf",
+    "group": "選考",
+    "tag": "模擬",
+    "time": "1",
+    "space": "1",
+    "idea": "每對整數只有小於、等於、大於三種互斥情況，直接比較並輸出相應符號。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/11172 Relational Operator.cpp"
+    ],
+    "date": "2026-03-05 00:28:55"
+  },
+  "UVa/UVa11321": {
+    "title": "UVa 11321 - Sort! Sort!! and Sort!!!",
+    "url": "https://onlinejudge.org/external/113/11321.pdf",
+    "group": "必考",
+    "tag": "Sorting",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "先比較除以 m 的餘數。同餘時奇數優先，奇數由大到小，偶數由小到大，負數保留 C++ 的餘數規則。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/11321 Sort! Sort!! and Sort!!!.cpp"
+    ],
+    "date": "2025-12-03 00:54:16"
+  },
+  "UVa/UVa11332": {
+    "title": "UVa 11332 - Summing Digits",
+    "url": "https://onlinejudge.org/external/113/11332.pdf",
+    "group": "必考",
+    "tag": "數論",
+    "time": "logn",
+    "space": "1",
+    "idea": "反覆透過除十和取餘數求出十進位數字和，將結果當成下一輪輸入，直到只剩一位。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/11332 Summing Digits.cpp"
+    ],
+    "date": "2025-12-03 00:54:19"
+  },
+  "UVa/UVa11349": {
+    "title": "UVa 11349 - Symmetric Matrix",
+    "url": "https://onlinejudge.org/external/113/11349.pdf",
+    "group": "必考",
+    "tag": "矩陣",
+    "time": "n²",
+    "space": "n²",
+    "idea": "每個位置都和旋轉一百八十度後對應的格子比較。同時檢查非負條件，兩者都通過才是對稱矩陣。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/11349 Symmetric Matrix.cpp"
+    ],
+    "date": "2025-12-03 00:54:22"
+  },
+  "UVa/UVa11417": {
+    "title": "UVa 11417 - GCD",
+    "url": "https://onlinejudge.org/external/114/11417.pdf",
+    "group": "必考",
+    "tag": "數論",
+    "time": "n²·logn",
+    "space": "1",
+    "idea": "只枚舉前者小於後者的數對，對每對使用輾轉相除法並將最大公因數加入總和。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/11417 GCD.cpp"
+    ],
+    "date": "2025-12-03 00:54:25"
+  },
+  "UVa/UVa11461": {
+    "title": "UVa 11461 - Square Numbers",
+    "url": "https://onlinejudge.org/external/114/11461.pdf",
+    "group": "必考",
+    "tag": "枚舉",
+    "time": "d",
+    "space": "1",
+    "idea": "逐一取區間內整數的平方根整數部分，再平方驗證是否等於原數。d 為閉區間長度。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/11461 Square Numbers.cpp"
+    ],
+    "date": "2025-12-03 00:54:28"
+  },
+  "UVa/UVa11727": {
+    "title": "UVa 11727 - Cost Cutting",
+    "url": "https://onlinejudge.org/external/117/11727.pdf",
+    "group": "選考",
+    "tag": "Sorting",
+    "time": "1",
+    "space": "1",
+    "idea": "三個薪資只需找出中間值，排除最高與最低的候選人後輸出剩下的一位。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/11727 Cost Cutting.cpp"
+    ],
+    "date": "2026-03-05 00:29:08"
+  },
+  "UVa/UVa11764": {
+    "title": "UVa 11764 - Jumping Mario",
+    "url": "https://onlinejudge.org/external/117/11764.pdf",
+    "group": "選考",
+    "tag": "模擬",
+    "time": "n",
+    "space": "n",
+    "idea": "每個高度只和前一個比較。變高算高跳，變低算低跳，相同時兩個計數都不變。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/11764 Jumping Mario.cpp"
+    ],
+    "date": "2026-03-05 00:36:32"
+  },
+  "UVa/UVa118": {
+    "title": "UVa 118 - Mutant Flatworld Explorers",
+    "url": "https://onlinejudge.org/external/1/118.pdf",
+    "group": "必考",
+    "tag": "模擬",
+    "time": "L+G",
+    "space": "G",
+    "idea": "依朝向處理轉彎與前進。出界時在最後安全格留下氣味，後來的機器人會忽略同格的危險指令。L 是指令總長，G 是格數。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/118 Mutant Flatworld Expolrers.cpp"
+    ],
+    "date": "2025-12-03 00:48:09"
+  },
+  "UVa/UVa11988": {
+    "title": "UVa 11988 - Broken Keyboard",
+    "url": "https://onlinejudge.org/external/119/11988.pdf",
+    "group": "選考",
+    "tag": "LinkedList",
+    "time": "n",
+    "space": "n",
+    "idea": "用串列迭代器表示游標，遇到左右中括號分別移到開頭或結尾。一般字元插到游標之前，避免整段搬移。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/11988 Broken Keyboard.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/6.1.4.cpp"
+    ],
+    "date": "2026-01-03 20:51:37"
+  },
+  "UVa/UVa12019": {
+    "title": "UVa 12019 - Doom's Day Algorithm",
+    "url": "https://onlinejudge.org/external/120/12019.pdf",
+    "group": "必考",
+    "tag": "模擬",
+    "time": "1",
+    "space": "1",
+    "idea": "從已知星期開始累加指定日期之前的月長與日偏移，再對七取餘數。年份固定，最多處理十二個月。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/12019 Dooms Day Algorithm.cpp"
+    ],
+    "date": "2025-12-03 00:54:33"
+  },
+  "UVa/UVa1225": {
+    "title": "UVa 1225 - Digit Counting",
+    "url": "https://onlinejudge.org/external/12/1225.pdf",
+    "group": "選考",
+    "tag": "計數",
+    "time": "n·logn",
+    "space": "1",
+    "idea": "枚舉一到 n，透過反覆除十取得每一位，將該數字的出現次數加一。只需十個計數器。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/1225 DIgit Counting.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/3.2.3.cpp"
+    ],
+    "date": "2025-12-31 14:55:49"
+  },
+  "UVa/UVa12626": {
+    "title": "UVa 12626 - I love Pizza",
+    "url": "https://onlinejudge.org/external/126/12626.pdf",
+    "group": "選考",
+    "tag": "計數",
+    "time": "n",
+    "space": "n",
+    "idea": "統計各字母庫存，再除以一份 MARGARITA 所需的對應數量。所有商中最小的一個決定最多能組幾份。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/12626 I love Pizza.cpp"
+    ],
+    "date": "2025-12-05 21:45:04"
+  },
+  "UVa/UVa12650": {
+    "title": "UVa 12650 - Dangerous Dive",
+    "url": "https://onlinejudge.org/external/126/12650.pdf",
+    "group": "選考",
+    "tag": "模擬",
+    "time": "n+r",
+    "space": "n",
+    "idea": "先將所有潛水員標為尚未返回，再依 r 個回報編號清除標記。按編號掃描剩餘人員，全員返回時輸出指定符號。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/12650 Dangerous Dive.cpp"
+    ],
+    "date": "2025-12-05 21:58:05"
+  },
+  "UVa/UVa136": {
+    "title": "UVa 136 - Ugly Numbers",
+    "url": "https://onlinejudge.org/external/1/136.pdf",
+    "group": "選考",
+    "tag": "Heap",
+    "time": "n·logn",
+    "space": "n",
+    "idea": "從一開始，每次取出最小的醜數，再加入乘二、三、五的結果。用集合去重，避免同一個數被不同路徑重複產生。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/136 Ugly Numbers.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/5.1.7.cpp"
+    ],
+    "date": "2026-02-26 13:44:40"
+  },
+  "UVa/UVa1585": {
+    "title": "UVa 1585 - Score",
+    "url": "https://onlinejudge.org/external/15/1585.pdf",
+    "group": "選考",
+    "tag": "模擬",
+    "time": "n",
+    "space": "n",
+    "idea": "每次答對就把連續得分加一，答錯則歸零。把每個位置的得分累加，長連勝便會自然取得三角數分數。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/1585 Score.cpp"
+    ],
+    "date": "2025-12-05 21:44:38"
+  },
+  "UVa/UVa299": {
+    "title": "UVa 299 - Train Swapping",
+    "url": "https://onlinejudge.org/external/2/299.pdf",
+    "group": "必考",
+    "tag": "Sorting",
+    "time": "n²",
+    "space": "n",
+    "idea": "泡沫排序每次交換相鄰逆序對，剛好消除一個逆序。累計交換次數就是排好車廂所需的最少步數。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/299 Train Swapping.cpp"
+    ],
+    "date": "2025-12-03 00:52:11"
+  },
+  "UVa/UVa401": {
+    "title": "UVa 401 - Palindromes",
+    "url": "https://onlinejudge.org/external/4/401.pdf",
+    "group": "選考",
+    "tag": "字串",
+    "time": "n",
+    "space": "n",
+    "idea": "從兩端比較原字元，同時查表比較鏡射字元。兩個條件獨立維護，最後得到四種分類。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/401 Palindromes.cpp",
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/3.1.3.cpp"
+    ],
+    "date": "2025-12-05 21:44:18"
+  },
+  "UVa/UVa490": {
+    "title": "UVa 490 - Rotating Sentences",
+    "url": "https://onlinejudge.org/external/4/490.pdf",
+    "group": "必考",
+    "tag": "矩陣",
+    "time": "hw",
+    "space": "hw",
+    "idea": "保存 h 行並找出最大寬度 w。按欄從最後一行往回讀，缺少的字元補空白，就得到順時針旋轉的文字。",
+    "sources": [
+      "UVA/CPE一星題 (舊, 2026前)/490 Rotating Sentences.cpp"
+    ],
+    "date": "2025-12-03 00:52:15"
+  },
+  "Codeforces/1948C": {
+    "title": "Codeforces 1948C - Arrow Path",
+    "url": "https://codeforces.com/contest/1948/problem/C",
+    "group": "練習題",
+    "tag": "DP",
+    "time": "n",
+    "space": "n",
+    "idea": "將兩行各欄看成狀態。從可達格出發，合併主動移動與箭頭推進，分別更新同列前進兩格或換列前進一格的狀態。",
+    "sources": [
+      "Virtual Judge/Codeforces DP/1.cpp"
+    ],
+    "date": "2026-09-06 23:03:07",
+    "difficulty": "1300"
+  },
+  "UVa/UVa10305": {
+    "title": "UVa 10305 - Ordering Tasks",
+    "url": "https://onlinejudge.org/external/103/10305.pdf",
+    "group": "",
+    "tag": "拓撲排序",
+    "time": "V+E",
+    "space": "V+E",
+    "idea": "將先後關係建成有向圖。DFS 版在所有後繼完成後入棧，另一版逐步移除入度為零的工作，兩者都讓前置工作先輸出。",
+    "sources": [
+      "Virtual Judge/Liu Ru Jia Workbook (All UVA problems)/6.1.15.cpp"
+    ],
+    "date": "2026-03-04 11:40:11"
+  },
+  "LuoGu/P1996": {
+    "title": "LuoGu P1996 - 約瑟夫問題",
+    "url": "https://www.luogu.com.cn/problem/P1996",
+    "group": "",
+    "tag": "LinkedList",
+    "time": "nm",
+    "space": "n",
+    "idea": "把 n 人串成環，沿環數到第 m 人就輸出並移除，再從下一位繼續數，直到環內無人。",
+    "sources": [
+      "Virtual Judge/Luo Yong Jun Workbook/1.1.1.1.cpp"
+    ],
+    "date": "2025-12-05 22:38:00"
+  },
+  "LuoGu/P1160": {
+    "title": "LuoGu P1160 - 隊列安排",
+    "url": "https://www.luogu.com.cn/problem/P1160",
+    "group": "",
+    "tag": "LinkedList",
+    "time": "n+m",
+    "space": "n",
+    "idea": "用索引直接保存每個學生的節點位置，雙向串列負責插入和刪除。另記錄已刪除的編號，重複刪除時就能直接跳過。",
+    "sources": [
+      "Virtual Judge/Luo Yong Jun Workbook/1.1.1.2.cpp"
+    ],
+    "date": "2025-11-08 20:46:05"
+  },
+  "LuoGu/P1540": {
+    "title": "LuoGu P1540 - 機器翻譯",
+    "url": "https://www.luogu.com.cn/problem/P1540",
+    "group": "",
+    "tag": "Queue",
+    "time": "平均n",
+    "space": "m",
+    "idea": "用雜湊集合判斷單字是否在容量 m 的記憶體內。查不到才增加查詢次數，滿了就依佇列順序淘汰最早加入的詞。",
+    "sources": [
+      "Virtual Judge/Luo Yong Jun Workbook/1.2.1.1.cpp"
+    ],
+    "date": "2025-11-12 11:14:13"
+  },
+  "HDU/1062": {
+    "title": "HDU 1062 - Text Reverse",
+    "url": "https://acm.hdu.edu.cn/showproblem.php?pid=1062",
+    "group": "",
+    "tag": "Stack",
+    "time": "n",
+    "space": "n",
+    "idea": "單字內的字元逐一壓棧，遇到空格就依相反順序取出。行尾也要清空最後一個單字，原本的分隔位置不變。",
+    "sources": [
+      "Virtual Judge/Luo Yong Jun Workbook/1.3.1.1.cpp"
+    ],
+    "date": "2025-11-13 10:13:55"
+  },
+  "HDU/1213": {
+    "title": "HDU 1213 - How Many Tables",
+    "url": "https://acm.hdu.edu.cn/showproblem.php?pid=1213",
+    "group": "",
+    "tag": "並查集",
+    "time": "(n+m)·logn",
+    "space": "n",
+    "idea": "每段朋友關係都合併兩人的集合。所有關係處理完後統計仍為根的節點，每個根代表一張需要的桌子。",
+    "sources": [
+      "Virtual Judge/Luo Yong Jun Workbook/4.1.1.1.cpp"
+    ],
+    "date": "2025-10-11 23:42:50"
+  },
+  "HDU/2087": {
+    "title": "HDU 2087 - 剪花布條",
+    "url": "https://acm.hdu.edu.cn/showproblem.php?pid=2087",
+    "group": "",
+    "tag": "KMP",
+    "time": "n+m",
+    "space": "m",
+    "idea": "先建立長度 m 的模式失配表，再掃描長度 n 的文字。每次完整匹配後重新開始匹配下一段，避免重複使用已剪下的部分。",
+    "sources": [
+      "Virtual Judge/Luo Yong Jun Workbook/9.5.1.1.cpp"
+    ],
+    "date": "2025-10-12 23:12:41"
+  },
+  "UVALive/2756": {
+    "title": "UVALive 2756 - Crazy Tea Party",
+    "url": "https://vjudge.net/problem/UVALive-2756",
+    "group": "",
+    "tag": "數學",
+    "time": "1",
+    "space": "1",
+    "idea": "圓桌沒有固定起點，可以將人分成大小盡量接近的兩段，分別反轉。長度 m 的一段需要 m(m−1)/2 次相鄰交換。令兩段長度分別為 n 的一半向上與向下取整，兩個三角數相加，就得到程式中的整數除法公式。",
+    "sources": [
+      "Course/115-1/P6 LA2756.cpp"
+    ],
+    "date": "2026-07-03 03:23:32"
+  }
+}

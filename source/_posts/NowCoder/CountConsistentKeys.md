@@ -1,6 +1,7 @@
 ---
-title: CountConsistentKeys
+title: "NowCoder - 接頭密鑰"
 mathjax: true
+description: "將相鄰數值的差編碼成字串，插入字典樹並累計沿途數量。查詢時走完差值前綴，該節點的計數就是符合的鍵數，S 為總編碼長度。"
 tags:
   - Competitive Programming
   - NowCoder
@@ -11,10 +12,21 @@ categories:
 date: 2026-01-12 03:29:53
 ---
 
-題目:
-https://www.nowcoder.com/practice/c552d3b4dfda49ccb883a6371d9a6932
+[查看原題](https://www.nowcoder.com/practice/c552d3b4dfda49ccb883a6371d9a6932)
 
 <!-- more -->
+
+<!-- cp:auto -->
+## 解題思路
+
+將相鄰數值的差編碼成字串，插入字典樹並累計沿途數量。查詢時走完差值前綴，該節點的計數就是符合的鍵數，S 為總編碼長度。
+
+| 時間複雜度 | 空間複雜度 |
+| --- | --- |
+| O(S) | O(S) |
+
+## 程式碼
+<!-- /cp:auto -->
 
 ```cpp=
 #define MAXN 2000001

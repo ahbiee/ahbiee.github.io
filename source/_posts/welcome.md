@@ -19,6 +19,12 @@ sticky: 100
 這個 blog 主要用來記錄我學習的內容，作為筆記存放的網站
 > 你可以在這個網站查看(監督?)我的學習紀錄
 
+## 學習紀錄
+
+- [競賽程式設計刷題 List](/posts/CP-repo/)
+- [競程實作筆記與隨機測資產生器](/posts/Algorithm/CP-Toolkit/)
+- [Deep Learning 實驗與成果](/posts/DeepLearning/Labs/)
+
 ## 如何使用
 1. **隨意瀏覽 Surfing**：點擊選單的 Home，尋找你有興趣的文章
 2. **分類 Categories**：點擊選單的 Categories，查看我分類好的文章

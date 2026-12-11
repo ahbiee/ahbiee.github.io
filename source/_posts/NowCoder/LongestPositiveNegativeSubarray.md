@@ -1,6 +1,7 @@
 ---
-title: LongestPositiveNegativeSubarray
+title: "NowCoder - 無序陣列中正負數個數相等的最長子陣列長度"
 mathjax: true
+description: "正數和負數分別映成一和負一，零不影響計數。相同前綴值之間正負數量相等，保留第一次出現的位置才能得到最長區間。"
 tags:
   - Competitive Programming
   - NowCoder
@@ -11,10 +12,21 @@ categories:
 date: 2026-01-13 18:34:17
 ---
 
-題目:
-https://www.nowcoder.com/practice/545544c060804eceaed0bb84fcd992fb
+[查看原題](https://www.nowcoder.com/practice/545544c060804eceaed0bb84fcd992fb)
 
 <!-- more -->
+
+<!-- cp:auto -->
+## 解題思路
+
+正數和負數分別映成一和負一，零不影響計數。相同前綴值之間正負數量相等，保留第一次出現的位置才能得到最長區間。
+
+| 時間複雜度 | 空間複雜度 |
+| --- | --- |
+| O(n·logn) | O(n) |
+
+## 程式碼
+<!-- /cp:auto -->
 
 ```cpp=
 #include <bits/stdc++.h>

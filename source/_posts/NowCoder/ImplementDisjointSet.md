@@ -1,20 +1,33 @@
 ---
-title: ImplementDisjointSet
+title: "NowCoder - 並查集的實現"
 mathjax: true
+description: "每個元素起初自成一組。查詢時沿父節點找到代表並壓縮路徑，合併時只連接不同集合的代表。"
 tags:
   - Competitive Programming
   - NowCoder
   - DisjointSet
+  - 並查集
 categories:
   - 解題紀錄
   - NowCoder
 date: 2026-03-18 14:13:40
 ---
 
-題目:
-https://www.nowcoder.com/practice/e7ed657974934a30b2010046536a5372
+[查看原題](https://www.nowcoder.com/practice/e7ed657974934a30b2010046536a5372)
 
 <!-- more -->
+
+<!-- cp:auto -->
+## 解題思路
+
+每個元素起初自成一組。查詢時沿父節點找到代表並壓縮路徑，合併時只連接不同集合的代表。
+
+| 時間複雜度 | 空間複雜度 |
+| --- | --- |
+| O((n+q)·logn) | O(n) |
+
+## 程式碼
+<!-- /cp:auto -->
 
 ```cpp=
 #include <bits/stdc++.h>

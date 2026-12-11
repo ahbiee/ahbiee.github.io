@@ -1,6 +1,7 @@
 ---
-title: TrieTemplate
+title: "NowCoder - 字典樹的實現(模板)"
 mathjax: true
+description: "每個前綴節點保存通過次數與結尾次數。沿字元路徑更新或查詢，就能區分完整單字和相同前綴。S 為所有操作的字元總數。"
 tags:
   - Competitive Programming
   - NowCoder
@@ -11,10 +12,21 @@ categories:
 date: 2026-01-11 03:49:44
 ---
 
-題目:
-https://www.nowcoder.com/practice/7f8a8553ddbf4eaab749ec988726702b
+[查看原題](https://www.nowcoder.com/practice/7f8a8553ddbf4eaab749ec988726702b)
 
 <!-- more -->
+
+<!-- cp:auto -->
+## 解題思路
+
+每個前綴節點保存通過次數與結尾次數。沿字元路徑更新或查詢，就能區分完整單字和相同前綴。S 為所有操作的字元總數。
+
+| 時間複雜度 | 空間複雜度 |
+| --- | --- |
+| O(S) | O(S) |
+
+## 程式碼
+<!-- /cp:auto -->
 
 ```cpp=
 #include <bits/stdc++.h>

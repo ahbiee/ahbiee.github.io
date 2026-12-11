@@ -1,0 +1,15 @@
+{
+  "CSES/Dynamic Programming/Coin Combinations I.cpp": "少一個右大括號，無法編譯",
+  "CSES/Introductory Problems/Bit Strings.cpp": "迴圈寫入 ans[MAXN] 超出陣列範圍",
+  "Contests/AtCoder Beginner Contest/412/B.cpp": "find 回傳位置 0 和 npos 時的布林判斷有誤，需確認 AC 版",
+  "Contests/AtCoder Beginner Contest/480/D.cpp": "ans() 被解析成函式，無法編譯，展開所有前綴也會佔平方空間",
+  "Contests/Codeforces/Round 1122 (Div. 3)/C.cpp": "i 為 0 時讀取 s[i-1]，請確認修正版",
+  "Contests/ITSA 2610/5.cpp": "ITSA 2610 第 5 題，分組背包與回溯，待原題名稱或連結",
+  "Contests/ITSA 2610/6.cpp": "ITSA 2610 第 6 題，零錢組合數，待原題名稱或連結",
+  "Course/115-1/should done/P14 LA4445.cpp": "should done 內的 LA4445，待確認是否完成",
+  "Course/115-1/should done/P15 UVA10003.cpp": "只有空白 main",
+  "test.cpp": "空白測試模板",
+  "LeetCode/CN bytedance 006 Summer Sales.cpp": "多組輸入只清空 dp 到 n，需確認目前版本及評測方式",
+  "UVA/665 False coin.cpp": "未利用不平衡方向判別輕重，請確認是否有 AC 版",
+  "UVA/10385 Duathlon.cpp": "輸出自行車距離寫死為 100−l，原題總長 t 可小於 100。待確認修正版。"
+}

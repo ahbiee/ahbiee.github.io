@@ -1,6 +1,7 @@
 ---
-title: PrefixSumOfSubarray
+title: "NowCoder - 未排序陣列中累加和為給定值的最長子數組長度"
 mathjax: true
+description: "目標區間的左界之前，前綴和必須等於目前前綴減去目標值。用有序 map 保存最早出現的位置，逐一更新最大長度。"
 tags:
   - Competitive Programming
   - NowCoder
@@ -11,10 +12,21 @@ categories:
 date: 2026-01-12 23:47:34
 ---
 
-題目:
-// https://www.nowcoder.com/practice/36fb0fd3c656480c92b569258a1223d5
+[查看原題](https://www.nowcoder.com/practice/36fb0fd3c656480c92b569258a1223d5)
 
 <!-- more -->
+
+<!-- cp:auto -->
+## 解題思路
+
+目標區間的左界之前，前綴和必須等於目前前綴減去目標值。用有序 map 保存最早出現的位置，逐一更新最大長度。
+
+| 時間複雜度 | 空間複雜度 |
+| --- | --- |
+| O(n·logn) | O(n) |
+
+## 程式碼
+<!-- /cp:auto -->
 
 ```cpp=
 #include <bits/stdc++.h>

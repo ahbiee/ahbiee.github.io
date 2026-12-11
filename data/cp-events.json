@@ -1,0 +1,142 @@
+{
+  "PUPC2025": {
+    "title": "PUPC 2025 全國私立大專校院程式競賽解題紀錄",
+    "tasks": [
+      {
+        "source": "Contests/PUPC2025/A.cpp",
+        "name": "A　最大先後差",
+        "tag": "Greedy",
+        "time": "n",
+        "space": "1",
+        "idea": "掃描時保存目前位置之前的最大值。用它減掉當前值更新最大差，再把當前值納入候選，確保兩個位置的順序正確。"
+      },
+      {
+        "source": "Contests/PUPC2025/B.cpp",
+        "name": "B　依餘數排序",
+        "tag": "Sorting",
+        "time": "n·logn",
+        "space": "n",
+        "idea": "讀取每行後先算好各數對 m 的餘數。排序時先比餘數，只有餘數相同才依原值排序，輸出時保留原數。"
+      },
+      {
+        "source": "Contests/PUPC2025/E.cpp",
+        "name": "E　後序走訪與右視圖",
+        "tag": "遞迴",
+        "time": "n²",
+        "space": "n²",
+        "idea": "用前序第一個節點切分中序，依左、右、根順序輸出後序。右子樹會覆蓋同深度的舊紀錄，最後留下右視圖。偏斜時子字串複製成本最高。"
+      }
+    ],
+    "manual": false
+  },
+  "PUPC2026": {
+    "title": "PUPC 2026 全國私立大專校院程式競賽心得與題解",
+    "tasks": [
+      {
+        "source": "Contests/PUPC2026/A.cpp",
+        "name": "A　"
+      },
+      {
+        "source": "Contests/PUPC2026/B.cpp",
+        "name": "B　"
+      },
+      {
+        "source": "Contests/PUPC2026/F.cpp",
+        "name": "F　"
+      },
+      {
+        "source": "Contests/PUPC2026/G.cpp",
+        "name": "G　"
+      },
+      {
+        "source": "Contests/PUPC2026/H.cpp",
+        "name": "H　"
+      },
+      {
+        "source": "Contests/PUPC2026/I.cpp",
+        "name": "I　"
+      },
+      {
+        "source": "Contests/PUPC2026/J.cpp",
+        "name": "J　"
+      }
+    ],
+    "manual": true
+  },
+  "TOPC2025": {
+    "title": "TOPC 2025 台灣線上程式設計競賽解題紀錄",
+    "tasks": [
+      {
+        "source": "Contests/TOPC2025/A.cpp",
+        "name": "A　Take It or Double It",
+        "tag": "數學",
+        "time": "1",
+        "space": "1",
+        "idea": "直接比較目前金額的兩倍和門檻 d。只有嚴格超過時才選擇收下，相等時仍走加倍分支。"
+      },
+      {
+        "source": "Contests/TOPC2025/B.cpp",
+        "name": "B　Twin Guardians",
+        "tag": "數論",
+        "time": "√M",
+        "space": "1",
+        "idea": "先用試除法排除合數，再確認兩數差為二。除了二和三之外，只需檢查六的倍數左右的候選因子，M 為較大值。"
+      },
+      {
+        "source": "Contests/TOPC2025/C.cpp",
+        "name": "C　One-Way Abyss",
+        "tag": "DP",
+        "time": "n+m",
+        "space": "n+m",
+        "idea": "從最底端反向處理 m 條通道。兩個端點各自接續對側的原始累積值再加通道權重，必須先算好兩個新值才覆寫。最後取 n 個起點中的最大值。"
+      },
+      {
+        "source": "Contests/TOPC2025/D.cpp",
+        "name": "D　Palindromic Distance",
+        "tag": "區間DP",
+        "time": "n²",
+        "space": "n²",
+        "idea": "兩端字元相同時直接沿用內部區間。不同時比較處理左端、右端或同時替換兩端的成本，取最小值再加一。"
+      },
+      {
+        "source": "Contests/TOPC2025/L.cpp",
+        "name": "L　Stapler",
+        "tag": "幾何",
+        "time": "1",
+        "space": "1",
+        "idea": "將矩形拆成四條邊，利用叉積與端點判定逐一檢查線段相交。若線段整段都在矩形內，還需以端點座標補判。"
+      }
+    ],
+    "manual": false
+  },
+  "ICPC2024": {
+    "title": "ICPC 2024 台中區域賽解題紀錄",
+    "tasks": [
+      {
+        "source": "Contests/ICPC2024/A.cpp",
+        "name": "A　The Bento Box Adventure",
+        "tag": "數學",
+        "time": "1",
+        "space": "1",
+        "idea": "五個編號的總和是十五。扣除已知的四個編號後，剩下的就是缺少的那一個。"
+      },
+      {
+        "source": "Contests/ICPC2024/B.cpp",
+        "name": "B　Bowling Frame",
+        "tag": "枚舉",
+        "time": "√(w+b)",
+        "space": "1",
+        "idea": "邊長 h 的三角形要用 h(h+1)/2 根球瓶。逐一增加邊長，直到所需數量超出兩色球瓶的總和，再退回一層。"
+      },
+      {
+        "source": "Contests/ICPC2024/E.cpp",
+        "name": "E　Beautiful Array",
+        "tag": "構造",
+        "time": "1",
+        "space": "1",
+        "idea": "取三個元素，讓其中兩個都等於中位數 b。第三個數取 3a−2b，總和就會是 3a，同時保證中位數不變。"
+      }
+    ],
+    "manual": false
+  }
+}
