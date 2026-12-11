@@ -21,29 +21,30 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"ahbiee.github.io","root":"/","images":"/images","scheme":"Pisces","darkmode":false,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":300},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="題目:https:&#x2F;&#x2F;onlinejudge.org&#x2F;index.php?option&#x3D;com_onlinejudge&amp;Itemid&#x3D;8&amp;category&#x3D;4&amp;page&#x3D;show_problem&amp;problem&#x3D;208">
+    <meta name="description" content="用跨行保留的布林狀態記錄下一個雙引號是左引號還是右引號。每次替換後切換狀態，其餘字元原樣保留。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="UVa272">
+<meta property="og:title" content="UVa 272 - TeX Quotes">
 <meta property="og:url" content="https://ahbiee.github.io/posts/UVa/UVa272/">
 <meta property="og:site_name" content="ahbiee&#39;s blog">
-<meta property="og:description" content="題目:https:&#x2F;&#x2F;onlinejudge.org&#x2F;index.php?option&#x3D;com_onlinejudge&amp;Itemid&#x3D;8&amp;category&#x3D;4&amp;page&#x3D;show_problem&amp;problem&#x3D;208">
+<meta property="og:description" content="用跨行保留的布林狀態記錄下一個雙引號是左引號還是右引號。每次替換後切換狀態，其餘字元原樣保留。">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2025-12-02T16:51:14.000Z">
-<meta property="article:modified_time" content="2025-12-02T16:56:59.386Z">
+<meta property="article:modified_time" content="2026-12-10T17:53:28.518Z">
 <meta property="article:author" content="ahbiee">
 <meta property="article:tag" content="CPE一星題">
 <meta property="article:tag" content="Competitive Programming">
 <meta property="article:tag" content="UVa">
+<meta property="article:tag" content="字串">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://ahbiee.github.io/posts/UVa/UVa272/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://ahbiee.github.io/posts/UVa/UVa272/","path":"posts/UVa/UVa272/","title":"UVa272"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://ahbiee.github.io/posts/UVa/UVa272/","path":"posts/UVa/UVa272/","title":"UVa 272 - TeX Quotes"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>UVa272 | ahbiee's blog</title>
+<title>UVa 272 - TeX Quotes | ahbiee's blog</title>
   
 
 
@@ -156,7 +157,7 @@
   
   <aside class="sidebar">
 
-    <div class="sidebar-inner sidebar-overview-active">
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
       <ul class="sidebar-nav">
         <li class="sidebar-nav-toc">
           Table of Contents
@@ -169,6 +170,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%A3%E9%A1%8C%E6%80%9D%E8%B7%AF"><span class="nav-number">1.</span> <span class="nav-text">解題思路</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8C%E6%AD%A5%E8%A7%A3%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">同步解法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8E%9F%E6%96%87%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span class="nav-number">3.</span> <span class="nav-text">原文程式碼</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -183,17 +185,17 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">180</span>
+          <span class="site-state-item-count">298</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-count">17</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">48</span>
+        <span class="site-state-item-count">96</span>
         <span class="site-state-item-name">tags</span>
       </div>
   </nav>
@@ -244,12 +246,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="UVa272 | ahbiee's blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="name" content="UVa 272 - TeX Quotes | ahbiee's blog">
+      <meta itemprop="description" content="用跨行保留的布林狀態記錄下一個雙引號是左引號還是右引號。每次替換後切換狀態，其餘字元原樣保留。">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          UVa272
+          UVa 272 - TeX Quotes
         </h1>
 
         <div class="post-meta-container">
@@ -259,9 +261,15 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">Posted on</span>
-      
 
-      <time title="Created: 2025-12-03 00:51:14 / Modified: 00:56:59" itemprop="dateCreated datePublished" datetime="2025-12-03T00:51:14+08:00">2025-12-03</time>
+      <time title="Created: 2025-12-03 00:51:14" itemprop="dateCreated datePublished" datetime="2025-12-03T00:51:14+08:00">2025-12-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-11 01:53:28" itemprop="dateModified" datetime="2026-12-11T01:53:28+08:00">2026-12-11</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -287,14 +295,35 @@
     </span>
 </div>
 
+            <div class="post-description">用跨行保留的布林狀態記錄下一個雙引號是左引號還是右引號。每次替換後切換狀態，其餘字元原樣保留。</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>題目:<br><a target="_blank" rel="noopener" href="https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=4&page=show_problem&problem=208">https://onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;category=4&amp;page=show_problem&amp;problem=208</a></p>
+    <div class="post-body" itemprop="articleBody"><p><a target="_blank" rel="noopener" href="https://onlinejudge.org/external/2/272.pdf">查看原題</a></p>
 <span id="more"></span>
+
+<!-- cp:auto -->
+<h2 id="解題思路"><a href="#解題思路" class="headerlink" title="解題思路"></a>解題思路</h2><p>用跨行保留的布林狀態記錄下一個雙引號是左引號還是右引號。每次替換後切換狀態，其餘字元原樣保留。</p>
+<table>
+<thead>
+<tr>
+<th>時間複雜度</th>
+<th>空間複雜度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+</tbody></table>
+<h2 id="同步解法"><a href="#同步解法" class="headerlink" title="同步解法"></a>同步解法</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    string text;</span><br><span class="line">    <span class="type">int</span> cnt = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">while</span>(<span class="built_in">getline</span>(cin, text))&#123;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>; i&lt;text.<span class="built_in">length</span>(); ++i)&#123;</span><br><span class="line">            <span class="keyword">if</span>(text[i] == <span class="string">&#x27;&quot;&#x27;</span>)&#123;</span><br><span class="line">                <span class="keyword">if</span>(cnt++ % <span class="number">2</span> == <span class="number">0</span>) <span class="built_in">printf</span>(<span class="string">&quot;``&quot;</span>);</span><br><span class="line">                <span class="keyword">else</span> <span class="built_in">printf</span>(<span class="string">&quot;&#x27;&#x27;&quot;</span>);</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">else</span> <span class="built_in">printf</span>(<span class="string">&quot;%c&quot;</span>, text[i]);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;string&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="comment">/* 原寫法，使用到vector並在完全處理完之後才輸出，可以優化</span></span><br><span class="line"><span class="comment">int main()&#123;</span></span><br><span class="line"><span class="comment">    ios::sync_with_stdio(0);</span></span><br><span class="line"><span class="comment">    cin.tie(0);</span></span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">    string text;</span></span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">    bool first = true;</span></span><br><span class="line"><span class="comment">    while(getline(cin, text))&#123;</span></span><br><span class="line"><span class="comment">        vector&lt;char&gt; v;</span></span><br><span class="line"><span class="comment">        for(int i=0; i&lt;text.length(); ++i)&#123;</span></span><br><span class="line"><span class="comment">            if(text[i] == &#x27;\&quot;&#x27;)&#123;</span></span><br><span class="line"><span class="comment">                if(first)&#123;</span></span><br><span class="line"><span class="comment">                    v.push_back(&#x27;`&#x27;);</span></span><br><span class="line"><span class="comment">                    v.push_back(&#x27;`&#x27;);</span></span><br><span class="line"><span class="comment">                &#125;</span></span><br><span class="line"><span class="comment">                else&#123;</span></span><br><span class="line"><span class="comment">                    v.push_back(&#x27;\&#x27;&#x27;);</span></span><br><span class="line"><span class="comment">                    v.push_back(&#x27;\&#x27;&#x27;);</span></span><br><span class="line"><span class="comment">                &#125;</span></span><br><span class="line"><span class="comment">                first = !first;</span></span><br><span class="line"><span class="comment">            &#125;</span></span><br><span class="line"><span class="comment">            else&#123;</span></span><br><span class="line"><span class="comment">                v.push_back(text[i]);</span></span><br><span class="line"><span class="comment">            &#125;</span></span><br><span class="line"><span class="comment">        &#125;</span></span><br><span class="line"><span class="comment">        for(char &amp;c : v)&#123;</span></span><br><span class="line"><span class="comment">            cout &lt;&lt; c;</span></span><br><span class="line"><span class="comment">        &#125;</span></span><br><span class="line"><span class="comment">        cout &lt;&lt; &#x27;\n&#x27;;</span></span><br><span class="line"><span class="comment">    &#125;</span></span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment">    return 0;</span></span><br><span class="line"><span class="comment">&#125;</span></span><br><span class="line"><span class="comment">*/</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    ios::<span class="built_in">sync_with_stdio</span>(<span class="number">0</span>);</span><br><span class="line">    cin.<span class="built_in">tie</span>(<span class="number">0</span>);</span><br><span class="line"></span><br><span class="line">    <span class="type">char</span> c;</span><br><span class="line">    <span class="type">bool</span> first_quote = <span class="literal">true</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span>(cin.<span class="built_in">get</span>(c))&#123;</span><br><span class="line">        <span class="keyword">if</span>(c == <span class="string">&#x27;&quot;&#x27;</span>)&#123;</span><br><span class="line">            <span class="keyword">if</span>(first_quote)&#123;</span><br><span class="line">                cout &lt;&lt; <span class="string">&quot;``&quot;</span>;</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">else</span>&#123;</span><br><span class="line">                cout &lt;&lt; <span class="string">&quot;\&#x27;\&#x27;&quot;</span>;</span><br><span class="line">            &#125;</span><br><span class="line">            first_quote = !first_quote;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">else</span> cout &lt;&lt; c;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="原文程式碼"><a href="#原文程式碼" class="headerlink" title="原文程式碼"></a>原文程式碼</h2><!-- /cp:auto -->
 
 <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;string&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    string text;</span><br><span class="line">    <span class="type">bool</span> left = <span class="literal">true</span>;</span><br><span class="line">    <span class="keyword">while</span>(<span class="built_in">getline</span>(cin, text))&#123;</span><br><span class="line">        string ans;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">char</span> c : text)&#123; <span class="comment">// 遍歷字串，如果是 &quot; 就根據是左還是右判斷在ans加上哪個，否則加原本的字元</span></span><br><span class="line">            <span class="keyword">if</span>(c == <span class="string">&#x27;&quot;&#x27;</span>)&#123;</span><br><span class="line">                <span class="keyword">if</span>(left)&#123;</span><br><span class="line">                    ans += <span class="string">&quot;``&quot;</span>;</span><br><span class="line">                    left = <span class="literal">false</span>;</span><br><span class="line">                &#125;</span><br><span class="line">                <span class="keyword">else</span>&#123;</span><br><span class="line">                    ans += <span class="string">&quot;\&#x27;\&#x27;&quot;</span>;</span><br><span class="line">                    left = <span class="literal">true</span>;</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">else</span> ans += c;</span><br><span class="line">        &#125;</span><br><span class="line">        cout &lt;&lt; ans &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
     </div>
@@ -313,7 +342,7 @@
   </li>
   <li class="post-copyright-link">
       <strong>Post link: </strong>
-      <a href="https://ahbiee.github.io/posts/UVa/UVa272/" title="UVa272">https://ahbiee.github.io/posts/UVa/UVa272/</a>
+      <a href="https://ahbiee.github.io/posts/UVa/UVa272/" title="UVa 272 - TeX Quotes">https://ahbiee.github.io/posts/UVa/UVa272/</a>
   </li>
   <li class="post-copyright-license">
       <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
@@ -323,6 +352,7 @@
 
           <div class="post-tags">
               <a href="/tags/Competitive-Programming/" rel="tag"># Competitive Programming</a>
+              <a href="/tags/%E5%AD%97%E4%B8%B2/" rel="tag"># 字串</a>
               <a href="/tags/UVa/" rel="tag"># UVa</a>
               <a href="/tags/CPE%E4%B8%80%E6%98%9F%E9%A1%8C/" rel="tag"># CPE一星題</a>
           </div>
@@ -331,13 +361,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/posts/UVa/UVa118/" rel="prev" title="UVa118">
-                  <i class="fa fa-angle-left"></i> UVa118
+                <a href="/posts/UVa/UVa118/" rel="prev" title="UVa 118 - Mutant Flatworld Explorers">
+                  <i class="fa fa-angle-left"></i> UVa 118 - Mutant Flatworld Explorers
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/posts/UVa/UVa299/" rel="next" title="UVa299">
-                  UVa299 <i class="fa fa-angle-right"></i>
+                <a href="/posts/UVa/UVa299/" rel="next" title="UVa 299 - Train Swapping">
+                  UVa 299 - Train Swapping <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>

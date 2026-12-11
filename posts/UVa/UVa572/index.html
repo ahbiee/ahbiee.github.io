@@ -21,17 +21,18 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"ahbiee.github.io","root":"/","images":"/images","scheme":"Pisces","darkmode":false,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":300},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="題目:https:&#x2F;&#x2F;onlinejudge.org&#x2F;index.php?option&#x3D;com_onlinejudge&amp;Itemid&#x3D;8&amp;page&#x3D;show_problem&amp;problem&#x3D;513">
+    <meta name="description" content="遇到未訪問的油田就展開一次八方向搜尋，把整個連通區標記完成。啟動搜尋的次數就是油田數。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="UVa572">
+<meta property="og:title" content="UVa 572 - Oil Deposits">
 <meta property="og:url" content="https://ahbiee.github.io/posts/UVa/UVa572/">
 <meta property="og:site_name" content="ahbiee&#39;s blog">
-<meta property="og:description" content="題目:https:&#x2F;&#x2F;onlinejudge.org&#x2F;index.php?option&#x3D;com_onlinejudge&amp;Itemid&#x3D;8&amp;page&#x3D;show_problem&amp;problem&#x3D;513">
+<meta property="og:description" content="遇到未訪問的油田就展開一次八方向搜尋，把整個連通區標記完成。啟動搜尋的次數就是油田數。">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-01-03T12:51:21.000Z">
-<meta property="article:modified_time" content="2026-01-03T12:54:26.043Z">
+<meta property="article:modified_time" content="2026-12-10T17:53:28.543Z">
 <meta property="article:author" content="ahbiee">
 <meta property="article:tag" content="Competitive Programming">
+<meta property="article:tag" content="DFS">
 <meta property="article:tag" content="UVa">
 <meta name="twitter:card" content="summary">
 
@@ -39,10 +40,10 @@
 <link rel="canonical" href="https://ahbiee.github.io/posts/UVa/UVa572/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://ahbiee.github.io/posts/UVa/UVa572/","path":"posts/UVa/UVa572/","title":"UVa572"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://ahbiee.github.io/posts/UVa/UVa572/","path":"posts/UVa/UVa572/","title":"UVa 572 - Oil Deposits"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>UVa572 | ahbiee's blog</title>
+<title>UVa 572 - Oil Deposits | ahbiee's blog</title>
   
 
 
@@ -155,7 +156,7 @@
   
   <aside class="sidebar">
 
-    <div class="sidebar-inner sidebar-overview-active">
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
       <ul class="sidebar-nav">
         <li class="sidebar-nav-toc">
           Table of Contents
@@ -168,6 +169,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%A3%E9%A1%8C%E6%80%9D%E8%B7%AF"><span class="nav-number">1.</span> <span class="nav-text">解題思路</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span class="nav-number">2.</span> <span class="nav-text">程式碼</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -182,17 +184,17 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">180</span>
+          <span class="site-state-item-count">298</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-count">17</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">48</span>
+        <span class="site-state-item-count">96</span>
         <span class="site-state-item-name">tags</span>
       </div>
   </nav>
@@ -243,12 +245,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="UVa572 | ahbiee's blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="name" content="UVa 572 - Oil Deposits | ahbiee's blog">
+      <meta itemprop="description" content="遇到未訪問的油田就展開一次八方向搜尋，把整個連通區標記完成。啟動搜尋的次數就是油田數。">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          UVa572
+          UVa 572 - Oil Deposits
         </h1>
 
         <div class="post-meta-container">
@@ -258,9 +260,15 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">Posted on</span>
-      
 
-      <time title="Created: 2026-01-03 20:51:21 / Modified: 20:54:26" itemprop="dateCreated datePublished" datetime="2026-01-03T20:51:21+08:00">2026-01-03</time>
+      <time title="Created: 2026-01-03 20:51:21" itemprop="dateCreated datePublished" datetime="2026-01-03T20:51:21+08:00">2026-01-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-11 01:53:28" itemprop="dateModified" datetime="2026-12-11T01:53:28+08:00">2026-12-11</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -286,14 +294,31 @@
     </span>
 </div>
 
+            <div class="post-description">遇到未訪問的油田就展開一次八方向搜尋，把整個連通區標記完成。啟動搜尋的次數就是油田數。</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>題目:<br><a target="_blank" rel="noopener" href="https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=513">https://onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;page=show_problem&amp;problem=513</a></p>
+    <div class="post-body" itemprop="articleBody"><p><a target="_blank" rel="noopener" href="https://onlinejudge.org/external/5/572.pdf">查看原題</a></p>
 <span id="more"></span>
+
+<!-- cp:auto -->
+<h2 id="解題思路"><a href="#解題思路" class="headerlink" title="解題思路"></a>解題思路</h2><p>遇到未訪問的油田就展開一次八方向搜尋，把整個連通區標記完成。啟動搜尋的次數就是油田數。</p>
+<table>
+<thead>
+<tr>
+<th>時間複雜度</th>
+<th>空間複雜度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O(nm)</td>
+<td>O(nm)</td>
+</tr>
+</tbody></table>
+<h2 id="程式碼"><a href="#程式碼" class="headerlink" title="程式碼"></a>程式碼</h2><!-- /cp:auto -->
 
 <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="type">char</span> mp[<span class="number">105</span>][<span class="number">105</span>] = &#123;&#125;;</span><br><span class="line"><span class="type">bool</span> passed[<span class="number">105</span>][<span class="number">105</span>] = &#123;<span class="literal">false</span>&#125;;</span><br><span class="line"><span class="type">int</span> row, col;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> dx[] = &#123;<span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">-1</span>, <span class="number">-1</span>, <span class="number">-1</span>&#125;;</span><br><span class="line"><span class="type">int</span> dy[] = &#123;<span class="number">1</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">-1</span>, <span class="number">-1</span>, <span class="number">-1</span>, <span class="number">0</span>, <span class="number">1</span>&#125;;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 遞迴版</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">nextPos</span><span class="params">(<span class="type">int</span> x, <span class="type">int</span> y)</span> </span>&#123;</span><br><span class="line">    passed[x][y] = <span class="literal">true</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="number">8</span>; i++) &#123;</span><br><span class="line">        <span class="type">int</span> nx = x + dx[i];</span><br><span class="line">        <span class="type">int</span> ny = y + dy[i];</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">if</span> (nx &gt;= <span class="number">0</span> &amp;&amp; nx &lt; row &amp;&amp; ny &gt;= <span class="number">0</span> &amp;&amp; ny &lt; col &amp;&amp; mp[nx][ny] == <span class="string">&#x27;@&#x27;</span> &amp;&amp; !passed[nx][ny]) &#123;</span><br><span class="line">            <span class="built_in">nextPos</span>(nx, ny);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// dfs版，用stack實作</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">dfs</span><span class="params">(<span class="type">int</span> i, <span class="type">int</span> j)</span></span>&#123;</span><br><span class="line">    passed[i][j] = <span class="literal">true</span>;</span><br><span class="line">    stack&lt;pair&lt;<span class="type">int</span>, <span class="type">int</span>&gt;&gt; st;</span><br><span class="line">    st.<span class="built_in">push</span>(&#123;i, j&#125;);</span><br><span class="line">    <span class="keyword">while</span>(!st.<span class="built_in">empty</span>())&#123;</span><br><span class="line">        pair&lt;<span class="type">int</span>, <span class="type">int</span>&gt; curr = st.<span class="built_in">top</span>();</span><br><span class="line">        st.<span class="built_in">pop</span>();</span><br><span class="line"></span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>; i&lt;<span class="number">8</span>; ++i)&#123;</span><br><span class="line">            <span class="type">int</span> nx = curr.first + dx[i];</span><br><span class="line">            <span class="type">int</span> ny = curr.second + dy[i];</span><br><span class="line"></span><br><span class="line">            <span class="keyword">if</span>(nx &lt; row &amp;&amp; nx &gt;= <span class="number">0</span> &amp;&amp; ny &lt; col &amp;&amp; ny &gt;= <span class="number">0</span> &amp;&amp; mp[nx][ny] == <span class="string">&#x27;@&#x27;</span> &amp;&amp; !passed[nx][ny])&#123;</span><br><span class="line">                passed[nx][ny] = <span class="literal">true</span>;</span><br><span class="line">                st.<span class="built_in">push</span>(&#123;nx, ny&#125;);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// bfs版，用queue實作</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">bfs</span><span class="params">(<span class="type">int</span> i, <span class="type">int</span> j)</span></span>&#123;</span><br><span class="line">    passed[i][j] = <span class="literal">true</span>;</span><br><span class="line">    queue&lt;pair&lt;<span class="type">int</span>, <span class="type">int</span>&gt;&gt; q;</span><br><span class="line">    q.<span class="built_in">push</span>(&#123;i, j&#125;);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span>(!q.<span class="built_in">empty</span>())&#123;</span><br><span class="line">        pair&lt;<span class="type">int</span>, <span class="type">int</span>&gt; curr = q.<span class="built_in">front</span>();</span><br><span class="line">        q.<span class="built_in">pop</span>();</span><br><span class="line"></span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>; i&lt;<span class="number">8</span>; ++i)&#123;</span><br><span class="line">            <span class="type">int</span> nx = curr.first + dx[i];</span><br><span class="line">            <span class="type">int</span> ny = curr.second + dy[i];</span><br><span class="line"></span><br><span class="line">            <span class="keyword">if</span>(nx &lt; row &amp;&amp; nx &gt;= <span class="number">0</span> &amp;&amp; ny &lt; col &amp;&amp; ny &gt;= <span class="number">0</span> &amp;&amp; mp[nx][ny] == <span class="string">&#x27;@&#x27;</span> &amp;&amp; !passed[nx][ny])&#123;</span><br><span class="line">                passed[nx][ny] = <span class="literal">true</span>;</span><br><span class="line">                q.<span class="built_in">push</span>(&#123;nx, ny&#125;);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    ios_base::<span class="built_in">sync_with_stdio</span>(<span class="literal">false</span>); cin.<span class="built_in">tie</span>(<span class="literal">NULL</span>);</span><br><span class="line">    <span class="keyword">while</span>(cin &gt;&gt; row &gt;&gt; col &amp;&amp; row != <span class="number">0</span>)&#123;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>; i&lt;row; ++i)&#123;</span><br><span class="line">            <span class="keyword">for</span>(<span class="type">int</span> j=<span class="number">0</span>; j&lt;col; ++j)&#123;</span><br><span class="line">                cin &gt;&gt; mp[i][j];</span><br><span class="line">                passed[i][j] = <span class="literal">false</span>;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="type">int</span> oilCounts = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>; i&lt;row; ++i)&#123;</span><br><span class="line">            <span class="keyword">for</span>(<span class="type">int</span> j=<span class="number">0</span>; j&lt;col; ++j)&#123;</span><br><span class="line">                <span class="keyword">if</span>(mp[i][j] == <span class="string">&#x27;@&#x27;</span> &amp;&amp; !passed[i][j])&#123;</span><br><span class="line">                    ++oilCounts;</span><br><span class="line">                    <span class="comment">// nextPos(i, j);</span></span><br><span class="line">                    <span class="comment">// dfs(i, j);</span></span><br><span class="line">                    <span class="built_in">bfs</span>(i, j);</span><br><span class="line">                &#125;</span><br><span class="line">                passed[i][j] = <span class="literal">true</span>;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        cout &lt;&lt; oilCounts &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
     </div>
@@ -312,7 +337,7 @@
   </li>
   <li class="post-copyright-link">
       <strong>Post link: </strong>
-      <a href="https://ahbiee.github.io/posts/UVa/UVa572/" title="UVa572">https://ahbiee.github.io/posts/UVa/UVa572/</a>
+      <a href="https://ahbiee.github.io/posts/UVa/UVa572/" title="UVa 572 - Oil Deposits">https://ahbiee.github.io/posts/UVa/UVa572/</a>
   </li>
   <li class="post-copyright-license">
       <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
@@ -322,6 +347,7 @@
 
           <div class="post-tags">
               <a href="/tags/Competitive-Programming/" rel="tag"># Competitive Programming</a>
+              <a href="/tags/DFS/" rel="tag"># DFS</a>
               <a href="/tags/UVa/" rel="tag"># UVa</a>
           </div>
 
@@ -329,13 +355,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/posts/UVa/UVa514/" rel="prev" title="UVa514">
-                  <i class="fa fa-angle-left"></i> UVa514
+                <a href="/posts/UVa/UVa514/" rel="prev" title="UVa 514 - Rails">
+                  <i class="fa fa-angle-left"></i> UVa 514 - Rails
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/posts/UVa/UVa679/" rel="next" title="UVa679">
-                  UVa679 <i class="fa fa-angle-right"></i>
+                <a href="/posts/UVa/UVa679/" rel="next" title="UVa 679 - Dropping Balls">
+                  UVa 679 - Dropping Balls <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>

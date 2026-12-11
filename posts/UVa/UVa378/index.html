@@ -21,29 +21,30 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"ahbiee.github.io","root":"/","images":"/images","scheme":"Pisces","darkmode":false,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":300},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="題目:https:&#x2F;&#x2F;onlinejudge.org&#x2F;index.php?option&#x3D;onlinejudge&amp;page&#x3D;show_problem&amp;problem&#x3D;314">
+    <meta name="description" content="用方向向量判斷平行，再確認是否共線。兩直線不平行時解聯立方程求唯一交點，依題意格式化小數。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="UVa378">
+<meta property="og:title" content="UVa 378 - Intersecting Lines">
 <meta property="og:url" content="https://ahbiee.github.io/posts/UVa/UVa378/">
 <meta property="og:site_name" content="ahbiee&#39;s blog">
-<meta property="og:description" content="題目:https:&#x2F;&#x2F;onlinejudge.org&#x2F;index.php?option&#x3D;onlinejudge&amp;page&#x3D;show_problem&amp;problem&#x3D;314">
+<meta property="og:description" content="用方向向量判斷平行，再確認是否共線。兩直線不平行時解聯立方程求唯一交點，依題意格式化小數。">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-05-07T16:35:05.000Z">
-<meta property="article:modified_time" content="2026-05-07T16:36:59.616Z">
+<meta property="article:modified_time" content="2026-12-10T17:53:28.523Z">
 <meta property="article:author" content="ahbiee">
 <meta property="article:tag" content="Competitive Programming">
 <meta property="article:tag" content="Geometry">
 <meta property="article:tag" content="UVa">
+<meta property="article:tag" content="幾何">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://ahbiee.github.io/posts/UVa/UVa378/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://ahbiee.github.io/posts/UVa/UVa378/","path":"posts/UVa/UVa378/","title":"UVa378"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://ahbiee.github.io/posts/UVa/UVa378/","path":"posts/UVa/UVa378/","title":"UVa 378 - Intersecting Lines"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>UVa378 | ahbiee's blog</title>
+<title>UVa 378 - Intersecting Lines | ahbiee's blog</title>
   
 
 
@@ -156,7 +157,7 @@
   
   <aside class="sidebar">
 
-    <div class="sidebar-inner sidebar-overview-active">
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
       <ul class="sidebar-nav">
         <li class="sidebar-nav-toc">
           Table of Contents
@@ -169,6 +170,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%A3%E9%A1%8C%E6%80%9D%E8%B7%AF"><span class="nav-number">1.</span> <span class="nav-text">解題思路</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span class="nav-number">2.</span> <span class="nav-text">程式碼</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -183,17 +185,17 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">180</span>
+          <span class="site-state-item-count">298</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-count">17</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">48</span>
+        <span class="site-state-item-count">96</span>
         <span class="site-state-item-name">tags</span>
       </div>
   </nav>
@@ -244,12 +246,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="UVa378 | ahbiee's blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="name" content="UVa 378 - Intersecting Lines | ahbiee's blog">
+      <meta itemprop="description" content="用方向向量判斷平行，再確認是否共線。兩直線不平行時解聯立方程求唯一交點，依題意格式化小數。">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          UVa378
+          UVa 378 - Intersecting Lines
         </h1>
 
         <div class="post-meta-container">
@@ -259,9 +261,15 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">Posted on</span>
-      
 
-      <time title="Created: 2026-05-08 00:35:05 / Modified: 00:36:59" itemprop="dateCreated datePublished" datetime="2026-05-08T00:35:05+08:00">2026-05-08</time>
+      <time title="Created: 2026-05-08 00:35:05" itemprop="dateCreated datePublished" datetime="2026-05-08T00:35:05+08:00">2026-05-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-11 01:53:28" itemprop="dateModified" datetime="2026-12-11T01:53:28+08:00">2026-12-11</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -287,14 +295,31 @@
     </span>
 </div>
 
+            <div class="post-description">用方向向量判斷平行，再確認是否共線。兩直線不平行時解聯立方程求唯一交點，依題意格式化小數。</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>題目:<br><a target="_blank" rel="noopener" href="https://onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=314">https://onlinejudge.org/index.php?option=onlinejudge&amp;page=show_problem&amp;problem=314</a></p>
+    <div class="post-body" itemprop="articleBody"><p><a target="_blank" rel="noopener" href="https://onlinejudge.org/external/3/378.pdf">查看原題</a></p>
 <span id="more"></span>
+
+<!-- cp:auto -->
+<h2 id="解題思路"><a href="#解題思路" class="headerlink" title="解題思路"></a>解題思路</h2><p>用方向向量判斷平行，再確認是否共線。兩直線不平行時解聯立方程求唯一交點，依題意格式化小數。</p>
+<table>
+<thead>
+<tr>
+<th>時間複雜度</th>
+<th>空間複雜度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+</tbody></table>
+<h2 id="程式碼"><a href="#程式碼" class="headerlink" title="程式碼"></a>程式碼</h2><!-- /cp:auto -->
 
 <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="type">const</span> <span class="type">double</span> eps = <span class="number">1e-9</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">Point</span>&#123;</span><br><span class="line">    <span class="type">double</span> x, y;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">Line</span>&#123;</span><br><span class="line">    Point pos, vector;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">double</span> <span class="title">cross</span><span class="params">(Point a, Point b)</span></span>&#123;</span><br><span class="line">    <span class="keyword">return</span> a.x*b.y - a.y*b.x;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">solve</span><span class="params">(Line &amp;u, Line &amp;v)</span></span>&#123;</span><br><span class="line">    Point vec = &#123;v.pos.x - u.pos.x, v.pos.y - u.pos.y&#125;; <span class="comment">// 兩點間的向量</span></span><br><span class="line">    <span class="type">double</span> crossProduct = <span class="built_in">cross</span>(u.vector, v.vector);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span>(<span class="built_in">fabs</span>(crossProduct) &lt; eps)&#123;</span><br><span class="line">        <span class="keyword">if</span>(<span class="built_in">fabs</span>(<span class="built_in">cross</span>(vec, u.vector)) &lt; eps) <span class="built_in">printf</span>(<span class="string">&quot;LINE\n&quot;</span>);</span><br><span class="line">        <span class="keyword">else</span> <span class="built_in">printf</span>(<span class="string">&quot;NONE\n&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">else</span>&#123;</span><br><span class="line">        <span class="type">double</span> t = <span class="built_in">cross</span>(vec, v.vector) / crossProduct;</span><br><span class="line">        <span class="type">double</span> intersect_x = u.pos.x + t*u.vector.x;</span><br><span class="line">        <span class="type">double</span> intersect_y = u.pos.y + t*u.vector.y;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;POINT %.2f %.2f\n&quot;</span>, intersect_x, intersect_y);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> n;</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>, &amp;n);</span><br><span class="line">    Point a, b, c, d;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;INTERSECTING LINES OUTPUT\n&quot;</span>);</span><br><span class="line">    <span class="keyword">while</span>(n--)&#123;</span><br><span class="line">        <span class="built_in">scanf</span>(<span class="string">&quot;%lf%lf%lf%lf%lf%lf%lf%lf&quot;</span>, &amp;a.x, &amp;a.y, &amp;b.x, &amp;b.y, &amp;c.x, &amp;c.y, &amp;d.x, &amp;d.y);</span><br><span class="line">        Line u, v;</span><br><span class="line">        u.pos = a;</span><br><span class="line">        u.vector = &#123;b.x-a.x, b.y-a.y&#125;;</span><br><span class="line">        v.pos = c;</span><br><span class="line">        v.vector = &#123;d.x-c.x, d.y-c.y&#125;;</span><br><span class="line">        <span class="built_in">solve</span>(u, v);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;END OF OUTPUT\n&quot;</span>);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
     </div>
@@ -313,7 +338,7 @@
   </li>
   <li class="post-copyright-link">
       <strong>Post link: </strong>
-      <a href="https://ahbiee.github.io/posts/UVa/UVa378/" title="UVa378">https://ahbiee.github.io/posts/UVa/UVa378/</a>
+      <a href="https://ahbiee.github.io/posts/UVa/UVa378/" title="UVa 378 - Intersecting Lines">https://ahbiee.github.io/posts/UVa/UVa378/</a>
   </li>
   <li class="post-copyright-license">
       <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
@@ -323,6 +348,7 @@
 
           <div class="post-tags">
               <a href="/tags/Competitive-Programming/" rel="tag"># Competitive Programming</a>
+              <a href="/tags/%E5%B9%BE%E4%BD%95/" rel="tag"># 幾何</a>
               <a href="/tags/UVa/" rel="tag"># UVa</a>
               <a href="/tags/Geometry/" rel="tag"># Geometry</a>
           </div>
@@ -331,13 +357,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/posts/LeetCode/122/" rel="prev" title="122">
-                  <i class="fa fa-angle-left"></i> 122
+                <a href="/posts/LeetCode/122/" rel="prev" title="LeetCode 122 - Best Time to Buy and Sell Stock II">
+                  <i class="fa fa-angle-left"></i> LeetCode 122 - Best Time to Buy and Sell Stock II
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/posts/UVa/UVa12190/" rel="next" title="UVa12190">
-                  UVa12190 <i class="fa fa-angle-right"></i>
+                <a href="/posts/UVa/UVa12190/" rel="next" title="UVa 12190 - Electric Bill">
+                  UVa 12190 - Electric Bill <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>

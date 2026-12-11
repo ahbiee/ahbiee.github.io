@@ -21,17 +21,18 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"ahbiee.github.io","root":"/","images":"/images","scheme":"Pisces","darkmode":false,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":300},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="題目:https:&#x2F;&#x2F;onlinejudge.org&#x2F;index.php?option&#x3D;com_onlinejudge&amp;Itemid&#x3D;8&amp;category&#x3D;8&amp;page&#x3D;show_problem&amp;problem&#x3D;609">
+    <meta name="description" content="從二開始取連續遞增的整數，和超過目標時調整多出的部分。讓各項盡量接近，同時維持互異。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="UVa668">
+<meta property="og:title" content="UVa 668 - Parliament">
 <meta property="og:url" content="https://ahbiee.github.io/posts/UVa/UVa668/">
 <meta property="og:site_name" content="ahbiee&#39;s blog">
-<meta property="og:description" content="題目:https:&#x2F;&#x2F;onlinejudge.org&#x2F;index.php?option&#x3D;com_onlinejudge&amp;Itemid&#x3D;8&amp;category&#x3D;8&amp;page&#x3D;show_problem&amp;problem&#x3D;609">
+<meta property="og:description" content="從二開始取連續遞增的整數，和超過目標時調整多出的部分。讓各項盡量接近，同時維持互異。">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-04-13T13:49:50.000Z">
-<meta property="article:modified_time" content="2026-04-13T13:53:58.061Z">
+<meta property="article:modified_time" content="2026-12-10T17:53:28.550Z">
 <meta property="article:author" content="ahbiee">
 <meta property="article:tag" content="Competitive Programming">
+<meta property="article:tag" content="Greedy">
 <meta property="article:tag" content="UVa">
 <meta name="twitter:card" content="summary">
 
@@ -39,10 +40,10 @@
 <link rel="canonical" href="https://ahbiee.github.io/posts/UVa/UVa668/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://ahbiee.github.io/posts/UVa/UVa668/","path":"posts/UVa/UVa668/","title":"UVa668"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://ahbiee.github.io/posts/UVa/UVa668/","path":"posts/UVa/UVa668/","title":"UVa 668 - Parliament"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>UVa668 | ahbiee's blog</title>
+<title>UVa 668 - Parliament | ahbiee's blog</title>
   
 
 
@@ -155,7 +156,7 @@
   
   <aside class="sidebar">
 
-    <div class="sidebar-inner sidebar-overview-active">
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
       <ul class="sidebar-nav">
         <li class="sidebar-nav-toc">
           Table of Contents
@@ -168,6 +169,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%A3%E9%A1%8C%E6%80%9D%E8%B7%AF"><span class="nav-number">1.</span> <span class="nav-text">解題思路</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span class="nav-number">2.</span> <span class="nav-text">程式碼</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -182,17 +184,17 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">180</span>
+          <span class="site-state-item-count">298</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-count">17</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">48</span>
+        <span class="site-state-item-count">96</span>
         <span class="site-state-item-name">tags</span>
       </div>
   </nav>
@@ -243,12 +245,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="UVa668 | ahbiee's blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="name" content="UVa 668 - Parliament | ahbiee's blog">
+      <meta itemprop="description" content="從二開始取連續遞增的整數，和超過目標時調整多出的部分。讓各項盡量接近，同時維持互異。">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          UVa668
+          UVa 668 - Parliament
         </h1>
 
         <div class="post-meta-container">
@@ -258,9 +260,15 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">Posted on</span>
-      
 
-      <time title="Created: 2026-04-13 21:49:50 / Modified: 21:53:58" itemprop="dateCreated datePublished" datetime="2026-04-13T21:49:50+08:00">2026-04-13</time>
+      <time title="Created: 2026-04-13 21:49:50" itemprop="dateCreated datePublished" datetime="2026-04-13T21:49:50+08:00">2026-04-13</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-11 01:53:28" itemprop="dateModified" datetime="2026-12-11T01:53:28+08:00">2026-12-11</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -286,14 +294,31 @@
     </span>
 </div>
 
+            <div class="post-description">從二開始取連續遞增的整數，和超過目標時調整多出的部分。讓各項盡量接近，同時維持互異。</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>題目:<br><a target="_blank" rel="noopener" href="https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=8&page=show_problem&problem=609">https://onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;category=8&amp;page=show_problem&amp;problem=609</a></p>
+    <div class="post-body" itemprop="articleBody"><p><a target="_blank" rel="noopener" href="https://onlinejudge.org/external/6/668.pdf">查看原題</a></p>
 <span id="more"></span>
+
+<!-- cp:auto -->
+<h2 id="解題思路"><a href="#解題思路" class="headerlink" title="解題思路"></a>解題思路</h2><p>從二開始取連續遞增的整數，和超過目標時調整多出的部分。讓各項盡量接近，同時維持互異。</p>
+<table>
+<thead>
+<tr>
+<th>時間複雜度</th>
+<th>空間複雜度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O(√n)</td>
+<td>O(√n)</td>
+</tr>
+</tbody></table>
+<h2 id="程式碼"><a href="#程式碼" class="headerlink" title="程式碼"></a>程式碼</h2><!-- /cp:auto -->
 
 <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="type">int</span> kase;</span><br><span class="line">    cin &gt;&gt; kase;</span><br><span class="line">    <span class="type">int</span> n;</span><br><span class="line">    <span class="keyword">while</span>(kase--)&#123;</span><br><span class="line">        cin &gt;&gt; n;</span><br><span class="line">        <span class="type">int</span> cnt = <span class="number">2</span>;</span><br><span class="line">        <span class="type">int</span> total = cnt;</span><br><span class="line">        <span class="keyword">while</span>(total &lt; n) total += ++cnt;</span><br><span class="line">        <span class="type">int</span> diff = total - n;</span><br><span class="line">        <span class="keyword">if</span>(diff == <span class="number">0</span>)&#123;</span><br><span class="line">            <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">2</span>; i&lt;=cnt; ++i) cout &lt;&lt; (i==<span class="number">2</span> ? <span class="string">&quot;&quot;</span> : <span class="string">&quot; &quot;</span>) &lt;&lt; i;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">if</span>(diff == <span class="number">1</span>)&#123;</span><br><span class="line">            <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">3</span>; i&lt;cnt; ++i) cout &lt;&lt; i &lt;&lt; <span class="string">&#x27; &#x27;</span>;</span><br><span class="line">            cout &lt;&lt; cnt<span class="number">+1</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">else</span>&#123;</span><br><span class="line">            <span class="type">bool</span> first = <span class="literal">true</span>;</span><br><span class="line">            <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">2</span>; i&lt;=cnt; ++i)&#123;</span><br><span class="line">                <span class="keyword">if</span>(i == diff) <span class="keyword">continue</span>;</span><br><span class="line">                <span class="keyword">if</span>(!first) cout &lt;&lt; <span class="string">&#x27; &#x27;</span>;</span><br><span class="line">                cout &lt;&lt; i;</span><br><span class="line">                first = <span class="literal">false</span>;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line">        <span class="keyword">if</span>(kase) <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
     </div>
@@ -312,7 +337,7 @@
   </li>
   <li class="post-copyright-link">
       <strong>Post link: </strong>
-      <a href="https://ahbiee.github.io/posts/UVa/UVa668/" title="UVa668">https://ahbiee.github.io/posts/UVa/UVa668/</a>
+      <a href="https://ahbiee.github.io/posts/UVa/UVa668/" title="UVa 668 - Parliament">https://ahbiee.github.io/posts/UVa/UVa668/</a>
   </li>
   <li class="post-copyright-license">
       <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
@@ -322,6 +347,7 @@
 
           <div class="post-tags">
               <a href="/tags/Competitive-Programming/" rel="tag"># Competitive Programming</a>
+              <a href="/tags/Greedy/" rel="tag"># Greedy</a>
               <a href="/tags/UVa/" rel="tag"># UVa</a>
           </div>
 
@@ -329,13 +355,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/posts/UVa/UVa12032/" rel="prev" title="UVa12032">
-                  <i class="fa fa-angle-left"></i> UVa12032
+                <a href="/posts/UVa/UVa12032/" rel="prev" title="UVa 12032 - The Monkey and the Oiled Bamboo">
+                  <i class="fa fa-angle-left"></i> UVa 12032 - The Monkey and the Oiled Bamboo
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/posts/LeetCode/230/" rel="next" title="230">
-                  230 <i class="fa fa-angle-right"></i>
+                <a href="/posts/LeetCode/230/" rel="next" title="LeetCode 230 - Kth Smallest Element in a BST">
+                  LeetCode 230 - Kth Smallest Element in a BST <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>

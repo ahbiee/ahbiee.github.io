@@ -21,30 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"ahbiee.github.io","root":"/","images":"/images","scheme":"Pisces","darkmode":false,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":300},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="題目:https:&#x2F;&#x2F;onlinejudge.org&#x2F;index.php?option&#x3D;com_onlinejudge&amp;Itemid&#x3D;8&amp;page&#x3D;show_problem&amp;problem&#x3D;2485">
+    <meta name="description" content="枚舉受平方項限制的邊長，從面積扣掉固定區域後檢查剩餘部分是否整除。只輸出能還原整數尺寸的解。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="UVa11490">
+<meta property="og:title" content="UVa 11490 - Just Another Problem">
 <meta property="og:url" content="https://ahbiee.github.io/posts/UVa/UVa11490/">
 <meta property="og:site_name" content="ahbiee&#39;s blog">
-<meta property="og:description" content="題目:https:&#x2F;&#x2F;onlinejudge.org&#x2F;index.php?option&#x3D;com_onlinejudge&amp;Itemid&#x3D;8&amp;page&#x3D;show_problem&amp;problem&#x3D;2485">
+<meta property="og:description" content="枚舉受平方項限制的邊長，從面積扣掉固定區域後檢查剩餘部分是否整除。只輸出能還原整數尺寸的解。">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-02-25T15:18:19.000Z">
-<meta property="article:modified_time" content="2026-03-01T16:29:33.312Z">
+<meta property="article:modified_time" content="2026-12-10T17:53:28.461Z">
 <meta property="article:author" content="ahbiee">
 <meta property="article:tag" content="BruteForce">
 <meta property="article:tag" content="Competitive Programming">
 <meta property="article:tag" content="Math">
 <meta property="article:tag" content="UVa">
+<meta property="article:tag" content="數論">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://ahbiee.github.io/posts/UVa/UVa11490/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://ahbiee.github.io/posts/UVa/UVa11490/","path":"posts/UVa/UVa11490/","title":"UVa11490"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://ahbiee.github.io/posts/UVa/UVa11490/","path":"posts/UVa/UVa11490/","title":"UVa 11490 - Just Another Problem"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>UVa11490 | ahbiee's blog</title>
+<title>UVa 11490 - Just Another Problem | ahbiee's blog</title>
   
 
 
@@ -157,7 +158,7 @@
   
   <aside class="sidebar">
 
-    <div class="sidebar-inner sidebar-overview-active">
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
       <ul class="sidebar-nav">
         <li class="sidebar-nav-toc">
           Table of Contents
@@ -170,6 +171,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%A3%E9%A1%8C%E6%80%9D%E8%B7%AF"><span class="nav-number">1.</span> <span class="nav-text">解題思路</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8C%E6%AD%A5%E8%A7%A3%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">同步解法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8E%9F%E6%96%87%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span class="nav-number">3.</span> <span class="nav-text">原文程式碼</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -184,17 +186,17 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">180</span>
+          <span class="site-state-item-count">298</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-count">17</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">48</span>
+        <span class="site-state-item-count">96</span>
         <span class="site-state-item-name">tags</span>
       </div>
   </nav>
@@ -245,12 +247,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="UVa11490 | ahbiee's blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="name" content="UVa 11490 - Just Another Problem | ahbiee's blog">
+      <meta itemprop="description" content="枚舉受平方項限制的邊長，從面積扣掉固定區域後檢查剩餘部分是否整除。只輸出能還原整數尺寸的解。">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          UVa11490
+          UVa 11490 - Just Another Problem
         </h1>
 
         <div class="post-meta-container">
@@ -268,7 +270,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-03-02 00:29:33" itemprop="dateModified" datetime="2026-03-02T00:29:33+08:00">2026-03-02</time>
+      <time title="Modified: 2026-12-11 01:53:28" itemprop="dateModified" datetime="2026-12-11T01:53:28+08:00">2026-12-11</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -294,14 +296,33 @@
     </span>
 </div>
 
+            <div class="post-description">枚舉受平方項限制的邊長，從面積扣掉固定區域後檢查剩餘部分是否整除。只輸出能還原整數尺寸的解。</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>題目:<br><a target="_blank" rel="noopener" href="https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2485">https://onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;page=show_problem&amp;problem=2485</a></p>
+    <div class="post-body" itemprop="articleBody"><p><a target="_blank" rel="noopener" href="https://onlinejudge.org/external/114/11490.pdf">查看原題</a></p>
 <span id="more"></span>
+
+<!-- cp:auto -->
+<h2 id="解題思路"><a href="#解題思路" class="headerlink" title="解題思路"></a>解題思路</h2><p>枚舉受平方項限制的邊長，從面積扣掉固定區域後檢查剩餘部分是否整除。只輸出能還原整數尺寸的解。</p>
+<table>
+<thead>
+<tr>
+<th>時間複雜度</th>
+<th>空間複雜度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O(√n)</td>
+<td>O(1)</td>
+</tr>
+</tbody></table>
+<h2 id="同步解法"><a href="#同步解法" class="headerlink" title="同步解法"></a>同步解法</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// Math</span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">using</span> ll = <span class="type">long</span> <span class="type">long</span>;</span><br><span class="line"></span><br><span class="line"><span class="type">const</span> ll MOD = <span class="number">100000007</span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    ll n;</span><br><span class="line">    <span class="keyword">while</span>(cin &gt;&gt; n &amp;&amp; n)&#123;</span><br><span class="line">        <span class="type">bool</span> found = <span class="literal">false</span>;</span><br><span class="line">        <span class="keyword">for</span>(ll y = <span class="number">1</span>; (n - <span class="number">6</span> * y * y) &gt; <span class="number">0</span>; ++y)&#123;</span><br><span class="line">            <span class="keyword">if</span>((n - <span class="number">6</span> * y * y) % (<span class="number">7</span> * y) == <span class="number">0</span>)&#123;</span><br><span class="line">                ll x = (n - <span class="number">6</span> * y * y) / (<span class="number">7</span> * y) % MOD;</span><br><span class="line">                cout &lt;&lt; <span class="string">&quot;Possible Missing Soldiers = &quot;</span> &lt;&lt; (<span class="number">2</span> * x % MOD * x % MOD) % MOD &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">                found = <span class="literal">true</span>;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">if</span>(!found) cout &lt;&lt; <span class="string">&quot;No Solution Possible\n&quot;</span>;</span><br><span class="line">        cout &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="原文程式碼"><a href="#原文程式碼" class="headerlink" title="原文程式碼"></a>原文程式碼</h2><!-- /cp:auto -->
 
 <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> MOD 100000007</span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">using</span> ll = <span class="type">long</span> <span class="type">long</span>;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    ll S;</span><br><span class="line">    <span class="keyword">while</span>(~<span class="built_in">scanf</span>(<span class="string">&quot;%lld&quot;</span>, &amp;S) &amp;&amp; S)&#123;</span><br><span class="line">        ll bound = <span class="built_in">sqrt</span>(S/<span class="number">6</span><span class="number">+0.2</span>);</span><br><span class="line">        <span class="type">bool</span> found = <span class="literal">false</span>;</span><br><span class="line">        <span class="keyword">for</span>(ll x = <span class="number">1</span>; x &lt; bound; ++x)&#123;</span><br><span class="line">            <span class="comment">// formula after logics： y = (S-6x^2)/7x</span></span><br><span class="line">            ll y = S - <span class="number">6</span>*x*x;</span><br><span class="line">            <span class="keyword">if</span>(y &lt;= <span class="number">0</span>) <span class="keyword">break</span>; <span class="comment">// out of bound, people won&#x27;t be negative</span></span><br><span class="line">            <span class="keyword">if</span>(y % (<span class="number">7</span>*x) == <span class="number">0</span>)&#123;</span><br><span class="line">                found = <span class="literal">true</span>;</span><br><span class="line">                ll ans = y / (<span class="number">7</span>*x) % MOD;</span><br><span class="line">                cout &lt;&lt; <span class="string">&quot;Possible Missing Soldiers = &quot;</span> &lt;&lt; ans*ans*<span class="number">2</span> % MOD &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">if</span>(!found) cout &lt;&lt; <span class="string">&quot;No Solution Possible\n&quot;</span>;</span><br><span class="line">        cout &lt;&lt; <span class="string">&#x27;\n&#x27;</span>; <span class="comment">// print a new line anyway</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
     </div>
@@ -320,7 +341,7 @@
   </li>
   <li class="post-copyright-link">
       <strong>Post link: </strong>
-      <a href="https://ahbiee.github.io/posts/UVa/UVa11490/" title="UVa11490">https://ahbiee.github.io/posts/UVa/UVa11490/</a>
+      <a href="https://ahbiee.github.io/posts/UVa/UVa11490/" title="UVa 11490 - Just Another Problem">https://ahbiee.github.io/posts/UVa/UVa11490/</a>
   </li>
   <li class="post-copyright-license">
       <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
@@ -330,6 +351,7 @@
 
           <div class="post-tags">
               <a href="/tags/Competitive-Programming/" rel="tag"># Competitive Programming</a>
+              <a href="/tags/%E6%95%B8%E8%AB%96/" rel="tag"># 數論</a>
               <a href="/tags/BruteForce/" rel="tag"># BruteForce</a>
               <a href="/tags/UVa/" rel="tag"># UVa</a>
               <a href="/tags/Math/" rel="tag"># Math</a>
@@ -339,13 +361,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/posts/LeetCode/134/" rel="prev" title="134">
-                  <i class="fa fa-angle-left"></i> 134
+                <a href="/posts/UVa/UVa11286/" rel="prev" title="UVa 11286 - Conformity">
+                  <i class="fa fa-angle-left"></i> UVa 11286 - Conformity
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/posts/UVa/UVa136/" rel="next" title="UVa136">
-                  UVa136 <i class="fa fa-angle-right"></i>
+                <a href="/posts/UVa/UVa136/" rel="next" title="UVa 136 - Ugly Numbers">
+                  UVa 136 - Ugly Numbers <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>

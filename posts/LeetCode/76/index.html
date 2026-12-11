@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"ahbiee.github.io","root":"/","images":"/images","scheme":"Pisces","darkmode":false,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":300},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="題目:https:&#x2F;&#x2F;leetcode.com&#x2F;problems&#x2F;minimum-window-substring&#x2F;">
+    <meta name="description" content="先記錄目標字元各缺幾個。右端補齊需求後，從左端移除多餘字元並更新最短視窗，字元集大小固定。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="76">
+<meta property="og:title" content="LeetCode 76 - Minimum Window Substring">
 <meta property="og:url" content="https://ahbiee.github.io/posts/LeetCode/76/">
 <meta property="og:site_name" content="ahbiee&#39;s blog">
-<meta property="og:description" content="題目:https:&#x2F;&#x2F;leetcode.com&#x2F;problems&#x2F;minimum-window-substring&#x2F;">
+<meta property="og:description" content="先記錄目標字元各缺幾個。右端補齊需求後，從左端移除多餘字元並更新最短視窗，字元集大小固定。">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-02-03T15:26:55.000Z">
-<meta property="article:modified_time" content="2026-02-03T15:28:24.432Z">
+<meta property="article:modified_time" content="2026-12-10T17:53:28.157Z">
 <meta property="article:author" content="ahbiee">
 <meta property="article:tag" content="Competitive Programming">
 <meta property="article:tag" content="LeetCode">
@@ -40,10 +40,10 @@
 <link rel="canonical" href="https://ahbiee.github.io/posts/LeetCode/76/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://ahbiee.github.io/posts/LeetCode/76/","path":"posts/LeetCode/76/","title":"76"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://ahbiee.github.io/posts/LeetCode/76/","path":"posts/LeetCode/76/","title":"LeetCode 76 - Minimum Window Substring"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>76 | ahbiee's blog</title>
+<title>LeetCode 76 - Minimum Window Substring | ahbiee's blog</title>
   
 
 
@@ -156,7 +156,7 @@
   
   <aside class="sidebar">
 
-    <div class="sidebar-inner sidebar-overview-active">
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
       <ul class="sidebar-nav">
         <li class="sidebar-nav-toc">
           Table of Contents
@@ -169,6 +169,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%A3%E9%A1%8C%E6%80%9D%E8%B7%AF"><span class="nav-number">1.</span> <span class="nav-text">解題思路</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span class="nav-number">2.</span> <span class="nav-text">程式碼</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -183,17 +184,17 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">180</span>
+          <span class="site-state-item-count">298</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-count">17</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">48</span>
+        <span class="site-state-item-count">96</span>
         <span class="site-state-item-name">tags</span>
       </div>
   </nav>
@@ -244,12 +245,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="76 | ahbiee's blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="name" content="LeetCode 76 - Minimum Window Substring | ahbiee's blog">
+      <meta itemprop="description" content="先記錄目標字元各缺幾個。右端補齊需求後，從左端移除多餘字元並更新最短視窗，字元集大小固定。">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          76
+          LeetCode 76 - Minimum Window Substring
         </h1>
 
         <div class="post-meta-container">
@@ -259,9 +260,15 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">Posted on</span>
-      
 
-      <time title="Created: 2026-02-03 23:26:55 / Modified: 23:28:24" itemprop="dateCreated datePublished" datetime="2026-02-03T23:26:55+08:00">2026-02-03</time>
+      <time title="Created: 2026-02-03 23:26:55" itemprop="dateCreated datePublished" datetime="2026-02-03T23:26:55+08:00">2026-02-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-11 01:53:28" itemprop="dateModified" datetime="2026-12-11T01:53:28+08:00">2026-12-11</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -287,14 +294,32 @@
     </span>
 </div>
 
+            <div class="post-description">先記錄目標字元各缺幾個。右端補齊需求後，從左端移除多餘字元並更新最短視窗，字元集大小固定。</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>題目:<br><a target="_blank" rel="noopener" href="https://leetcode.com/problems/minimum-window-substring/">https://leetcode.com/problems/minimum-window-substring/</a></p>
+    <div class="post-body" itemprop="articleBody"><p><a target="_blank" rel="noopener" href="https://leetcode.com/problems/minimum-window-substring/">查看原題</a></p>
 <span id="more"></span>
+
+<!-- cp:auto -->
+<p><strong>難度</strong>　Hard</p>
+<h2 id="解題思路"><a href="#解題思路" class="headerlink" title="解題思路"></a>解題思路</h2><p>先記錄目標字元各缺幾個。右端補齊需求後，從左端移除多餘字元並更新最短視窗，字元集大小固定。</p>
+<table>
+<thead>
+<tr>
+<th>時間複雜度</th>
+<th>空間複雜度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O(n+m)</td>
+<td>O(1)</td>
+</tr>
+</tbody></table>
+<h2 id="程式碼"><a href="#程式碼" class="headerlink" title="程式碼"></a>程式碼</h2><!-- /cp:auto -->
 
 <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function">string <span class="title">minWindow</span><span class="params">(string s, string t)</span> </span>&#123;</span><br><span class="line">        <span class="type">int</span> tSize = t.<span class="built_in">length</span>();</span><br><span class="line">        <span class="type">int</span> sSize = s.<span class="built_in">length</span>();</span><br><span class="line">        <span class="keyword">if</span>(tSize &gt; sSize) <span class="keyword">return</span> <span class="string">&quot;&quot;</span>;</span><br><span class="line">        <span class="type">int</span> min_len=<span class="number">0x3f3f3f3f</span>, start_pos=<span class="number">-1</span>; <span class="comment">// 紀錄答案</span></span><br><span class="line">        map&lt;<span class="type">char</span>, <span class="type">int</span>&gt; mp; <span class="comment">// 紀錄字母出現次數</span></span><br><span class="line">        <span class="type">int</span> debt=tSize; <span class="comment">// 總欠債字母數 (debt == 0 代表開始有答案)</span></span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>; i&lt;tSize; ++i) mp[t[i]]--; <span class="comment">// 欠債</span></span><br><span class="line"></span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> l=<span class="number">0</span>, r=<span class="number">0</span>; r&lt;sSize; ++r)&#123;</span><br><span class="line">            <span class="keyword">if</span>(++mp[s[r]] &lt;= <span class="number">0</span>) debt--; <span class="comment">// 還給一個，然後檢查</span></span><br><span class="line">            <span class="comment">// 如果原本有欠就會還，所以總欠債就可以減少</span></span><br><span class="line"></span><br><span class="line">            <span class="keyword">if</span>(debt == <span class="number">0</span>)&#123; <span class="comment">// 代表已經還清，要檢查左邊界</span></span><br><span class="line">                <span class="keyword">while</span>(mp[s[l]] &gt; <span class="number">0</span>)&#123; <span class="comment">// 持續將左邊界往右推</span></span><br><span class="line">                    mp[s[l++]]--;</span><br><span class="line">                &#125;</span><br><span class="line">                <span class="comment">// 檢查是否為更短的長度</span></span><br><span class="line">                <span class="keyword">if</span>(min_len &gt; r-l<span class="number">+1</span>)&#123;</span><br><span class="line">                    min_len = r-l<span class="number">+1</span>;</span><br><span class="line">                    start_pos = l;</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> min_len == <span class="number">0x3f3f3f3f</span> ? <span class="string">&quot;&quot;</span> : s.<span class="built_in">substr</span>(start_pos, min_len);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
     </div>
@@ -313,7 +338,7 @@
   </li>
   <li class="post-copyright-link">
       <strong>Post link: </strong>
-      <a href="https://ahbiee.github.io/posts/LeetCode/76/" title="76">https://ahbiee.github.io/posts/LeetCode/76/</a>
+      <a href="https://ahbiee.github.io/posts/LeetCode/76/" title="LeetCode 76 - Minimum Window Substring">https://ahbiee.github.io/posts/LeetCode/76/</a>
   </li>
   <li class="post-copyright-license">
       <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
@@ -323,21 +348,21 @@
 
           <div class="post-tags">
               <a href="/tags/Competitive-Programming/" rel="tag"># Competitive Programming</a>
-              <a href="/tags/LeetCode/" rel="tag"># LeetCode</a>
               <a href="/tags/SlidingWindow/" rel="tag"># SlidingWindow</a>
+              <a href="/tags/LeetCode/" rel="tag"># LeetCode</a>
           </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/posts/LeetCode/209/" rel="prev" title="209">
-                  <i class="fa fa-angle-left"></i> 209
+                <a href="/posts/LeetCode/209/" rel="prev" title="LeetCode 209 - Minimum Size Subarray Sum">
+                  <i class="fa fa-angle-left"></i> LeetCode 209 - Minimum Size Subarray Sum
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/posts/LeetCode/134/" rel="next" title="134">
-                  134 <i class="fa fa-angle-right"></i>
+                <a href="/posts/LeetCode/134/" rel="next" title="LeetCode 134 - Gas Station">
+                  LeetCode 134 - Gas Station <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
