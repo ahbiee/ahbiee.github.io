@@ -3,7 +3,7 @@ const fs = require('node:fs'), path = require('node:path'), os = require('node:o
 const {createHash} = require('node:crypto')
 const {execFileSync} = require('node:child_process')
 const root = path.resolve(__dirname,'..')
-const cp = process.env.CP_ROOT || path.join(os.homedir(),'OneDrive','桌面','C++','CP code')
+let cp
 const posts = path.join(root,'source','_posts')
 const read = p => fs.readFileSync(p,'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n')
 const data = name => JSON.parse(read(path.join(root,'data',name+'.json')))
@@ -30,9 +30,58 @@ function update(file,body) {
   if(start<0 || end<start || text.lastIndexOf(tagStart)!==start || text.lastIndexOf(tagEnd)!==end) throw Error('請檢查自動區塊 '+file)
   return text.slice(0,start)+block(body)+text.slice(end+tagEnd.length)
 }
+const notePath='玄學優化與競程常用知識.md'
+const sources=new Map()
+function sourceRoot() {
+  if(process.env.CP_ROOT?.trim()) {
+    const explicit=path.resolve(process.env.CP_ROOT.trim())
+    if(!fs.statSync(explicit,{throwIfNoEntry:false})?.isDirectory())
+      throw Error('CP_ROOT 指定的資料夾不存在：'+explicit)
+    return explicit
+  }
+  const home=os.homedir()
+  const desktops=new Set([path.join(home,'Desktop'),path.join(home,'桌面')])
+  for(const drive of [process.env.OneDrive,path.join(home,'OneDrive')].filter(Boolean)){
+    for(const name of ['桌面','Desktop'])desktops.add(path.resolve(drive,name))
+  }
+  const candidates=new Set()
+  for(const desktop of desktops){
+    if(!fs.statSync(desktop,{throwIfNoEntry:false})?.isDirectory())continue
+    const dirs=fs.readdirSync(desktop,{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name)
+    for(const dir of ['',...dirs]){
+      const folder=path.join(desktop,dir,'C++','CP code')
+      if(fs.existsSync(path.join(folder,'.git')))candidates.add(fs.realpathSync(folder))
+    }
+  }
+  if(!candidates.size)throw Error('在桌面及其下一層找不到 C++\\CP code 的 Git 專案。')
+  if(candidates.size>1)throw Error('找到多個 CP code 專案，請指定其中一個：\n'+[...candidates].join('\n'))
+  const folder=[...candidates][0]
+  // Confirm the repository against independent sources before planning any writes.
+  const matched=new Set()
+  for(const [r,digest] of Object.entries(state)){
+    const group=r.split('/')[0]
+    if(matched.has(group))continue
+    try{if(hash(read(safe(folder,r)))===digest)matched.add(group)}
+    catch(e){if(!e.code)throw e}
+    if(matched.size>=3)break
+  }
+  if(Object.keys(state).length && matched.size<3)throw Error('無法核實找到的來源專案：'+folder)
+  return folder
+}
+function preload(){
+  const paths=new Set([notePath,...Object.values(db).flatMap(p=>p.sources),
+    ...Object.values(events).flatMap(e=>e.tasks.map(t=>t.source))])
+  for(const r of paths){
+    known.add(r)
+    try{sources.set(r,read(safe(cp,r)))}
+    catch(e){
+      if(!e.code)throw e
+      errors.push((e.code==='ENOENT'?'找不到來源檔案':'無法讀取來源 '+e.code)+'：'+r)
+    }
+  }
+}
 function code(r) {
-  known.add(r)
-  const src = read(safe(cp,r))
+  const src = sources.get(r)
   next[r]=hash(src)
   return src.replace(/^[ \t]*freopen\(.*?;[ \t]*\n/gm,'').trim()
 }
@@ -167,17 +216,26 @@ function scan() {
     if(same.has(digest)&&mode==='scan')console.log('相同內容',same.get(digest),'=',r)
     else same.set(digest,r)
   }
-  for(const r of Object.keys(state))if(!Object.hasOwn(next,r))errors.push('原對照已移除，請確認 '+r)
+  for(const r of Object.keys(state))if(!Object.hasOwn(next,r)&&!known.has(r))errors.push('原對照已移除，請確認 '+r)
 }
 if(!['scan','index','sync','check'].includes(mode))throw Error('scan | sync | index | check')
 if(mode!=='index'){
-  for(const [k,p] of Object.entries(db))article(k,p)
-  for(const [k,e] of Object.entries(events))event(k,e)
-  const r='玄學優化與競程常用知識.md', file=path.join(posts,'Algorithm','CP-Toolkit.md')
-  const note=code(r)
-  plan(file,update(file,note))
-  scan()
-  plan(statePath,json(next))
+  try {
+    cp=sourceRoot()
+    console.log('競程來源：'+cp)
+    preload()
+    for(const [k,p] of Object.entries(db))if(p.sources.every(r=>sources.has(r)))article(k,p)
+    for(const [k,e] of Object.entries(events))if(e.tasks.every(t=>sources.has(t.source)))event(k,e)
+    const file=path.join(posts,'Algorithm','CP-Toolkit.md')
+    if(sources.has(notePath))plan(file,update(file,code(notePath)))
+    scan()
+    if(!errors.length)plan(statePath,json(next))
+  }catch(e){
+    console.error(e.message)
+    if(!cp)console.error("請在 PowerShell 設定來源後重試，例如 $env:CP_ROOT = 'D:\\CP code'")
+    process.exitCode=1
+    return
+  }
 }
 index()
 if(mode==='check'){
@@ -195,7 +253,7 @@ if(mode==='check'){
     }
   }
 }
-if(errors.length){console.error(errors.join('\n'));process.exitCode=1}
+if(errors.length){console.error(errors.join('\n'));console.error('檢查未通過，未寫入任何檔案。請核對來源路徑與 data 內的對照表。');process.exitCode=1}
 else if(['index','sync'].includes(mode)){
   for(const [f,v] of edits){fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,v)}
 }

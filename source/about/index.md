@@ -33,13 +33,14 @@ Department of Computer Science and Information Engineering
 
 - [Personal Website (current page)](https://ahbiee.github.io/about)
 
+- [Paper Network](https://research-house.web.app/)
+
 ---
 
 # ✿ Current Focuses
 
-- Competitive Programming
-- DSA
-- Evolutional Computing
+- Competitive Programming, DSA
+- Deep Learning, Reinforcement Learning
 
 ---
 
@@ -59,6 +60,8 @@ Department of Computer Science and Information Engineering
 | 2026 CPE | 5/7 A | 1.4% (39/2704) |
 | 2026 跨校聯盟程式競賽 | 20 / 32 題 | 10 / 300 組，進階組 - 優選 |
 | 2026 PUPC 私立大專院校程式競賽 | 6 / 10 題 | 14 / 75 組，銀獎 |
+| 2026 TOPC 臺灣線上程式競賽 | 3 / 12 題 | 104 / 178 組，銅獎 |
+| 2026 HPE Codewars | 10 / 18 題 | 37 / 120 組 |
 
 ---
 
@@ -71,14 +74,14 @@ Department of Computer Science and Information Engineering
     - FJU CPC | Speaker
     - CPC Winter | Speaker, Test Creation and Solution Writing
     - CILab | Researcher
+    - NCPC 初賽/決賽 | Contestant
+    - 中原大學 全國智慧運算與量子資訊創新應用競賽 | 晉級決賽 [作品 Paper Network](https://research-house.web.app/)
 - 2025 
     - CPC Final | Test Creation and Solution Writing
     - FJU CPC | Speaker
     - 金盾獎 | Contestant
     - Harvard CS50 Introduction to Cybersecurity | Course Completed
     - NCPC 初賽/決賽 | Contestant
-    - TOPC 初賽 | Contestant
-    - PUPC 初賽 | Contestant
     - iThome 鐵人賽 | Participant, Completed
     - Hack to the Top | Participant
     - 輔大偏鄉教育 | 優良大學伴、企業傑出大學伴
@@ -92,9 +95,15 @@ Department of Computer Science and Information Engineering
 # ✿ Specialize & Achievements
 
 ## Programming Languages
-- C
+
+**熟悉**
 - C++
+- Python
+
+**了解**
+- C
 - Java
+
 
 ## Academic performance & Awards
 - 113-1 Presidential Award, GPA 4.15
@@ -106,7 +115,7 @@ Department of Computer Science and Information Engineering
 | 年級 | 人數 | 科目 | 時間 | 成果 |
 | ---- | ---- | --- | ---- | ---- |
 | 國三(遠距) | 2 (王O蓁, 傅O恩) | 自然 | 10週 | C -> B++ | 
-| 高三(私教) | 4 | 英文 | 持續中 | 持續中 |
-| 國二(私教) | 3 | 數學 | 持續中 | 持續中 |
+| 高三(家教) | 1 | 英文 (施O禎) | 2個月 (因課業繁重無續教) | 4級分 -> 8級分 |
+| 現職明光義塾講師 (國二~高二) | 7 | 英文、數學 | 2026 / 08 至今 | - |
 
 > 仰以星行，俯以燈渡
