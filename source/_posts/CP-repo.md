@@ -15,13 +15,13 @@ sticky: 80
 > 如有題目(題解)連結錯誤、錯字等問題，請聯繫我
 
 <!-- cp:auto -->
-共收錄 **285 道獨立題解**，另有 **4 篇競賽合輯**。同題多解只計一次。
+共收錄 **286 道獨立題解**，另有 **4 篇競賽合輯**。同題多解只計一次。
 
 | 題庫 | 題數 |
 | --- | ---: |
 | [UVa](#judge-UVa) | 132 |
 | [LeetCode](#judge-LeetCode) | 49 |
-| [CSES](#judge-CSES) | 34 |
+| [CSES](#judge-CSES) | 35 |
 | [Codeforces](#judge-Codeforces) | 40 |
 | [AtCoder](#judge-AtCoder) | 4 |
 | [LuoGu](#judge-LuoGu) | 15 |
@@ -282,7 +282,7 @@ sticky: 80
 
 - [3220 Sliding Window Sum](/posts/CSES/3220/)
 
-## Sorting and Searching（13）
+## Sorting and Searching（14）
 
 - [1073 Towers](/posts/CSES/1073/)
 - [1074 Stick Lengths](/posts/CSES/1074/)
@@ -290,6 +290,7 @@ sticky: 80
 - [1090 Ferris Wheel](/posts/CSES/1090/)
 - [1091 Concert Tickets](/posts/CSES/1091/)
 - [1141 Playlist](/posts/CSES/1141/)
+- [1163 Traffic Lights](/posts/CSES/1163/)
 - [1620 Factory Machines](/posts/CSES/1620/)
 - [1621 Distinct Numbers](/posts/CSES/1621/)
 - [1629 Movie Festival](/posts/CSES/1629/)

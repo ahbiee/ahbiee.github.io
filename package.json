@@ -11,6 +11,7 @@
     "cp:sync": "node tools/cp-sync.cjs sync",
     "cp:index": "node tools/cp-sync.cjs index",
     "cp:check": "node tools/cp-sync.cjs check",
+    "cp:publish": "node tools/cp-publish.cjs",
     "cp:preview": "npm run cp:check && hexo server -i 127.0.0.1"
   },
   "hexo": {

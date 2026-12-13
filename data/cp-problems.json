@@ -441,6 +441,19 @@
     ],
     "date": "2026-10-16 16:24:35"
   },
+  "CSES/1163": {
+    "title": "CSES 1163 - Traffic Lights",
+    "url": "https://cses.fi/problemset/task/1163/",
+    "group": "Sorting and Searching",
+    "tag": "Set",
+    "idea": "用 set 紀錄每個點的位置，方便找 upper_bound ，用 map 紀錄各個長度出現的次數。",
+    "time": "n·logn",
+    "space": "n",
+    "sources": [
+      "CSES/Sorting and Searching/Traffic Lights.cpp"
+    ],
+    "date": "2026-12-13 15:35:24"
+  },
   "AtCoder/ABC412A": {
     "title": "AtCoder ABC412A - Task Failed Successfully",
     "url": "https://atcoder.jp/contests/abc412/tasks/abc412_a",

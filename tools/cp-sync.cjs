@@ -2,6 +2,7 @@
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os')
 const {createHash} = require('node:crypto')
 const {execFileSync} = require('node:child_process')
+const {spawnSync} = require('node:child_process')
 const root = path.resolve(__dirname,'..')
 let cp
 const posts = path.join(root,'source','_posts')
@@ -32,6 +33,8 @@ function update(file,body) {
 }
 const notePath='玄學優化與競程常用知識.md'
 const sources=new Map()
+const compileCache=new Map()
+const compiler=process.env.CP_CXX||'g++'
 function sourceRoot() {
   if(process.env.CP_ROOT?.trim()) {
     const explicit=path.resolve(process.env.CP_ROOT.trim())
@@ -188,27 +191,65 @@ function index() {
   plan(file,update(file,out.join('\n')))
 }
 function scan() {
-  for(const [r,why] of Object.entries(pending)){known.add(r);if(mode==='scan') console.log('待確認',r,why)}
-  for(const r of fs.readdirSync(cp,{recursive:true}).map(x=>x.replaceAll('\\','/')).filter(x=>/\.(cpp|py|md)$/i.test(x)&&!x.startsWith('.git/'))){
-    if(!known.has(r)){
-      console.log('未登錄',r)
-      if(mode==='scan'){
-        const src=read(safe(cp,r)), file=path.parse(r).name
-        const id=file.match(/^(?:P\d+\s+)?(?:UVA)?(\d+)\b/i)?.[1]
-        let platform=r.split('/')[0], slug=file.split(' ')[0], url=src.match(/https?:\/\/[^\s]+/)?.[0]||''
-        if((platform==='UVA'||/UVA\d+/.test(file)||/^\d+$/.test(file)&&!r.includes('/'))&&id){
-          platform='UVa';slug='UVa'+id;url='https://onlinejudge.org/external/'+Math.floor(+id/100)+'/'+id+'.pdf'
-        }else if(platform==='LuoGu')url='https://www.luogu.com.cn/problem/'+slug
-        else if(platform==='LeetCode'&&id&&!url)url='https://leetcode.com/problems/'+file.slice(id.length).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/'
-        else if(r.startsWith('Contests/AtCoder Beginner Contest/')){
-          const n=r.split('/')[2];platform='AtCoder';slug='ABC'+n+file;url='https://atcoder.jp/contests/abc'+n+'/tasks/abc'+n+'_'+file.toLowerCase()
-        }
-        const k=platform+'/'+slug
-        if(db[k])console.log('可能同題，請核對後加入 sources',k)
-        else if(/\.(py|cpp)$/i.test(r))console.log('候選資料，請核對題名與網址',json({[k]:{title:platform+' '+file,url,group:platform==='CSES'?r.split('/')[1]:'',tag:'',idea:'',time:'',space:'',sources:[r]}}))
-        if(/int\s+main\s*\(\s*\)\s*\{\s*(?:return 0;)?\s*\}/.test(src))console.log('疑似空白程式',r)
+  const files=fs.readdirSync(cp,{recursive:true}).map(x=>x.replaceAll('\\','/'))
+    .filter(x=>/\.(cpp|py)$/i.test(x)&&!x.startsWith('.git/'))
+  const pendingSet=new Set(Object.keys(pending))
+  for(const r of files)if(!sources.has(r)){
+    try{sources.set(r,read(safe(cp,r)))}
+    catch(e){errors.push('無法讀取原始碼 '+r+'：'+e.message)}
+  }
+  const unregistered=files.filter(r=>!known.has(r)&&!pendingSet.has(r))
+  const needsReview=files.filter(r=>pendingSet.has(r))
+  const checkSyntax=r=>{
+    if(compileCache.has(r))return compileCache.get(r)
+    const src=sources.get(r)
+    if(src===undefined)return {ok:false,detail:'來源檔案無法讀取'}
+    let result
+    if(r.endsWith('.cpp')){
+      const x=spawnSync(compiler,['-std=gnu++17','-fsyntax-only','-x','c++','-'],{input:src,encoding:'utf8',timeout:15000,maxBuffer:512*1024})
+      result=x.error?{ok:false,detail:x.error.message}:{ok:x.status===0,detail:(x.stderr||'編譯成功').trim().split(/\r?\n/).slice(0,4).join('\n')}
+    }else{
+      const py=process.env.CP_PYTHON||'python'
+      const x=spawnSync(py,['-c','import sys; compile(sys.stdin.read(), sys.argv[1], "exec")',r],{input:src,encoding:'utf8',timeout:10000,maxBuffer:128*1024})
+      result=x.error?{ok:false,detail:x.error.message}:{ok:x.status===0,detail:(x.stderr||'語法檢查通過').trim().split(/\r?\n/).slice(0,3).join('\n')}
+    }
+    compileCache.set(r,result);return result
+  }
+  const candidate=r=>{
+    const file=path.parse(r).name, id=file.match(/^(?:P\d+\s+)?(?:UVA)?(\d+)\b/i)?.[1]
+    let platform=r.split('/')[0],slug=file.split(' ')[0],url=sources.get(r)?.match(/https?:\/\/[^\s]+/)?.[0]||''
+    if(platform==='CSES'){
+      const title=file.trim()
+      const knownCses={'Traffic Lights':'1163','Book Shop':'1158','Coin Combinations I':'1635','Coin Combinations II':'1636','Dice Combinations':'1633','Grid Paths I':'1638','Minimizing Coins':'1634','Removing Digits':'1637','Apple Division':'1623','Bit Strings':'1617','Coin Piles':'1754','Creating Strings':'1622','Gray Code':'2205','Increasing Array':'1094','Missing Number':'1083','Number Spiral':'1071','Palindrome Reorder':'1755','Permutations':'1070','Repetitions':'1069','Trailing Zeros':'1618','Two Sets':'1092','Weird Algorithm':'1068','Apartments':'1084','Collecting Numbers':'2216','Concert Tickets':'1091','Distinct Numbers':'1621','Factory Machines':'1620','Ferris Wheel':'1090','Maximum Subarray Sum':'1643','Missing Coin Sum':'2183','Movie Festival':'1629','Playlist':'1141','Stick Lengths':'1074','Sum of Two Values':'1640','Towers':'1073'}
+      const task=knownCses[title]
+      slug=task||title.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')
+      return {key:'CSES/'+slug,title:'CSES '+(task?task+' - ':'')+title,url:task?'https://cses.fi/problemset/task/'+task+'/':'',group:r.split('/')[1],source:r}
+    }
+    if((platform==='UVA'||/UVA\d+/.test(file)||/^\d+$/.test(file)&&!r.includes('/'))&&id){
+      platform='UVa';slug='UVa'+id;url='https://onlinejudge.org/external/'+Math.floor(+id/100)+'/'+id+'.pdf'
+    }else if(platform==='LuoGu')url='https://www.luogu.com.cn/problem/'+slug
+    else if(platform==='LeetCode'&&id&&!url)url='https://leetcode.com/problems/'+file.slice(id.length).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/'
+    else if(r.startsWith('Contests/AtCoder Beginner Contest/')){
+      const n=r.split('/')[2];platform='AtCoder';slug='ABC'+n+file;url='https://atcoder.jp/contests/abc'+n+'/tasks/abc'+n+'_'+file.toLowerCase()
+    }
+    return {key:platform+'/'+slug,title:platform+' '+file,url,group:platform==='CSES'?r.split('/')[1]:'',source:r}
+  }
+  if(mode==='scan'){
+    console.log('掃描 '+files.length+' 份 C++／Python 原始碼')
+    for(const [label,list] of [['未登錄',unregistered],['待確認',needsReview]]){
+      console.log('\n'+label+' ('+list.length+')')
+      for(const r of list){
+        const check=checkSyntax(r),src=sources.get(r)||''
+        const blank=/int\s+main\s*\(\s*\)\s*\{\s*(?:return 0;)?\s*\}/.test(src)
+        const meta=candidate(r)
+        const match=Object.keys(db).find(k=>k.toLowerCase()===meta.key.toLowerCase())
+        const status=blank?'空白程式':check.ok?'語法通過':'語法錯誤'
+        console.log('• '+r+' — '+status+(match?'，可能已收錄 '+match:'')+(label==='未登錄'?'，候選 '+meta.key+'，題名與網址需核對':'，原因 '+pending[r]))
+        if(label==='未登錄')console.log('  候選記錄 '+json({[meta.key]:{title:meta.title,url:meta.url,group:meta.group,tag:'',idea:'',time:'',space:'',sources:[r]}}))
+        if(!check.ok&&!blank)console.log('  '+check.detail.replace(/\n/g,'\n  '))
       }
     }
+    console.log('\n語法檢查只確認可解析，不能證明通過題目測資。題名、原題連結、解法與 AC 狀態仍需核對。')
   }
   for(const r of Object.keys(next))if(state[r]!==next[r])console.log('來源異動',r)
   const same=new Map()
@@ -216,7 +257,7 @@ function scan() {
     if(same.has(digest)&&mode==='scan')console.log('相同內容',same.get(digest),'=',r)
     else same.set(digest,r)
   }
-  for(const r of Object.keys(state))if(!Object.hasOwn(next,r)&&!known.has(r))errors.push('原對照已移除，請確認 '+r)
+  for(const r of Object.keys(state))if(!Object.hasOwn(next,r)&&!known.has(r)&&!pendingSet.has(r))errors.push('原對照已移除，請確認 '+r)
 }
 if(!['scan','index','sync','check'].includes(mode))throw Error('scan | sync | index | check')
 if(mode!=='index'){
